@@ -68,7 +68,7 @@ export function SiteHeader() {
   const romanCount = toRoman(inventoryCount);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 backdrop-blur-md bg-background/70 border-b border-border/40">
+    <header className="fixed inset-x-0 top-0 z-40 backdrop-blur-md bg-background/75">
       <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-2 sm:gap-6 min-w-0">
         <Link to="/" className="font-display text-base sm:text-xl tracking-[0.18em] sm:tracking-[0.3em] uppercase shrink-0">
           KORE
@@ -92,7 +92,7 @@ export function SiteHeader() {
           <Link
             to="/inventory"
             aria-label={`${inventoryCount} pieces remaining in Forme`}
-            className="hidden md:inline-flex shrink-0 items-center gap-1 px-2 py-1 border border-accent/30 bg-accent/5 hover:bg-accent/10 transition-colors leading-none"
+            className="hidden md:inline-flex shrink-0 items-center gap-1 px-2 py-1 bg-accent/10 hover:bg-accent/15 transition-colors leading-none"
           >
             <span className="text-[8px] tracking-[0.16em] uppercase text-muted-foreground">Forme</span>
             <span className="font-mono text-[10px] tracking-[0.08em] text-accent whitespace-nowrap">N° I · {romanCount}</span>
@@ -123,7 +123,7 @@ export function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="md:hidden border-t border-border/40 bg-background overflow-hidden"
+            className="md:hidden bg-background overflow-hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -179,7 +179,7 @@ export function SiteHeader() {
                   to="/inventory"
                   onClick={() => setOpen(false)}
                   aria-label={`${inventoryCount} pieces remaining in Forme`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-accent/30 bg-accent/5 leading-none"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-accent/10 leading-none"
                 >
                   <span className="text-[9px] tracking-[0.18em] uppercase text-muted-foreground">Forme</span>
                   <span className="font-mono text-[11px] tracking-[0.1em] text-accent whitespace-nowrap">N° I · {romanCount}</span>
@@ -187,7 +187,7 @@ export function SiteHeader() {
               </motion.div>
 
               <motion.div
-                className="pt-6 mt-2 border-t border-border/40"
+                className="pt-6 mt-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4, duration: 0.3 }}
