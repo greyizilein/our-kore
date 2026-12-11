@@ -13,7 +13,7 @@ function FooterLink({ to, children }: { to: Parameters<typeof Link>[0]["to"]; ch
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ flush = false }: { flush?: boolean }) {
   const tagline = usePageText(
     "footer",
     "tagline",
@@ -22,32 +22,32 @@ export function SiteFooter() {
   const legal = usePageText("footer", "copy.legal", `© ${new Date().getFullYear()} KORE. WARDROBE DESIGN SYSTEMS`);
 
   return (
-    <footer className="mt-32 border-t border-border/40">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10 py-16 grid gap-12 md:grid-cols-4">
+    <footer className={flush ? "" : "mt-32"}>
+      <div className="mx-auto max-w-[1600px] px-6 lg:px-10 pt-20 pb-10 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <div className="font-display text-3xl tracking-[0.2em] uppercase">KORE</div>
-          <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+          <div className="font-display font-light text-6xl tracking-[0.12em] uppercase">KORE</div>
+          <p className="mt-5 max-w-sm text-[15px] text-muted-foreground leading-relaxed whitespace-pre-line">
             {tagline}
           </p>
         </div>
-        <div className="text-sm space-y-3">
-          <div className="eyebrow text-muted-foreground mb-3">Discover</div>
+        <div className="text-base space-y-3.5">
+          <div className="eyebrow text-muted-foreground mb-4">Discover</div>
           <FooterLink to="/collection">Collection</FooterLink>
           <FooterLink to="/manifesto">Manifesto</FooterLink>
           <FooterLink to="/journal">Journal</FooterLink>
           <FooterLink to="/atelier">Atelier</FooterLink>
           <FooterLink to="/membership">Membership</FooterLink>
         </div>
-        <div className="text-sm space-y-3">
-          <div className="eyebrow text-muted-foreground mb-3">Account</div>
+        <div className="text-base space-y-3.5">
+          <div className="eyebrow text-muted-foreground mb-4">Account</div>
           <FooterLink to="/dashboard">My Space</FooterLink>
           <FooterLink to="/cart">Bag</FooterLink>
           <FooterLink to="/concierge">Concierge</FooterLink>
           <FooterLink to="/contact">Contact</FooterLink>
         </div>
       </div>
-      <div className="border-t border-border/40">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-10 py-6 text-[10px] font-mono uppercase tracking-[0.22em] text-muted-foreground">
+      <div>
+        <div className="mx-auto max-w-[1600px] px-6 lg:px-10 pt-6 pb-10 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
           <span>{legal}</span>
         </div>
       </div>

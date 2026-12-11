@@ -95,13 +95,13 @@
   --secondary-foreground: var(--ink);
   --muted: oklch(0.94 0.006 80);
   --muted-foreground: oklch(0.45 0.012 270);
-  --accent: oklch(0.55 0.18 30); /* default accent — overridden by theme */
+  --accent: oklch(0.55 0.16 37); /* default accent — overridden by theme */
   --accent-foreground: var(--paper);
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.88 0.006 80);
   --input: oklch(0.9 0.006 80);
-  --ring: oklch(0.55 0.18 30 / 50%);
+  --ring: oklch(0.55 0.16 37 / 50%);
 
   --chart-1: oklch(0.55 0.18 30);
   --chart-2: oklch(0.6 0.12 200);
@@ -136,13 +136,13 @@
   --secondary-foreground: var(--paper);
   --muted: oklch(0.16 0.01 270);
   --muted-foreground: oklch(0.62 0.012 270);
-  --accent: oklch(0.6 0.2 30);
+  --accent: oklch(0.6 0.16 37);
   --accent-foreground: var(--void);
   --destructive: oklch(0.65 0.22 27);
   --destructive-foreground: var(--paper);
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.6 0.2 30 / 50%);
+  --ring: oklch(0.6 0.16 37 / 50%);
   --sidebar: var(--void);
   --sidebar-foreground: var(--paper);
   --sidebar-primary: var(--paper);
@@ -154,7 +154,7 @@
 }
 
 /* Theme accents — applied alongside .dark/light via classes on <html> */
-.theme-void   { --accent: oklch(0.55 0.2 30); }   /* ember-rust */
+.theme-void   { --accent: oklch(0.55 0.16 37); }   /* ember-rust */
 .theme-bone   { --accent: oklch(0.78 0.07 75); }  /* warm sand */
 .theme-iron   { --accent: oklch(0.55 0.04 250); } /* cold steel */
 .theme-ember  { --accent: oklch(0.62 0.22 40); }  /* fire */
@@ -206,10 +206,11 @@
   }
 
   .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    font-size: 0.6875rem;
   }
 
   /* ── Journal / blog prose ─────────────────────────────────────────────── */
