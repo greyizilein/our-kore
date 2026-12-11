@@ -126,7 +126,7 @@ function Index() {
           >
             <Link
               to="/collection"
-              className="flex-1 sm:flex-none h-14 px-5 sm:px-8 inline-flex items-center justify-center whitespace-nowrap bg-paper text-ink text-xs font-semibold uppercase tracking-[0.12em] hover:bg-accent hover:text-accent-foreground transition-colors"
+              className="flex-1 sm:flex-none h-14 px-5 sm:px-8 inline-flex items-center justify-center whitespace-nowrap bg-paper text-ink text-xs font-semibold uppercase tracking-[0.12em] hover:bg-accent hover:text-paper transition-colors"
             >
               {ctaPrimary}
             </Link>
@@ -280,10 +280,10 @@ function Index() {
             const featured = (tier as any).featured;
             const tone = featured ? "bg-paper text-ink" : i === 0 ? "bg-bone text-ink" : "bg-ink text-paper";
             const btn = featured
-              ? "bg-accent text-accent-foreground hover:opacity-90"
+              ? "bg-accent text-paper hover:opacity-90"
               : i === 0
-                ? "bg-ink text-paper hover:bg-accent hover:text-accent-foreground"
-                : "bg-paper text-ink hover:bg-accent hover:text-accent-foreground";
+                ? "bg-ink text-paper hover:bg-accent hover:text-paper"
+                : "bg-paper text-ink hover:bg-accent hover:text-paper";
             return (
               <div key={tier.slug} className={`px-6 py-11 sm:p-10 flex flex-col h-full ${tone}`}>
                 <div className="flex items-start justify-between gap-4">
@@ -326,7 +326,7 @@ function Index() {
       </section>
 
       {/* MEMBERSHIP CTA — the one field of colour */}
-      <section className="bg-accent text-accent-foreground">
+      <section className="bg-accent text-paper">
         <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 py-20 sm:py-28">
           <div className="eyebrow opacity-80">{memEyebrow}</div>
           <h2 className="mt-5 font-display font-light text-[clamp(3.75rem,8vw,6.5rem)] leading-[0.92] tracking-[-0.035em] max-w-4xl whitespace-pre-line">
