@@ -155,31 +155,31 @@ function Index() {
         </div>
       </section>
 
-      {/* PILLARS — stone field, numerals in the accent */}
-      <section className="bg-bone text-ink">
+      {/* PILLARS — dark field, numerals in the accent */}
+      <section className="bg-void text-paper">
         <Stagger className="mx-auto max-w-[1600px] px-6 lg:px-10 py-20 sm:py-28 grid gap-14 lg:grid-cols-3 lg:gap-12">
           {pillars.map((p) => (
             <StaggerChild key={p.n}>
               <div className="font-display font-light text-accent text-[120px] leading-[0.8] tracking-[-0.06em]">{p.n}</div>
               <h3 className="mt-4 font-display italic text-4xl sm:text-[2.75rem] leading-none">{p.t}</h3>
-              <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-ink/80">{p.d}</p>
+              <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-paper/75">{p.d}</p>
             </StaggerChild>
           ))}
         </Stagger>
       </section>
 
-      {/* FORMME I — NEW RELEASE, on paper */}
-      <section className="bg-paper text-ink">
+      {/* FORMME I — NEW RELEASE, on void */}
+      <section className="bg-void text-paper">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-10 pt-20 pb-24 sm:py-28">
           <FadeUp className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-6 mb-10 sm:mb-14">
             <div>
-              <span className="inline-block bg-ink text-paper px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
+              <span className="inline-block bg-paper text-ink px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
                 New Release
               </span>
               <h2 className="mt-5 font-display font-light text-[clamp(5.5rem,16vw,11rem)] leading-[0.82] tracking-[-0.05em]">
                 FORMME <br className="sm:hidden" /><em>I</em>
               </h2>
-              <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-ink/80">
+              <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-paper/75">
                 The complete outer shirt, inner layer and relaxed cuffed trouser system. Available as a full set.
               </p>
             </div>
@@ -213,13 +213,13 @@ function Index() {
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-contain object-top mix-blend-multiply transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
                     />
-                    <span className="absolute top-4 left-4 bg-ink text-paper px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
+                    <span className="absolute top-4 left-4 bg-paper text-ink px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
                       New Release
                     </span>
                   </div>
                   <div className="pt-5 grid grid-cols-[1fr_auto] items-baseline gap-x-4">
                     <h3 className="col-span-2 font-display text-2xl tracking-[-0.02em]">FORMME I · {look.name}</h3>
-                    <p className="mt-1.5 text-sm text-ink/60">{look.position}</p>
+                    <p className="mt-1.5 text-sm text-paper/60">{look.position}</p>
                     <p className="text-[15px] whitespace-nowrap">₦350,000</p>
                   </div>
                 </Link>
@@ -229,7 +229,7 @@ function Index() {
         </div>
       </section>
 
-      {/* KORE FILMS — edge to edge on mobile, names set into each frame's foot */}
+      {/* KORE FILMS — sliding filmstrip on mobile, names set into each frame's foot */}
       <section className="bg-void text-paper py-20 sm:py-28">
         <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-10 sm:mb-14">
           <div>
@@ -243,7 +243,23 @@ function Index() {
           </Link>
         </FadeUp>
 
-        <div className="mx-auto max-w-[1600px] sm:px-6 lg:px-10 grid gap-11 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+        {/* Mobile filmstrip: slides by */}
+        <div className="sm:hidden overflow-hidden">
+          <div className="flex w-max gap-5 animate-[scroll_38s_linear_infinite]">
+            {[...KORE_FILMS, ...KORE_FILMS].map((film, index) => (
+              <Link key={`${film.name}-${index}`} to="/collection" className="group block shrink-0 w-[72vw]">
+                <div className="aspect-[3/4] bg-ink relative overflow-hidden">
+                  <LazyVideo src={film.src} poster={film.poster} className="absolute inset-0 h-full w-full" />
+                </div>
+                <h3 className="relative z-10 -mt-8 px-5 font-display italic font-light text-4xl leading-[0.95] tracking-[-0.04em]">
+                  {film.name}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden sm:grid mx-auto max-w-[1600px] px-6 lg:px-10 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {KORE_FILMS.map((film) => (
             <Link key={film.name} to="/collection" className="group block">
               <div className="aspect-[3/4] bg-ink relative overflow-hidden">
@@ -253,7 +269,7 @@ function Index() {
                   className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              <h3 className="relative z-10 -mt-8 px-6 sm:px-0 font-display italic font-light text-5xl leading-[0.95] tracking-[-0.04em]">
+              <h3 className="relative z-10 -mt-8 font-display italic font-light text-5xl leading-[0.95] tracking-[-0.04em]">
                 {film.name}
               </h3>
             </Link>
@@ -278,12 +294,10 @@ function Index() {
         <div className="mx-auto max-w-[1600px] lg:px-10 grid md:grid-cols-3">
           {SUBSCRIPTION_TIERS.map((tier, i) => {
             const featured = (tier as any).featured;
-            const tone = featured ? "bg-paper text-ink" : i === 0 ? "bg-bone text-ink" : "bg-ink text-paper";
+            const tone = featured ? "bg-paper/[0.09] text-paper" : "bg-ink text-paper";
             const btn = featured
               ? "bg-accent text-paper hover:opacity-90"
-              : i === 0
-                ? "bg-ink text-paper hover:bg-accent hover:text-paper"
-                : "bg-paper text-ink hover:bg-accent hover:text-paper";
+              : "bg-paper text-ink hover:bg-accent hover:text-paper";
             return (
               <div key={tier.slug} className={`px-6 py-11 sm:p-10 flex flex-col h-full ${tone}`}>
                 <div className="flex items-start justify-between gap-4">
@@ -314,14 +328,16 @@ function Index() {
         </div>
       </section>
 
-      {/* FOUNDER QUOTE — in full, on paper */}
-      <section className="bg-paper text-ink">
-        <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 py-20 sm:py-28">
-          <p className="max-w-3xl font-display text-[28px] sm:text-4xl leading-[1.3] tracking-[-0.02em]">
-            "{founderQuote}"
-          </p>
-          <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.24em] text-accent">Grey, Izilein</p>
-          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-ink/60">Founder, KORE</p>
+      {/* FOUNDER QUOTE — original style, in full */}
+      <section className="bg-void text-paper">
+        <FadeUp className="py-16 px-6 lg:px-10">
+          <div className="pl-5 border-l-2 border-accent/60 max-w-2xl">
+            <p className="font-display italic text-base md:text-lg lg:text-xl font-light leading-relaxed text-paper/80">
+              "{founderQuote}"
+            </p>
+            <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-accent">Grey, Izilein</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-paper/60">Founder, KORE</p>
+          </div>
         </FadeUp>
       </section>
 
