@@ -59,7 +59,7 @@ function GalleryPage() {
         </div>
       </section>
       {/* Desktop subscription section */}
-      <section className="hidden md:block border-t border-border/40 max-w-[1600px] mx-auto px-6 lg:px-10">
+      <section className="hidden md:block max-w-[1600px] mx-auto px-6 lg:px-10">
         <SubscriptionSection />
       </section>
     </SiteShell>
@@ -69,12 +69,12 @@ function GalleryPage() {
 function CollectionBlock({ collection: c, eager }: { collection: CollectionSet; eager: boolean }) {
   return (
     <FadeUp>
-      <article className="border-t border-border/30 pt-6 sm:pt-8 first:border-t-0 first:pt-0">
+      <article className="pt-6 sm:pt-8 first:pt-0">
         {/* Cover */}
         <Link
           to="/collection/$slug"
           params={{ slug: c.slug }}
-          className="group block relative aspect-[4/5] sm:aspect-[16/10] overflow-hidden bg-muted/20 border border-border/30"
+          className="group block relative aspect-[4/5] sm:aspect-[16/10] overflow-hidden bg-muted/20"
         >
           {c.cover ? (
             <img
@@ -92,7 +92,7 @@ function CollectionBlock({ collection: c, eager }: { collection: CollectionSet; 
           <span className="absolute top-4 left-4 font-display text-xs text-background mix-blend-difference tracking-[0.2em]">
             N° {c.numeral}
           </span>
-          <span className="absolute top-4 right-4 px-2 py-1 text-[9px] tracking-[0.25em] uppercase border border-border/40 bg-background/60 backdrop-blur-sm text-foreground/80">
+          <span className="absolute top-4 right-4 px-2 py-1 text-[9px] tracking-[0.25em] uppercase bg-background/60 backdrop-blur-sm text-foreground/80">
             {c.status === "showing" && "Now showing"}
             {c.status === "next" && "Next"}
             {c.status === "atelier" && "In the atelier"}
@@ -115,7 +115,7 @@ function CollectionBlock({ collection: c, eager }: { collection: CollectionSet; 
           <Link
             to="/collection/$slug"
             params={{ slug: c.slug }}
-            className="inline-block mt-4 text-[11px] tracking-[0.25em] uppercase text-accent border-b border-accent/30 hover:border-accent pb-0.5 transition-colors duration-300"
+            className="inline-block mt-4 text-[11px] tracking-[0.25em] uppercase text-accent transition-colors duration-300"
           >
             Enter the room →
           </Link>

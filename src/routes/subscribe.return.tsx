@@ -49,7 +49,7 @@ function Page() {
                 Your membership is confirmed. Head to your space to see your benefits.
               </p>
               <div className="flex gap-3 justify-center">
-                <Link to="/dashboard" className="px-6 py-3 bg-accent text-accent-foreground text-[11px] tracking-[0.2em] uppercase">
+                <Link to="/dashboard" className="px-6 py-3 bg-accent text-paper text-[11px] tracking-[0.2em] uppercase">
                   My space →
                 </Link>
                 <Link to="/collection" className="px-6 py-3 border border-border text-[11px] tracking-[0.2em] uppercase">

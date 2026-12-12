@@ -39,7 +39,6 @@ function Page() {
         align="left"
       />
       <section className="px-6 lg:px-10 max-w-[1500px] mx-auto pb-32 pt-12">
-        <div className="border-b border-border/40 pb-2 mb-16" />
 
         {posts === null && <p className="text-sm text-muted-foreground">Loading…</p>}
 

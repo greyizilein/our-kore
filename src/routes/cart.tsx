@@ -22,7 +22,7 @@ function Page() {
   return (
     <SiteShell>
       <section className="pt-28 px-6 lg:px-10 max-w-[1200px] mx-auto pb-32 min-h-screen">
-        <div className="border-b border-border/40 pb-8 mb-12 flex items-end justify-between">
+        <div className="mb-12 flex items-end justify-between">
           <div>
             <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">Your Bag</p>
             <h1 className="font-display text-5xl font-light">
@@ -43,13 +43,13 @@ function Page() {
             transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
           >
             <p className="text-muted-foreground mb-6">Nothing held yet.</p>
-            <Link to="/collection" className="inline-block px-8 py-4 bg-accent text-accent-foreground text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors">
+            <Link to="/collection" className="inline-block px-8 py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors">
               Browse collection →
             </Link>
           </motion.div>
         ) : (
           <div className="grid lg:grid-cols-[1fr_360px] gap-16">
-            <ul className="divide-y divide-border/40">
+            <ul className="space-y-3">
               <AnimatePresence>
                 {enriched.map((l, i) => (
                   <motion.li
@@ -77,7 +77,7 @@ function Page() {
                         <p className="tabular-nums font-display">{formatPrice(l.subtotal, l.product.currency)}</p>
                       </div>
                       <div className="mt-auto flex items-center justify-between pt-4">
-                        <div className="flex items-center border border-border/40">
+                        <div className="flex items-center bg-paper/[0.08]">
                           <button onClick={() => cart.setQty(i, l.qty - 1)} className="px-3 py-1 hover:bg-muted transition-colors">−</button>
                           <motion.span
                             key={l.qty}
@@ -100,18 +100,18 @@ function Page() {
               </AnimatePresence>
             </ul>
 
-            <aside className="lg:sticky lg:top-28 self-start border border-border/40 p-8 space-y-6">
+            <aside className="lg:sticky lg:top-28 self-start bg-paper/[0.06] p-8 space-y-6">
               <h2 className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Summary</h2>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between"><span>Subtotal</span><span className="tabular-nums">{formatPrice(subtotal, currency)}</span></div>
                 <div className="flex justify-between text-muted-foreground"><span>Shipping</span><span>{subtotal >= 50000 ? "Free" : "From free · select at checkout"}</span></div>
                 <div className="flex justify-between text-muted-foreground"><span>Tax</span><span>Included</span></div>
               </div>
-              <div className="border-t border-border/40 pt-4 flex justify-between font-display text-xl">
+              <div className="pt-4 flex justify-between font-display text-xl">
                 <span>Total</span>
                 <span className="tabular-nums">{formatPrice(subtotal, currency)}</span>
               </div>
-              <Link to="/checkout" className="block text-center w-full py-4 bg-accent text-accent-foreground text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors">
+              <Link to="/checkout" className="block text-center w-full py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors">
                 Checkout →
               </Link>
               <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground text-center">

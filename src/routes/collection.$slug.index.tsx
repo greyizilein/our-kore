@@ -18,7 +18,7 @@ export const Route = createFileRoute("/collection/$slug/")({
         <div>
           <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">Not found</p>
           <h1 className="font-display text-3xl font-light mb-4">No such collection.</h1>
-          <Link to="/collection" className="text-accent border-b border-accent/30 hover:border-accent text-sm">
+          <Link to="/collection" className="text-accent text-sm">
             ← Back to gallery
           </Link>
         </div>
@@ -85,7 +85,7 @@ function CollectionPage() {
                 className={`px-3 sm:px-4 py-2 text-[10px] tracking-[0.2em] sm:tracking-[0.25em] uppercase whitespace-nowrap border transition-colors ${
                   active
                     ? "border-foreground text-foreground bg-muted/30"
-                    : "border-border/40 text-muted-foreground hover:text-foreground"
+                    : "bg-paper/[0.07] text-muted-foreground hover:text-foreground"
                 }`}
               >
                 N° {other.numeral} · {other.name}
@@ -125,7 +125,7 @@ function CollectionPage() {
         <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-6">Inside {c.name}</p>
         {c.variants.length === 0 ? (
           <FadeUp>
-            <div className="border border-border/40 p-10 sm:p-16 text-center">
+            <div className="bg-paper/[0.06] p-10 sm:p-16 text-center">
               <p className="font-display text-2xl sm:text-3xl font-light mb-3 italic">In the atelier.</p>
               <p className="text-sm text-muted-foreground max-w-md mx-auto">
                 {c.name} is being constructed. Pattern, fabric, and fit are still being resolved.
@@ -173,7 +173,7 @@ function CollectionPage() {
           <Link
             to="/collection/$slug"
             params={{ slug: next.slug }}
-            className="group block border-t border-border/40 pt-10"
+            className="group block pt-6"
           >
             <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-3">Next chapter</p>
             <h3 className="font-display text-3xl sm:text-5xl md:text-6xl font-light leading-[0.95]">
@@ -198,7 +198,7 @@ function VariantTile({
       params={{ slug: collectionSlug, variant: v.slug }}
       className={`group block ${stagger ? "md:mt-12" : ""}`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-muted/20 border border-border/30">
+      <div className="relative aspect-[4/5] overflow-hidden bg-muted/20">
         {v.cover ? (
           <img
             src={v.cover}
@@ -223,7 +223,7 @@ function VariantTile({
         <span className="absolute top-4 left-4 font-display text-xs text-background mix-blend-difference tracking-[0.2em]">
           N° {v.numeral}
         </span>
-        <span className="absolute top-4 right-4 px-2 py-1 text-[9px] tracking-[0.25em] uppercase border border-border/40 bg-background/60 backdrop-blur-sm text-foreground/80">
+        <span className="absolute top-4 right-4 px-2 py-1 text-[9px] tracking-[0.25em] uppercase bg-background/60 backdrop-blur-sm text-foreground/80">
           {v.status === "showing" && "Now showing"}
           {v.status === "next" && "Next"}
           {v.status === "atelier" && "In the atelier"}

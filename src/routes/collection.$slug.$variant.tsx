@@ -20,7 +20,7 @@ export const Route = createFileRoute("/collection/$slug/$variant")({
         <div>
           <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">Not found</p>
           <h1 className="font-display text-3xl font-light mb-4">No such variant.</h1>
-          <Link to="/collection" className="text-accent border-b border-accent/30 hover:border-accent text-sm">
+          <Link to="/collection" className="text-accent text-sm">
             ← Back to gallery
           </Link>
         </div>
@@ -99,7 +99,7 @@ function VariantPage() {
                 className={`px-3 sm:px-4 py-2 text-[10px] tracking-[0.2em] uppercase whitespace-nowrap border transition-colors ${
                   other.slug === variant
                     ? "border-foreground text-foreground bg-muted/30"
-                    : "border-border/40 text-muted-foreground hover:text-foreground"
+                    : "bg-paper/[0.07] text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {other.name}
@@ -131,7 +131,7 @@ function VariantPage() {
       <section className="px-3 sm:px-6 lg:px-10 max-w-[1600px] mx-auto pb-20">
         {pieces.length === 0 ? (
           <FadeUp>
-            <div className="border border-border/40 p-10 sm:p-16 text-center">
+            <div className="bg-paper/[0.06] p-10 sm:p-16 text-center">
               <p className="font-display text-2xl sm:text-3xl font-light mb-3 italic">In the atelier.</p>
               <p className="text-sm text-muted-foreground max-w-md mx-auto">
                 {v.name} is being constructed. Pattern, fabric, and fit are still being resolved.

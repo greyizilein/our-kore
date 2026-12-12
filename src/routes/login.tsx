@@ -81,7 +81,7 @@ function Page() {
         <div className="relative hidden md:block bg-black overflow-hidden">
           <LazyVideo src="/media/silhouette.mp4" className="absolute inset-0 h-full w-full" preload="auto" />
           <div className="absolute inset-0 bg-gradient-to-br from-background/40 via-transparent to-background/40" />
-          <div className="absolute top-12 left-12 font-display text-7xl text-foreground/15">{mode === "signup" ? "02" : "01"}</div>
+          <div className="absolute top-12 left-12 font-display text-7xl text-foreground/15">{mode === "signup" ? "II" : "I"}</div>
           <div className="absolute bottom-12 left-12 right-12">
             <p className="font-display italic text-2xl text-foreground/85 leading-snug mb-3">
               "Built for the body that moves with purpose."
@@ -99,13 +99,13 @@ function Page() {
           <p className="text-sm text-muted-foreground mb-10">
             {mode === "signin" ? (
               <>New to KORE?{" "}
-                <button onClick={() => setMode("signup")} className="text-accent border-b border-accent/30 hover:border-accent pb-px">
+                <button onClick={() => setMode("signup")} className="text-accent">
                   Create an account →
                 </button>
               </>
             ) : (
               <>Already a member?{" "}
-                <button onClick={() => setMode("signin")} className="text-accent border-b border-accent/30 hover:border-accent pb-px">
+                <button onClick={() => setMode("signin")} className="text-accent">
                   Sign in →
                 </button>
               </>
@@ -131,7 +131,7 @@ function Page() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none transition-colors"
+                  className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
                   placeholder="Your name"
                   autoComplete="name"
                 />
@@ -143,7 +143,7 @@ function Page() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none transition-colors"
+                className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
                 placeholder="you@email.com"
                 autoComplete="email"
                 required
@@ -155,7 +155,7 @@ function Page() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none transition-colors"
+                className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
                 placeholder="••••••••"
                 autoComplete={mode === "signin" ? "current-password" : "new-password"}
                 required
@@ -166,7 +166,7 @@ function Page() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-accent text-accent-foreground text-sm tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+              className="w-full py-4 bg-accent text-paper text-sm tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
             >
               {loading ? "..." : mode === "signin" ? "Sign In →" : "Create Account →"}
             </button>

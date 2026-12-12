@@ -18,23 +18,23 @@ export const Route = createFileRoute("/system")({
 });
 
 const STATS = [
-  { v: "06", em: false, label: "Pieces — Forme · Collection I" },
+  { v: "VI", em: false, label: "Pieces — Forme · Collection I" },
   { v: "100", em: "%", label: "Cotton Construction" },
   { v: "∞",  em: false, label: "Modular Combinations" },
   { v: "0",  em: "×", label: "Restocks — Ever" },
 ];
 
 const FOUNDATIONS = [
-  { n: "01", t: "Structured Fit", d: "Dense weave construction providing architectural hold and refined drape. The fabric has memory and retains the cut." },
-  { n: "02", t: "Breathability", d: "Thermal regulation through fiber density and natural airflow channels. Wearable across climates without structural compromise." },
-  { n: "03", t: "Durability", d: "Long-life construction methods preserve silhouette integrity. Built for years of wear." },
+  { n: "I", t: "Structured Fit", d: "Dense weave construction providing architectural hold and refined drape. The fabric has memory and retains the cut." },
+  { n: "II", t: "Breathability", d: "Thermal regulation through fiber density and natural airflow channels. Wearable across climates without structural compromise." },
+  { n: "III", t: "Durability", d: "Long-life construction methods preserve silhouette integrity. Built for years of wear." },
 ];
 
 const PRINCIPLES = [
-  { n: "01", t: "Modular Layering", d: "Every piece interacts with the next through proportion and geometry. Nothing is designed in isolation; the system's design is the KORE product." },
-  { n: "02", t: "Precision Cut", d: "Tailored forms designed to showcase style without excess. The silhouette is resolved at the pattern stage; built from scratch for each person's frame." },
-  { n: "03", t: "Timeless Design", d: "Structural silhouettes that outlast trends. Our KORE designs make each piece as relevant now as it will be fashionable five years later." },
-  { n: "04", t: "System Logic", d: "Fabric weight, hem length, and proportion are coordinated across the full collection. Owning more than two KORE products is a wardrobe system statement." },
+  { n: "I", t: "Modular Layering", d: "Every piece interacts with the next through proportion and geometry. Nothing is designed in isolation; the system's design is the KORE product." },
+  { n: "II", t: "Precision Cut", d: "Tailored forms designed to showcase style without excess. The silhouette is resolved at the pattern stage; built from scratch for each person's frame." },
+  { n: "III", t: "Timeless Design", d: "Structural silhouettes that outlast trends. Our KORE designs make each piece as relevant now as it will be fashionable five years later." },
+  { n: "IV", t: "System Logic", d: "Fabric weight, hem length, and proportion are coordinated across the full collection. Owning more than two KORE products is a wardrobe system statement." },
 ];
 
 function SystemPage() {
@@ -70,9 +70,9 @@ function SystemPage() {
       </section>
 
       {/* STATS */}
-      <div ref={addRef} className="reveal grid grid-cols-2 md:grid-cols-4 gap-px bg-border border-y border-border">
+      <div ref={addRef} className="reveal grid grid-cols-2 md:grid-cols-4 gap-3 bg-background px-3">
         {STATS.map((s) => (
-          <div key={s.label} className="bg-background p-8 md:p-10">
+          <div key={s.label} className="bg-paper/[0.06] p-8 md:p-10">
             <div className="font-display text-4xl md:text-5xl font-light leading-none mb-3">
               {s.em === "%" || s.em === "×" ? (<>{s.v}<em className="text-accent">{s.em}</em></>) : <em className="text-accent not-italic">{s.v}</em>}
             </div>
@@ -93,7 +93,7 @@ function SystemPage() {
           <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-4">Material Intelligence</p>
           <h2 className="font-display text-4xl md:text-6xl font-light leading-[1] mb-6">What it's<br /><em className="text-muted-foreground">made of</em></h2>
           <p className="text-base text-muted-foreground leading-relaxed mb-8 max-w-md">Every textile is selected for structural performance, tactile quality, and longevity. Fabrics are engineered to work with the cut. Dense weave. Precise cuts.</p>
-          <Link to="/collection" className="text-[11px] tracking-[0.25em] uppercase text-foreground border-b border-foreground self-start pb-1 hover:text-accent hover:border-accent transition-colors">See the Pieces →</Link>
+          <Link to="/collection" className="text-[11px] tracking-[0.25em] uppercase text-accent self-start hover:opacity-70 transition-colors">See the Pieces →</Link>
         </div>
       </div>
 
@@ -102,9 +102,9 @@ function SystemPage() {
         <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-4">Three Foundations</p>
         <h2 className="font-display text-4xl md:text-6xl font-light leading-[1] mb-6">The<br /><em className="text-muted-foreground">Fabric System</em></h2>
         <p className="text-sm text-muted-foreground max-w-xl mb-16">Each material choice is deliberate. Nothing is default. The textiles are as considered as the cut.</p>
-        <div className="grid md:grid-cols-3 gap-px bg-border">
+        <div className="grid md:grid-cols-3 gap-3">
           {FOUNDATIONS.map((m) => (
-            <div key={m.n} className="bg-background p-8 md:p-10">
+            <div key={m.n} className="bg-paper/[0.06] p-8 md:p-10">
               <div className="font-display text-2xl text-accent italic mb-4">{m.n}</div>
               <h3 className="font-display text-2xl font-light mb-3">{m.t}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{m.d}</p>
@@ -114,7 +114,7 @@ function SystemPage() {
       </div>
 
       {/* QUOTE BAND */}
-      <div ref={addRef} className="reveal bg-foreground text-background py-24 md:py-32 px-6 md:px-12">
+      <div ref={addRef} className="reveal bg-ink text-paper py-24 md:py-32 px-6 md:px-12">
         <blockquote className="font-display text-3xl md:text-5xl font-light leading-tight max-w-4xl mx-auto text-center">
           "Engineered for the body that moves with <em className="text-accent">purpose</em>."
         </blockquote>
@@ -122,13 +122,13 @@ function SystemPage() {
 
       {/* PRINCIPLES — accordion */}
       <div ref={addRef} className="reveal px-6 md:px-12 py-24 md:py-32 max-w-5xl mx-auto">
-        <div className="flex justify-between items-end mb-12 border-b border-border pb-6">
+        <div className="flex justify-between items-end mb-12">
           <h2 className="font-display text-4xl md:text-5xl font-light leading-[1]">Architectural<br />Construction</h2>
-          <span className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground">04 Principles</span>
+          <span className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground">IV Principles</span>
         </div>
-        <div className="divide-y divide-border border-b border-border">
+        <div className="space-y-3">
           {PRINCIPLES.map((p, i) => (
-            <button key={p.n} onClick={() => setOpen(i === open ? -1 : i)} className="w-full text-left py-6 grid grid-cols-[60px_1fr_40px] gap-6 items-start group">
+            <button key={p.n} onClick={() => setOpen(i === open ? -1 : i)} className="w-full text-left p-6 bg-paper/[0.06] grid grid-cols-[60px_1fr_40px] gap-6 items-start group">
               <div className="font-display text-base text-accent italic">{p.n}</div>
               <div>
                 <h3 className="font-display text-2xl md:text-3xl font-light mb-2 group-hover:text-accent transition-colors">{p.t}</h3>
@@ -143,7 +143,7 @@ function SystemPage() {
       </div>
 
       {/* CTA */}
-      <div ref={addRef} className="reveal relative overflow-hidden text-center py-32 px-6 border-t border-border">
+      <div ref={addRef} className="reveal relative overflow-hidden text-center py-32 px-6">
         <div aria-hidden className="absolute inset-0 grid place-items-center pointer-events-none select-none">
           <span className="font-display text-[clamp(8rem,20vw,24rem)] font-light text-transparent [-webkit-text-stroke:1px_var(--border)]">KORE</span>
         </div>
@@ -152,8 +152,8 @@ function SystemPage() {
           <h2 className="font-display text-5xl md:text-7xl font-light leading-[0.95] mb-4">Explore<br />The Collection</h2>
           <p className="text-sm text-muted-foreground mb-12">All collections. One wardrobe logic. Zero restocks.</p>
           <div className="flex gap-3 justify-center flex-wrap">
-            <Link to="/collection" className="inline-flex items-center gap-3 bg-foreground text-background px-10 py-4 text-[11px] tracking-[0.28em] uppercase hover:bg-accent transition-colors">View Collection →</Link>
-            <Link to="/manifesto" className="inline-flex items-center gap-3 border border-border text-muted-foreground px-10 py-4 text-[11px] tracking-[0.26em] uppercase hover:border-foreground hover:text-foreground transition-colors">Read Manifesto</Link>
+            <Link to="/collection" className="inline-flex items-center gap-3 bg-paper text-ink px-10 py-4 text-[11px] tracking-[0.28em] uppercase hover:bg-accent transition-colors">View Collection →</Link>
+            <Link to="/manifesto" className="inline-flex items-center gap-3 bg-paper/[0.08] text-paper/80 px-10 py-4 text-[11px] tracking-[0.26em] uppercase hover:border-foreground hover:text-foreground transition-colors">Read Manifesto</Link>
           </div>
         </div>
       </div>

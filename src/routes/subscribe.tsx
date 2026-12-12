@@ -164,7 +164,7 @@ function Page() {
               Prices in €. Charged in NGN at the live rate on the day of payment.
             </p>
 
-            <ul className="space-y-3 mb-10 border-t border-border/40 pt-8">
+            <ul className="space-y-3 mb-10 pt-4">
               {(info.perks as readonly string[]).map((p) => (
                 <li key={p} className="flex gap-3 text-sm text-muted-foreground">
                   <span className="text-accent">—</span> {p}
@@ -180,7 +180,7 @@ function Page() {
           <div>
             {!session ? (
               <div>
-                <div className="flex gap-6 mb-8 border-b border-border/40 pb-4">
+                <div className="flex gap-6 mb-8 pb-2">
                   <button
                     className={`text-xs uppercase tracking-[0.2em] pb-1 ${mode === "signup" ? "border-b border-foreground" : "text-muted-foreground"}`}
                     onClick={() => setMode("signup")}
@@ -204,7 +204,7 @@ function Page() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
-                        className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-foreground transition-colors"
+                        className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
                         placeholder="Your name"
                       />
                     </div>
@@ -216,7 +216,7 @@ function Page() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-foreground transition-colors"
+                      className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -228,7 +228,7 @@ function Page() {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       minLength={8}
-                      className="w-full bg-transparent border border-border px-4 py-3 text-sm focus:outline-none focus:border-foreground transition-colors"
+                      className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
                       placeholder="Minimum 8 characters"
                     />
                   </div>
@@ -236,7 +236,7 @@ function Page() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-4 bg-foreground text-background text-xs uppercase tracking-[0.22em] hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-50"
+                    className="w-full py-4 bg-foreground text-background text-xs uppercase tracking-[0.22em] hover:bg-accent hover:text-paper transition-colors disabled:opacity-50"
                   >
                     {loading ? "Please wait…" : mode === "signup" ? "Create account & continue" : "Sign in & continue"}
                   </button>
@@ -244,12 +244,12 @@ function Page() {
               </div>
             ) : (
               <div>
-                <div className="border border-border/40 p-6 mb-8">
+                <div className="bg-paper/[0.06] p-6 mb-8">
                   <p className="text-[11px] uppercase tracking-[0.2em] text-accent mb-1">Signed in as</p>
                   <p className="text-sm">{session.user.email}</p>
                 </div>
 
-                <div className="border-t border-border/40 pt-8 mb-6">
+                <div className="pt-4 mb-6">
                   <div className="flex justify-between items-baseline mb-2">
                     <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{info.name}</span>
                     <span className="font-display text-lg">{info.price} <span className="text-xs text-muted-foreground font-sans">{info.period}</span></span>
@@ -267,7 +267,7 @@ function Page() {
                 <button
                   onClick={onPay}
                   disabled={paying}
-                  className="w-full py-4 bg-accent text-accent-foreground text-xs uppercase tracking-[0.22em] hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="w-full py-4 bg-accent text-paper text-xs uppercase tracking-[0.22em] hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
                   {paying ? "Redirecting to payment…" : `Pay ${info.price} with Paystack →`}
                 </button>

@@ -30,11 +30,11 @@ export function SubscriptionSection({ compact = false }: { compact?: boolean }) 
             onChange={(e) => setEmail(e.target.value)}
             placeholder="your@email.com"
             required
-            className="flex-1 bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none"
+            className="flex-1 bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none"
           />
           <button
             type="submit"
-            className="px-6 py-3 bg-accent text-accent-foreground text-xs tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors border border-accent shrink-0"
+            className="px-6 py-3 bg-accent text-paper text-xs tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors border border-accent shrink-0"
           >
             Join
           </button>
