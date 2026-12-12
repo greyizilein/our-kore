@@ -33,7 +33,7 @@ export function PageHero({
           style={{ backgroundImage: `url('${media}')` }}
         />
       )}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.35)_0%,transparent_30%,rgb(0_0_0/0.55)_65%,var(--void)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.35)_0%,transparent_30%,rgb(0_0_0/0.65)_70%,rgb(0_0_0/0.7)_88%,var(--background)_100%)]" />
       <div
         className={`relative z-10 mx-auto w-full max-w-[1400px] px-6 lg:px-10 pb-16 lg:pb-24 pt-32 ${
           align === "center" ? "text-center" : ""

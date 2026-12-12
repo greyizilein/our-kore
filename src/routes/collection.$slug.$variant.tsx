@@ -99,7 +99,7 @@ function VariantPage() {
                 className={`px-3 sm:px-4 py-2 text-[10px] tracking-[0.2em] uppercase whitespace-nowrap border transition-colors ${
                   other.slug === variant
                     ? "border-foreground text-foreground bg-muted/30"
-                    : "bg-paper/[0.07] text-muted-foreground hover:text-foreground"
+                    : "bg-foreground/[0.07] text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {other.name}
@@ -131,7 +131,7 @@ function VariantPage() {
       <section className="px-3 sm:px-6 lg:px-10 max-w-[1600px] mx-auto pb-20">
         {pieces.length === 0 ? (
           <FadeUp>
-            <div className="bg-paper/[0.06] p-10 sm:p-16 text-center">
+            <div className="bg-foreground/[0.06] p-10 sm:p-16 text-center">
               <p className="font-display text-2xl sm:text-3xl font-light mb-3 italic">In the atelier.</p>
               <p className="text-sm text-muted-foreground max-w-md mx-auto">
                 {v.name} is being constructed. Pattern, fabric, and fit are still being resolved.

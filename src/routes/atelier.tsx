@@ -39,7 +39,7 @@ function Page() {
         align="left"
       />
       <section className="px-6 lg:px-10 max-w-[1500px] mx-auto pb-32 pt-16">
-        <p className="max-w-2xl text-base text-paper/75 leading-relaxed mb-20 font-display italic whitespace-pre-line">
+        <p className="max-w-2xl text-base text-foreground/75 leading-relaxed mb-20 font-display italic whitespace-pre-line">
           {intro}
         </p>
 

@@ -52,7 +52,7 @@ function Page() {
                 <Link to="/dashboard" className="px-6 py-3 bg-accent text-paper text-[11px] tracking-[0.2em] uppercase">
                   My space →
                 </Link>
-                <Link to="/collection" className="px-6 py-3 border border-border text-[11px] tracking-[0.2em] uppercase">
+                <Link to="/collection" className="px-6 py-3 bg-foreground/[0.07] text-[11px] tracking-[0.2em] uppercase">
                   Browse collection
                 </Link>
               </div>

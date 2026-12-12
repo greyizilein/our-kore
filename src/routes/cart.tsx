@@ -77,7 +77,7 @@ function Page() {
                         <p className="tabular-nums font-display">{formatPrice(l.subtotal, l.product.currency)}</p>
                       </div>
                       <div className="mt-auto flex items-center justify-between pt-4">
-                        <div className="flex items-center bg-paper/[0.08]">
+                        <div className="flex items-center bg-foreground/[0.08]">
                           <button onClick={() => cart.setQty(i, l.qty - 1)} className="px-3 py-1 hover:bg-muted transition-colors">−</button>
                           <motion.span
                             key={l.qty}
@@ -100,7 +100,7 @@ function Page() {
               </AnimatePresence>
             </ul>
 
-            <aside className="lg:sticky lg:top-28 self-start bg-paper/[0.06] p-8 space-y-6">
+            <aside className="lg:sticky lg:top-28 self-start bg-foreground/[0.06] p-8 space-y-6">
               <h2 className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Summary</h2>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between"><span>Subtotal</span><span className="tabular-nums">{formatPrice(subtotal, currency)}</span></div>

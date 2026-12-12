@@ -204,7 +204,7 @@ function Page() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
-                        className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
+                        className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
                         placeholder="Your name"
                       />
                     </div>
@@ -216,7 +216,7 @@ function Page() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
+                      className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -228,7 +228,7 @@ function Page() {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       minLength={8}
-                      className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
+                      className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
                       placeholder="Minimum 8 characters"
                     />
                   </div>
@@ -244,7 +244,7 @@ function Page() {
               </div>
             ) : (
               <div>
-                <div className="bg-paper/[0.06] p-6 mb-8">
+                <div className="bg-foreground/[0.06] p-6 mb-8">
                   <p className="text-[11px] uppercase tracking-[0.2em] text-accent mb-1">Signed in as</p>
                   <p className="text-sm">{session.user.email}</p>
                 </div>

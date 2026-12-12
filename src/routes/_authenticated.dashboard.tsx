@@ -151,11 +151,11 @@ function Dashboard() {
       <div className="grid md:grid-cols-[260px_minmax(0,1fr)] min-h-[100svh] pt-14 overflow-x-hidden">
         {/* SIDEBAR */}
         <aside className="hidden md:flex flex-col border-r border-border bg-muted/20 sticky top-14 h-[calc(100svh-3.5rem)] overflow-y-auto">
-          <div className="px-7 py-7 border-b border-border">
+          <div className="px-7 py-7 ">
             <div className="font-display text-xl tracking-[0.1em]">KORE</div>
             <div className="text-[10px] tracking-[0.2em] uppercase text-accent mt-1">My Space</div>
           </div>
-          <div className="px-7 py-5 border-b border-border flex items-center gap-3">
+          <div className="px-7 py-5  flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-accent text-accent-foreground grid place-items-center font-display overflow-hidden flex-shrink-0">
               {avatarUrl
                 ? <img src={avatarUrl} alt={name} className="h-full w-full object-cover" />
@@ -198,7 +198,7 @@ function Dashboard() {
               );
             })}
           </nav>
-          <div className="px-7 py-5 border-t border-border space-y-2">
+          <div className="px-7 py-5  space-y-2">
             {isAdmin && (
               <Link to="/admin" className="block text-[11px] tracking-[0.15em] uppercase text-accent hover:text-foreground">⌬ Atelier console</Link>
             )}
@@ -210,7 +210,7 @@ function Dashboard() {
         {/* MAIN */}
         <main className="flex flex-col min-w-0 overflow-x-hidden">
           {/* Mobile header — avatar + admin badge */}
-          <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-border">
+          <div className="md:hidden flex items-center gap-3 px-4 py-3 ">
             <div className="h-9 w-9 rounded-full bg-accent text-accent-foreground grid place-items-center font-display text-sm overflow-hidden flex-shrink-0">
               {avatarUrl
                 ? <img src={avatarUrl} alt={name} className="h-full w-full object-cover" />
@@ -227,7 +227,7 @@ function Dashboard() {
           </div>
 
           {/* Mobile nav pills */}
-          <div className="md:hidden flex gap-2 overflow-x-auto px-4 py-3 border-b border-border scrollbar-none max-w-[100vw]">
+          <div className="md:hidden flex gap-2 overflow-x-auto px-4 py-3  scrollbar-none max-w-[100vw]">
             {NAV.map((n) => (
               <button key={n.id} onClick={() => setPanel(n.id)}
                 className={cn(
@@ -395,7 +395,7 @@ function NotifBell({ unread, onClick }: { unread: number; onClick: () => void })
     <button
       onClick={onClick}
       aria-label="Notifications"
-      className="relative h-9 w-9 grid place-items-center border border-border hover:border-accent hover:text-accent transition-colors text-sm"
+      className="relative h-9 w-9 grid place-items-center bg-foreground/[0.07] hover:border-accent hover:text-accent transition-colors text-sm"
     >
       ✦
       {unread > 0 && (
@@ -415,7 +415,7 @@ function NoticeDrawer({ items, onClose }: { items: any[]; onClose: () => void })
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-md h-full bg-background border-l border-border overflow-y-auto"
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-border">
+        <div className="flex items-center justify-between px-6 py-5 ">
           <div>
             <p className="text-[10px] tracking-[0.2em] uppercase text-accent">Notices</p>
             <h3 className="font-display text-xl">From the atelier</h3>
@@ -425,7 +425,7 @@ function NoticeDrawer({ items, onClose }: { items: any[]; onClose: () => void })
         {items.length === 0 ? (
           <div className="px-6 py-16 text-center text-sm text-muted-foreground">No notices.</div>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="space-y-2">
             {items.map((n: any) => (
               <li key={n.id} className="px-6 py-5">
                 <p className="text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
@@ -488,7 +488,7 @@ function MemberPiecePanel({ token }: { token: string }) {
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="e.g. KORE-A1B2C3"
-              className="w-full bg-muted/30 border border-border px-4 py-3 text-sm font-mono tracking-[0.1em] uppercase focus:border-accent outline-none"
+              className="w-full bg-muted/30 bg-foreground/[0.07] px-4 py-3 text-sm font-mono tracking-[0.1em] uppercase focus:border-accent outline-none"
               autoCapitalize="characters"
             />
             <p className="text-[10px] tracking-[0.15em] text-muted-foreground">
@@ -507,7 +507,7 @@ function MemberPiecePanel({ token }: { token: string }) {
           </button>
         </form>
 
-        <div className="mt-12 border border-border/50 bg-muted/10 p-6 max-w-md">
+        <div className="mt-12 bg-foreground/[0.07] bg-muted/10 p-6 max-w-md">
           <p className="text-[11px] tracking-[0.2em] uppercase text-accent mb-3">How to find your code</p>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li className="flex gap-2"><span className="text-accent">—</span> Scan the barcode on your garment's care label</li>
@@ -617,7 +617,7 @@ function PieceRecord({ piece }: { piece: any }) {
   return (
     <div>
       {/* Piece header card */}
-      <div className="border border-border bg-muted/10 p-6 mb-8 flex flex-col sm:flex-row gap-6 sm:items-start">
+      <div className="bg-foreground/[0.07] bg-muted/10 p-6 mb-8 flex flex-col sm:flex-row gap-6 sm:items-start">
         <div className="flex-1">
           <p className="text-[10px] tracking-[0.25em] uppercase text-accent mb-1">{piece.collection}</p>
           <h3 className="font-display text-2xl font-light mb-1">{piece.piece_name}</h3>
@@ -644,7 +644,7 @@ function PieceRecord({ piece }: { piece: any }) {
           return (
             <div key={group.group}>
               <p className="text-[11px] tracking-[0.2em] uppercase text-accent mb-3">{group.group}</p>
-              <div className="border border-border divide-y divide-border">
+              <div className="bg-foreground/[0.07] space-y-2">
                 {visible.map((row) => (
                   <div key={row.key} className="flex justify-between items-start px-5 py-3 gap-4">
                     <span className="text-[10px] tracking-[0.15em] uppercase text-muted-foreground flex-shrink-0">
@@ -669,7 +669,7 @@ function PieceRecord({ piece }: { piece: any }) {
 function Section({ eyebrow, title, sub, children }: { eyebrow: string; title: React.ReactNode; sub?: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="pb-4 mb-5 md:mb-8 border-b border-border">
+      <div className="pb-4 mb-5 md:mb-8 ">
         <p className="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-accent mb-1.5 sm:mb-2">{eyebrow}</p>
         <h2 className="font-display text-xl sm:text-3xl md:text-4xl font-light leading-tight">{title}</h2>
         {sub && <p className="text-xs sm:text-sm text-muted-foreground mt-2 break-words">{sub}</p>}
@@ -691,7 +691,7 @@ function Card({ label, value, sub }: { label: string; value: string; sub: string
 
 function Empty({ icon, title, cta }: { icon: string; title: string; cta: { to: string; label: string } }) {
   return (
-    <div className="border border-border p-12 text-center">
+    <div className="bg-foreground/[0.07] p-12 text-center">
       <div className="text-3xl text-accent font-display mb-3">{icon}</div>
       <p className="font-display text-xl mb-6">{title}</p>
       <Link to={cta.to} className="inline-block px-6 py-3 bg-accent text-accent-foreground text-xs tracking-[0.15em] uppercase hover:opacity-90">
@@ -740,28 +740,28 @@ function FitPanel({ profile, onSave }: { profile: Profile | null; onSave: (p: Pa
   return (
     <Section eyebrow="Fit Studio" title={<>Your <em>Measurements</em></>} sub="Stored for every order. Update anytime — we use the latest version.">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="border border-border p-6 bg-muted/20">
+        <div className="bg-foreground/[0.07] p-6 bg-muted/20">
           <p className="text-[11px] tracking-[0.18em] uppercase text-accent mb-5">Body Measurements</p>
-          <div className="flex justify-between items-center py-2 border-b border-border">
+          <div className="flex justify-between items-center py-2 ">
             <span className="text-xs tracking-[0.1em] uppercase text-muted-foreground">Standard size</span>
             <select value={f.fit_size ?? "M"} onChange={(e) => setF((s) => ({ ...s, fit_size: e.target.value }))}
-              className="bg-background border border-border px-2 py-1 text-sm">
+              className="bg-background bg-foreground/[0.07] px-2 py-1 text-sm">
               {["XS", "S", "M", "L", "XL", "XXL"].map((s) => <option key={s}>{s}</option>)}
             </select>
           </div>
           {rows.map((r) => (
-            <div key={r.key} className="flex justify-between items-center py-2 border-b border-border last:border-b-0">
+            <div key={r.key} className="flex justify-between items-center py-2  last:border-b-0">
               <span className="text-xs tracking-[0.1em] uppercase text-muted-foreground">{r.label}</span>
               <input type="number" value={(f[r.key] as number | null) ?? ""} onChange={num(r.key)}
-                className="w-24 bg-background border border-border px-2 py-1 text-sm text-right" placeholder="—" />
+                className="w-24 bg-background bg-foreground/[0.07] px-2 py-1 text-sm text-right" placeholder="—" />
             </div>
           ))}
         </div>
-        <div className="border border-border p-6 bg-muted/20">
+        <div className="bg-foreground/[0.07] p-6 bg-muted/20">
           <p className="text-[11px] tracking-[0.18em] uppercase text-accent mb-5">Fit Preferences</p>
           <textarea value={f.fit_notes ?? ""} onChange={(e) => setF((s) => ({ ...s, fit_notes: e.target.value }))}
             placeholder="e.g. relaxed shoulder, longer hem, slim through torso..."
-            className="w-full min-h-[180px] bg-background border border-border p-3 text-sm resize-none focus:border-accent outline-none" />
+            className="w-full min-h-[180px] bg-background bg-foreground/[0.07] p-3 text-sm resize-none focus:border-accent outline-none" />
         </div>
       </div>
       <div className="mt-6">
@@ -788,13 +788,13 @@ function AgentPanel({ profile, onSave }: { profile: Profile | null; onSave: (p: 
 
   return (
     <Section eyebrow="My Agent" title={<>AI <em>Personalisation</em></>} sub="Your agent is a private KORE intelligence. Name it and tune its responses.">
-      <div className="border border-border bg-muted/20 p-6 mb-6">
+      <div className="bg-foreground/[0.07] bg-muted/20 p-6 mb-6">
         <p className="text-[11px] tracking-[0.18em] uppercase text-accent mb-3">Agent Name</p>
         <input value={name} onChange={(e) => setName(e.target.value)}
-          className="w-full bg-background border border-border px-3 py-2 text-sm focus:border-accent outline-none" />
+          className="w-full bg-background bg-foreground/[0.07] px-3 py-2 text-sm focus:border-accent outline-none" />
         <div className="font-display text-3xl text-accent mt-4 tracking-[0.05em]">{name || "KORE"}</div>
       </div>
-      <div className="border border-border bg-muted/20 p-6 mb-6">
+      <div className="bg-foreground/[0.07] bg-muted/20 p-6 mb-6">
         <p className="text-[11px] tracking-[0.18em] uppercase text-accent mb-3">Response Style</p>
         {["concise", "balanced", "detailed"].map((s) => (
           <label key={s} className="flex items-center gap-3 py-2 cursor-pointer">
@@ -812,7 +812,7 @@ function AgentPanel({ profile, onSave }: { profile: Profile | null; onSave: (p: 
           className="px-7 py-3 bg-accent text-accent-foreground text-xs tracking-[0.15em] uppercase hover:opacity-90">
           Save agent settings →
         </button>
-        <Link to="/concierge" className="px-7 py-3 border border-border text-xs tracking-[0.15em] uppercase hover:border-foreground">
+        <Link to="/concierge" className="px-7 py-3 bg-foreground/[0.07] text-xs tracking-[0.15em] uppercase hover:border-foreground">
           Open agent ↗
         </Link>
       </div>
@@ -872,7 +872,7 @@ function ThemePanel({ theme, flash }: { theme: ReturnType<typeof useTheme>; flas
       </div>
 
       <p className="text-[11px] tracking-[0.18em] uppercase text-accent mb-3">Settings</p>
-      <div className="border border-border divide-y divide-border">
+      <div className="bg-foreground/[0.07] space-y-2">
         <ThemeRow label="Dark mode" on={theme.mode === "dark"} onToggle={() => theme.set({ mode: theme.mode === "dark" ? "light" : "dark" })} />
         <ThemeRow label="Grain texture" on={theme.grain} onToggle={() => theme.set({ grain: !theme.grain })} />
         <ThemeRow label="Motion" on={theme.motion} onToggle={() => theme.set({ motion: !theme.motion })} />
@@ -887,7 +887,7 @@ function ThemeRow({ label, on, onToggle }: { label: string; on: boolean; onToggl
       <span className="text-sm">{label}</span>
       <button onClick={onToggle} className={cn(
         "w-11 h-6 rounded-full relative transition-colors",
-        on ? "bg-accent" : "bg-muted border border-border",
+        on ? "bg-accent" : "bg-muted bg-foreground/[0.07]",
       )}>
         <span className={cn(
           "absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-background transition-transform",
@@ -955,7 +955,7 @@ function AccountPanel({ profile, email, avatarUrl, onSave, onSignOut, onAvatarUp
             Save
           </button>
           <button onClick={onSignOut}
-            className="px-7 py-3 border border-border text-xs tracking-[0.15em] uppercase hover:border-foreground">
+            className="px-7 py-3 bg-foreground/[0.07] text-xs tracking-[0.15em] uppercase hover:border-foreground">
             Sign out
           </button>
         </div>
@@ -969,7 +969,7 @@ function Field({ label, value, onChange }: { label: string; value: string; onCha
     <div className="space-y-2">
       <label className="text-[10px] tracking-[0.18em] uppercase text-muted-foreground">{label}</label>
       <input value={value} onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-muted/30 border border-border px-4 py-3 text-sm focus:border-accent outline-none" />
+        className="w-full bg-muted/30 bg-foreground/[0.07] px-4 py-3 text-sm focus:border-accent outline-none" />
     </div>
   );
 }

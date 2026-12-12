@@ -530,7 +530,7 @@ function Page() {
   // Shared history list (used in both PC sidebar and mobile sheet)
   const historyContent = (onItemLoad?: () => void) => (
     <>
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border/40 shrink-0">
+      <div className="flex items-center justify-between px-4 py-3  shrink-0">
         <p className="text-[10px] uppercase tracking-[0.25em] text-accent">Chats</p>
         <button
           onClick={() => { newChat(); onItemLoad?.(); }}
@@ -575,18 +575,18 @@ function Page() {
       <section className="flex-1 min-h-0 lg:grid lg:grid-cols-[300px_1fr_minmax(320px,440px)] flex flex-col">
 
         {/* ── LEFT SIDEBAR: chat history (desktop) ── */}
-        <aside className="hidden lg:flex flex-col bg-muted/20 border-r border-border/40 overflow-hidden">
+        <aside className="hidden lg:flex flex-col bg-muted/20 overflow-hidden">
           {historyContent()}
 
           {/* Theme picker (toggled by gear icon) */}
           {themePickerOpen && (
-            <div className="shrink-0 border-t border-border/40 px-4 py-4">
+            <div className="shrink-0  px-4 py-4">
               <ThemePicker current={chatTheme} onChange={handleThemeChange} />
             </div>
           )}
 
           {/* Sidebar footer */}
-          <div className="shrink-0 border-t border-border/40 px-4 py-3 flex items-center justify-between">
+          <div className="shrink-0  px-4 py-3 flex items-center justify-between">
             <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">v1.2 · Chat + Vision</p>
             <button
               onClick={() => setThemePickerOpen((v) => !v)}
@@ -603,7 +603,7 @@ function Page() {
         <div className="relative flex flex-col min-w-0 min-h-0 flex-1 px-4 sm:px-6 lg:px-10 py-4 lg:py-6">
 
           {/* Mobile header: greeting left · menu right (no avatar here) */}
-          <div className="lg:hidden shrink-0 flex items-center justify-between pb-4 border-b border-border/40 mb-3">
+          <div className="lg:hidden shrink-0 flex items-center justify-between pb-4  mb-3">
             <div className="min-w-0 mr-3">
               <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{greeting}</p>
               <p className="font-display text-base truncate">
@@ -614,21 +614,21 @@ function Page() {
             {/* Combined sheet: history + theme + shortcuts */}
             <Sheet open={helpOpen} onOpenChange={setHelpOpen}>
               <SheetTrigger asChild>
-                <button aria-label="Menu" className="h-9 w-9 grid place-items-center rounded-full border border-border hover:border-foreground shrink-0">
+                <button aria-label="Menu" className="h-9 w-9 grid place-items-center rounded-full bg-foreground/[0.07] hover:border-foreground shrink-0">
                   <span className="text-sm">≡</span>
                 </button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[88vw] sm:max-w-sm p-0 flex flex-col overflow-hidden">
-                <SheetHeader className="px-4 pt-5 pb-3 border-b border-border/40 shrink-0">
+                <SheetHeader className="px-4 pt-5 pb-3  shrink-0">
                   <SheetTitle className="text-sm tracking-[0.2em] uppercase font-normal text-left">{agentName}</SheetTitle>
                 </SheetHeader>
                 <div className="flex-1 flex flex-col overflow-hidden min-h-0">
                   {historyContent(() => setHelpOpen(false))}
                 </div>
-                <div className="shrink-0 border-t border-border/40 px-4 py-4">
+                <div className="shrink-0  px-4 py-4">
                   <ThemePicker current={chatTheme} onChange={handleThemeChange} />
                 </div>
-                <details className="shrink-0 border-t border-border/40 px-4 py-3">
+                <details className="shrink-0  px-4 py-3">
                   <summary className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground cursor-pointer select-none">
                     Shortcuts & commands
                   </summary>
@@ -701,7 +701,7 @@ function Page() {
                           className={`inline-block px-4 py-3 text-sm sm:text-base leading-relaxed whitespace-pre-wrap break-words ${
                             isUser
                               ? "bg-foreground text-background rounded-2xl rounded-tr-sm"
-                              : "bg-muted/40 border border-border/40 rounded-2xl rounded-tl-sm"
+                              : "bg-muted/40 bg-foreground/[0.07] rounded-2xl rounded-tl-sm"
                           }`}
                           style={isUser ? userBubbleStyle : undefined}
                         >
@@ -713,13 +713,13 @@ function Page() {
                         {m.tags && m.tags.length > 0 && (
                           <div className={`mt-1.5 flex flex-wrap gap-1.5 ${isUser ? "justify-end" : ""}`}>
                             {m.tags.map((t) => (
-                              <span key={t} className="text-[10px] uppercase tracking-[0.15em] px-2 py-0.5 rounded-full border border-border/60 text-muted-foreground">#{t}</span>
+                              <span key={t} className="text-[10px] uppercase tracking-[0.15em] px-2 py-0.5 rounded-full bg-foreground/[0.07] text-muted-foreground">#{t}</span>
                             ))}
                           </div>
                         )}
                         {m.imageUrl && (
                           <div className="mt-3 lg:hidden">
-                            <div className="border border-border overflow-hidden rounded-md">
+                            <div className="bg-foreground/[0.07] overflow-hidden rounded-md">
                               <img src={m.imageUrl} alt="KORE design" className="w-full block" />
                             </div>
                             <a href={m.imageUrl} download={`kore-${slugify(m.content)}-${i}.png`} className="inline-block mt-2 text-[10px] tracking-[0.25em] uppercase text-muted-foreground hover:text-foreground">
@@ -733,7 +733,7 @@ function Page() {
                 })}
                 {drawing && <p className="text-[10px] tracking-[0.25em] uppercase text-accent animate-pulse">✶ Sketching on the canvas…</p>}
                 {error && (
-                  <div className="px-4 py-3 border border-destructive/30 bg-destructive/10 text-sm text-destructive">{error}</div>
+                  <div className="px-4 py-3  bg-destructive/10 text-sm text-destructive">{error}</div>
                 )}
               </div>
             )}
@@ -744,7 +744,7 @@ function Page() {
           {/* Input bar */}
           <form
             onSubmit={(e) => { e.preventDefault(); send(draft); }}
-            className="relative border-t border-border/40 pt-3 mt-1 flex gap-2 items-center"
+            className="relative  pt-3 mt-1 flex gap-2 items-center"
           >
             <CommandMenu
               open={!!trigger && suggestions.length > 0}
@@ -776,7 +776,7 @@ function Page() {
               onBlur={() => setTimeout(() => setTrigger(null), 120)}
               placeholder={drawing ? "Drawing…" : streaming ? `${agentName} is replying…` : drawMode ? "Describe what to design…" : `Ask ${agentName} — try /, @ or #`}
               disabled={streaming || drawing}
-              className="min-w-0 flex-1 bg-muted/30 border border-border focus:border-foreground outline-none px-4 py-3 text-base disabled:opacity-50 rounded-full"
+              className="min-w-0 flex-1 bg-muted/30 bg-foreground/[0.07] focus:border-foreground outline-none px-4 py-3 text-base disabled:opacity-50 rounded-full"
             />
             <button
               type="submit"
@@ -789,14 +789,14 @@ function Page() {
         </div>
 
         {/* ── RIGHT SIDEBAR: canvas (desktop) ── */}
-        <aside className="hidden lg:flex flex-col border-l border-border/40 bg-muted/10 p-6 overflow-y-auto">
+        <aside className="hidden lg:flex flex-col bg-muted/10 p-6 overflow-y-auto">
           <div className="flex items-center justify-between mb-4">
             <p className="text-[10px] tracking-[0.25em] uppercase text-accent">Canvas</p>
             <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
               {drawing ? "Drawing…" : lastImage ? "Latest design" : "Empty"}
             </p>
           </div>
-          <div className="flex-1 min-h-[300px] border border-border bg-background grid place-items-center overflow-hidden relative">
+          <div className="flex-1 min-h-[300px] bg-foreground/[0.07] bg-background grid place-items-center overflow-hidden relative">
             {drawing && !lastImage && (
               <div className="absolute inset-0 grid place-items-center">
                 <div className="text-center">
