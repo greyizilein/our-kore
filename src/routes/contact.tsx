@@ -73,7 +73,7 @@ function Page() {
 
           <ul className="space-y-8 self-end">
             {CHANNELS.map((c) => (
-              <li key={c.label} className="bg-paper/[0.06] p-5">
+              <li key={c.label} className="bg-foreground/[0.06] p-5">
                 <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-1">{c.label}</p>
                 <p className="font-display text-2xl">{c.value}</p>
                 <p className="text-xs text-muted-foreground mt-1">{c.note}</p>
@@ -83,7 +83,7 @@ function Page() {
         </div>
 
         {sent ? (
-          <div className="max-w-3xl bg-paper/[0.06] px-8 py-10 text-center">
+          <div className="max-w-3xl bg-foreground/[0.06] px-8 py-10 text-center">
             <p className="font-display text-2xl mb-2">Received.</p>
             <p className="text-sm text-muted-foreground">We'll reply within a working day.</p>
             <button
@@ -108,7 +108,7 @@ function Page() {
                 name="message"
                 required
                 rows={6}
-                className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none resize-none"
+                className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none resize-none"
               />
             </div>
             <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -121,7 +121,7 @@ function Page() {
               <button
                 type="submit"
                 disabled={sending}
-                className="px-10 py-4 bg-paper text-ink text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+                className="px-10 py-4 bg-foreground text-background text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
               >
                 {sending ? "Sending…" : "Send →"}
               </button>
@@ -137,7 +137,7 @@ function Field({ label, name, type = "text", required }: { label: string; name: 
   return (
     <div className="space-y-2">
       <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{label}{required && " *"}</label>
-      <input name={name} type={type} required={required} className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none" />
+      <input name={name} type={type} required={required} className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none" />
     </div>
   );
 }

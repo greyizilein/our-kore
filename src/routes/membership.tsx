@@ -78,17 +78,17 @@ function Page() {
 
         {/* The Circle — featured exclusive membership */}
         <FadeUp className="mb-20">
-          <div className="relative bg-paper/[0.09] text-paper p-10 lg:p-16 overflow-hidden">
+          <div className="relative bg-foreground/[0.06] text-foreground p-10 lg:p-16 overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-accent/10 translate-x-1/3 -translate-y-1/3 pointer-events-none" />
             <div className="relative z-10 grid lg:grid-cols-[1fr_auto] gap-10 items-start">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-paper/50 mb-4">Exclusive membership</p>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-foreground/50 mb-4">Exclusive membership</p>
                 <h2 className="font-display text-5xl lg:text-6xl font-light mb-4">The Circle</h2>
                 <div className="mb-2">
                   <span className="font-display text-4xl font-light">€2,500</span>
-                  <span className="text-sm text-paper/50 ml-2">/ year</span>
+                  <span className="text-sm text-foreground/50 ml-2">/ year</span>
                 </div>
-                <p className="text-paper/60 text-sm mb-8">
+                <p className="text-foreground/60 text-sm mb-8">
                   Globally capped at 25 members. A seat in The Circle is not bought — it is earned and held.
                 </p>
                 <ul className="space-y-3 mb-10 columns-1 sm:columns-2 gap-x-12">
@@ -100,20 +100,20 @@ function Page() {
                     "Commission slots reserved annually",
                     "Named in house archives",
                   ].map((p) => (
-                    <li key={p} className="flex gap-3 text-sm text-paper/80 break-inside-avoid">
-                      <span className="text-paper/30">—</span> {p}
+                    <li key={p} className="flex gap-3 text-sm text-foreground/80 break-inside-avoid">
+                      <span className="text-foreground/30">—</span> {p}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="shrink-0 lg:pt-2 text-right">
-                <p className="text-[10px] uppercase tracking-[0.25em] text-paper/40 mb-3">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-foreground/40 mb-3">
                   25 members · worldwide
                 </p>
                 <Link
                   to="/subscribe"
                   search={{ tier: "circle" }}
-                  className="inline-block px-8 py-4 bg-paper text-ink text-xs tracking-[0.2em] uppercase hover:bg-accent hover:text-paper transition-colors"
+                  className="inline-block px-8 py-4 bg-foreground text-background text-xs tracking-[0.2em] uppercase hover:bg-accent hover:text-paper transition-colors"
                 >
                   Apply for The Circle →
                 </Link>
@@ -159,7 +159,7 @@ function Page() {
                 <Link
                   to="/subscribe"
                   search={{ tier: t.slug }}
-                  className="mt-auto inline-block text-center py-4 text-xs tracking-[0.2em] uppercase transition-colors bg-paper text-ink hover:bg-accent hover:text-paper"
+                  className="mt-auto inline-block text-center py-4 text-xs tracking-[0.2em] uppercase transition-colors bg-foreground text-background hover:bg-accent hover:text-paper"
                 >
                   Join {t.name} →
                 </Link>

@@ -32,7 +32,7 @@ function Page() {
         <p className="text-sm text-muted-foreground mb-10">Choose a strong password.</p>
 
         <form onSubmit={onSubmit} className="space-y-5">
-          {error && <div className="px-4 py-3 border border-destructive/30 bg-destructive/10 text-sm text-destructive">{error}</div>}
+          {error && <div className="px-4 py-3  bg-destructive/10 text-sm text-destructive">{error}</div>}
           <div className="space-y-2">
             <label className="text-xs tracking-[0.15em] uppercase text-muted-foreground">New password</label>
             <input
@@ -41,7 +41,7 @@ function Page() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none"
+              className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none"
               placeholder="••••••••"
             />
           </div>

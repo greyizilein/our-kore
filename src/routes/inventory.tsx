@@ -123,7 +123,7 @@ function InventoryPage() {
             Loading inventory…
           </div>
         ) : items.length === 0 ? (
-          <div className="bg-paper/[0.06] p-16 text-center">
+          <div className="bg-foreground/[0.06] p-16 text-center">
             <p className="font-display text-3xl font-light mb-3">No active collection</p>
             <p className="text-sm text-muted-foreground">
               Inventory will appear here when a collection is live.

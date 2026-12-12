@@ -57,22 +57,21 @@ function SystemPage() {
   return (
     <SiteShell padTop={false}>
       {/* HERO */}
-      <section className="relative h-[100svh] overflow-hidden flex flex-col justify-end px-6 md:px-12 pb-20">
-        <LazyVideo src="/media/walk.mp4" className="absolute inset-0 h-full w-full opacity-60" preload="auto" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_60%)]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-        <div className="absolute right-6 md:right-12 top-1/2 -translate-y-1/2 [writing-mode:vertical-lr] text-[10px] tracking-[0.3em] uppercase text-muted-foreground">Scroll ↓</div>
+      <section className="relative h-[100svh] overflow-hidden flex flex-col justify-end px-6 md:px-12 pb-20 bg-void text-paper">
+        <LazyVideo src="/media/walk.mp4" className="absolute inset-0 h-full w-full" preload="auto" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.35)_0%,transparent_30%,rgb(0_0_0/0.65)_70%,rgb(0_0_0/0.7)_88%,var(--background)_100%)]" />
+        <div className="absolute right-6 md:right-12 top-1/2 -translate-y-1/2 [writing-mode:vertical-lr] text-[10px] tracking-[0.3em] uppercase text-paper/60">Scroll ↓</div>
         <div className="relative">
-          <p className="text-[11px] tracking-[0.4em] uppercase text-accent mb-6">— {heroEyebrow}</p>
-          <h1 className="font-display text-[clamp(3rem,7vw,7rem)] font-light leading-[0.9] mb-5">Our<br /><em className="text-muted-foreground">Kore</em></h1>
-          <p className="text-sm text-muted-foreground max-w-md leading-relaxed">{heroSubtitle}</p>
+          <p className="eyebrow text-paper/70 mb-6">— {heroEyebrow}</p>
+          <h1 className="font-display text-[clamp(3rem,7vw,7rem)] font-light leading-[0.9] mb-5">Our<br /><em className="text-paper/70">Kore</em></h1>
+          <p className="text-base text-paper/80 max-w-md leading-relaxed">{heroSubtitle}</p>
         </div>
       </section>
 
       {/* STATS */}
       <div ref={addRef} className="reveal grid grid-cols-2 md:grid-cols-4 gap-3 bg-background px-3">
         {STATS.map((s) => (
-          <div key={s.label} className="bg-paper/[0.06] p-8 md:p-10">
+          <div key={s.label} className="bg-foreground/[0.06] p-8 md:p-10">
             <div className="font-display text-4xl md:text-5xl font-light leading-none mb-3">
               {s.em === "%" || s.em === "×" ? (<>{s.v}<em className="text-accent">{s.em}</em></>) : <em className="text-accent not-italic">{s.v}</em>}
             </div>
@@ -104,7 +103,7 @@ function SystemPage() {
         <p className="text-sm text-muted-foreground max-w-xl mb-16">Each material choice is deliberate. Nothing is default. The textiles are as considered as the cut.</p>
         <div className="grid md:grid-cols-3 gap-3">
           {FOUNDATIONS.map((m) => (
-            <div key={m.n} className="bg-paper/[0.06] p-8 md:p-10">
+            <div key={m.n} className="bg-foreground/[0.06] p-8 md:p-10">
               <div className="font-display text-2xl text-accent italic mb-4">{m.n}</div>
               <h3 className="font-display text-2xl font-light mb-3">{m.t}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{m.d}</p>
@@ -114,7 +113,7 @@ function SystemPage() {
       </div>
 
       {/* QUOTE BAND */}
-      <div ref={addRef} className="reveal bg-ink text-paper py-24 md:py-32 px-6 md:px-12">
+      <div ref={addRef} className="reveal bg-foreground/[0.06] text-foreground py-24 md:py-32 px-6 md:px-12">
         <blockquote className="font-display text-3xl md:text-5xl font-light leading-tight max-w-4xl mx-auto text-center">
           "Engineered for the body that moves with <em className="text-accent">purpose</em>."
         </blockquote>
@@ -128,7 +127,7 @@ function SystemPage() {
         </div>
         <div className="space-y-3">
           {PRINCIPLES.map((p, i) => (
-            <button key={p.n} onClick={() => setOpen(i === open ? -1 : i)} className="w-full text-left p-6 bg-paper/[0.06] grid grid-cols-[60px_1fr_40px] gap-6 items-start group">
+            <button key={p.n} onClick={() => setOpen(i === open ? -1 : i)} className="w-full text-left p-6 bg-foreground/[0.06] grid grid-cols-[60px_1fr_40px] gap-6 items-start group">
               <div className="font-display text-base text-accent italic">{p.n}</div>
               <div>
                 <h3 className="font-display text-2xl md:text-3xl font-light mb-2 group-hover:text-accent transition-colors">{p.t}</h3>
@@ -152,8 +151,8 @@ function SystemPage() {
           <h2 className="font-display text-5xl md:text-7xl font-light leading-[0.95] mb-4">Explore<br />The Collection</h2>
           <p className="text-sm text-muted-foreground mb-12">All collections. One wardrobe logic. Zero restocks.</p>
           <div className="flex gap-3 justify-center flex-wrap">
-            <Link to="/collection" className="inline-flex items-center gap-3 bg-paper text-ink px-10 py-4 text-[11px] tracking-[0.28em] uppercase hover:bg-accent transition-colors">View Collection →</Link>
-            <Link to="/manifesto" className="inline-flex items-center gap-3 bg-paper/[0.08] text-paper/80 px-10 py-4 text-[11px] tracking-[0.26em] uppercase hover:border-foreground hover:text-foreground transition-colors">Read Manifesto</Link>
+            <Link to="/collection" className="inline-flex items-center gap-3 bg-foreground text-background px-10 py-4 text-[11px] tracking-[0.28em] uppercase hover:bg-accent transition-colors">View Collection →</Link>
+            <Link to="/manifesto" className="inline-flex items-center gap-3 bg-foreground/[0.08] text-foreground/80 px-10 py-4 text-[11px] tracking-[0.26em] uppercase hover:border-foreground hover:text-foreground transition-colors">Read Manifesto</Link>
           </div>
         </div>
       </div>

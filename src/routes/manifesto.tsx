@@ -95,7 +95,7 @@ function SignBook() {
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
             required
-            className="bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none w-52"
+            className="bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none w-52"
           />
           <button
             type="submit"
@@ -126,7 +126,7 @@ function Page() {
         align="left"
       />
       <section className="px-6 lg:px-10 max-w-[1100px] mx-auto pb-32 pt-12">
-        <p className="max-w-2xl text-lg text-paper/75 leading-relaxed mb-24 font-display italic whitespace-pre-line">
+        <p className="max-w-2xl text-lg text-foreground/75 leading-relaxed mb-24 font-display italic whitespace-pre-line">
           {intro}
         </p>
 

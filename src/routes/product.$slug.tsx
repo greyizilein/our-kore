@@ -194,7 +194,7 @@ function Page() {
                       className={`py-3 text-xs border transition-all duration-200 ${
                         size === s
                           ? "border-foreground text-foreground"
-                          : "border-transparent bg-paper/[0.07] text-muted-foreground hover:text-foreground"
+                          : "border-transparent bg-foreground/[0.07] text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {s}
@@ -256,7 +256,7 @@ function Page() {
                 className={`w-full py-3 border text-xs tracking-[0.2em] uppercase transition-colors ${
                   isBookmarked
                     ? "border-accent text-accent"
-                    : "border-transparent bg-paper/[0.07] text-muted-foreground hover:text-foreground"
+                    : "border-transparent bg-foreground/[0.07] text-muted-foreground hover:text-foreground"
                 }`}
                 whileTap={{ scale: 0.98 }}
               >

@@ -86,7 +86,7 @@ function Page() {
         value={p[key]}
         onChange={(e) => setP({ ...p, [key]: e.target.value })}
         placeholder={placeholder}
-        className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none"
+        className="w-full bg-muted/40 bg-foreground/[0.07] px-4 py-3 text-sm focus:border-accent outline-none"
       />
     </div>
   );
@@ -117,7 +117,7 @@ function Page() {
                 {F("Sizing", "sizing", "EU 40 · M · 32W")}
               </section>
 
-              <section className="space-y-5 border-t border-border/40 pt-8">
+              <section className="space-y-5  pt-8">
                 <p className="text-[11px] tracking-[0.25em] uppercase text-accent">Your Agent</p>
                 {F("Agent name", "agent_name", "KORE")}
                 {F("Agent tone", "agent_tone", "warm, witty, friend-like")}
@@ -136,7 +136,7 @@ function Page() {
                 </button>
                 <button
                   onClick={onSignOut}
-                  className="px-8 py-3 border border-border text-sm tracking-[0.15em] uppercase hover:border-foreground transition-colors"
+                  className="px-8 py-3 bg-foreground/[0.07] text-sm tracking-[0.15em] uppercase hover:border-foreground transition-colors"
                 >
                   Sign out
                 </button>

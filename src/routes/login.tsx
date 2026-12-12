@@ -131,7 +131,7 @@ function Page() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
+                  className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
                   placeholder="Your name"
                   autoComplete="name"
                 />
@@ -143,7 +143,7 @@ function Page() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
+                className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
                 placeholder="you@email.com"
                 autoComplete="email"
                 required
@@ -155,7 +155,7 @@ function Page() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
+                className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
                 placeholder="••••••••"
                 autoComplete={mode === "signin" ? "current-password" : "new-password"}
                 required

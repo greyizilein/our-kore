@@ -195,7 +195,7 @@ function Page() {
             </div>
           </form>
 
-          <aside className="lg:sticky lg:top-28 self-start bg-paper/[0.06] p-8 space-y-6">
+          <aside className="lg:sticky lg:top-28 self-start bg-foreground/[0.06] p-8 space-y-6">
             <h2 className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Your bag</h2>
             <ul className="space-y-3">
               {enriched.map((l) => (
@@ -242,7 +242,7 @@ function Field({ name, label, type = "text", required, defaultValue }: { name: s
   return (
     <div className="space-y-2">
       <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{label}{required && " *"}</label>
-      <input name={name} type={type} required={required} defaultValue={defaultValue} className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors duration-200" />
+      <input name={name} type={type} required={required} defaultValue={defaultValue} className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors duration-200" />
     </div>
   );
 }

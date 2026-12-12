@@ -30,7 +30,7 @@ export function SubscriptionSection({ compact = false }: { compact?: boolean }) 
             onChange={(e) => setEmail(e.target.value)}
             placeholder="your@email.com"
             required
-            className="flex-1 bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none"
+            className="flex-1 bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none"
           />
           <button
             type="submit"

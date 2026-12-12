@@ -73,7 +73,7 @@ function Page() {
 
           {/* Excerpt */}
           {post.excerpt && (
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 border-l-2 border-accent/40 pl-4">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 pl-0">
               {post.excerpt}
             </p>
           )}
