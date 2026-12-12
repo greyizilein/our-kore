@@ -16,7 +16,7 @@ export const Route = createFileRoute("/journal/$slug")({
         <div>
           <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">404</p>
           <h1 className="font-display text-3xl font-light mb-4">No such note.</h1>
-          <Link to="/journal" className="text-sm text-accent border-b border-accent/30">← Back to the Journal</Link>
+          <Link to="/journal" className="text-sm text-accent">← Back to the Journal</Link>
         </div>
       </section>
     </SiteShell>
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/journal/$slug")({
       <section className="min-h-[60vh] grid place-items-center text-center px-6">
         <div>
           <p className="text-sm text-destructive mb-2">{error.message}</p>
-          <Link to="/journal" className="text-sm text-accent border-b border-accent/30">← Back to the Journal</Link>
+          <Link to="/journal" className="text-sm text-accent">← Back to the Journal</Link>
         </div>
       </section>
     </SiteShell>

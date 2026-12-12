@@ -87,7 +87,7 @@ function InventoryPage() {
     <SiteShell>
       <div className="mx-auto max-w-[1200px] px-6 md:px-10 pt-24 pb-24">
         {/* Header */}
-        <div className="border-b border-border pb-8 mb-14">
+        <div className="mb-14">
           <div className="flex items-start justify-between gap-6 flex-wrap">
             <div>
               <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">
@@ -123,7 +123,7 @@ function InventoryPage() {
             Loading inventory…
           </div>
         ) : items.length === 0 ? (
-          <div className="border border-border p-16 text-center">
+          <div className="bg-paper/[0.06] p-16 text-center">
             <p className="font-display text-3xl font-light mb-3">No active collection</p>
             <p className="text-sm text-muted-foreground">
               Inventory will appear here when a collection is live.
@@ -220,7 +220,7 @@ function InventoryPage() {
 
         {/* Footer note */}
         {items.length > 0 && (
-          <div className="mt-12 border-t border-border pt-6 flex flex-col sm:flex-row justify-between gap-4 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+          <div className="mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-4 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
             <span>Counts update in real time · booked + sold considered unavailable</span>
             <span>
               Last updated:{" "}

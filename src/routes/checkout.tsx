@@ -47,7 +47,7 @@ function Page() {
         <section className="pt-32 max-w-2xl mx-auto px-6 text-center min-h-[60vh]">
           <p className="text-xs tracking-[0.25em] uppercase text-accent mb-4">Checkout</p>
           <h1 className="font-display text-4xl mb-6">Your bag is empty</h1>
-          <Link to="/collection" className="inline-block px-8 py-4 bg-accent text-accent-foreground text-xs tracking-[0.2em] uppercase">
+          <Link to="/collection" className="inline-block px-8 py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase">
             Browse collection →
           </Link>
         </section>
@@ -95,7 +95,7 @@ function Page() {
   return (
     <SiteShell>
       <section className="pt-28 px-6 lg:px-10 max-w-[1400px] mx-auto pb-32 min-h-screen">
-        <div className="border-b border-border/40 pb-8 mb-12">
+        <div className="mb-12">
           <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">Checkout</p>
           <h1 className="font-display text-5xl font-light">Almost <em>yours</em>.</h1>
         </div>
@@ -111,7 +111,7 @@ function Page() {
             {/* Address */}
             <FadeUp>
               <fieldset className="space-y-5">
-                <Legend n="01" title="Delivery to" />
+                <Legend n="I" title="Delivery to" />
                 <div className="grid md:grid-cols-2 gap-4">
                   <Field name="full_name" label="Full name" required />
                   <Field name="email" label="Email" type="email" required defaultValue={user?.email} />
@@ -127,7 +127,7 @@ function Page() {
             {/* Shipping */}
             <FadeUp delay={0.08}>
               <fieldset className="space-y-5">
-                <Legend n="02" title="How it travels" />
+                <Legend n="II" title="How it travels" />
                 <div className="space-y-2">
                   {SHIPPING_OPTIONS.map((s) => (
                     <motion.label
@@ -153,7 +153,7 @@ function Page() {
             {/* Payment */}
             <FadeUp delay={0.14}>
               <fieldset className="space-y-5">
-                <Legend n="03" title="Payment" />
+                <Legend n="III" title="Payment" />
                 <div className="px-5 py-4 border border-border/60 bg-muted/20 text-sm text-muted-foreground">
                   Secured by <span className="text-foreground">Paystack</span>. You'll be taken to Paystack's hosted page to pay by card, bank transfer, USSD or Apple Pay. We never see your card details.
                 </div>
@@ -168,11 +168,11 @@ function Page() {
                     tabIndex={0}
                     onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setAgreed((v) => !v); } }}
                   >
-                    {agreed && <span className="text-accent-foreground text-[10px] leading-none">✓</span>}
+                    {agreed && <span className="text-paper text-[10px] leading-none">✓</span>}
                   </span>
                   <span onClick={() => setAgreed((v) => !v)}>
                     I've read the{" "}
-                    <Link to="/manifesto" className="text-accent border-b border-accent/30 hover:border-accent" onClick={(e) => e.stopPropagation()}>manifesto</Link>
+                    <Link to="/manifesto" className="text-accent" onClick={(e) => e.stopPropagation()}>manifesto</Link>
                     {" "}and accept the terms.
                   </span>
                 </label>
@@ -183,7 +183,7 @@ function Page() {
               <motion.button
                 type="submit"
                 disabled={placing || !agreed}
-                className="px-12 py-5 bg-accent text-accent-foreground text-sm tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+                className="px-12 py-5 bg-accent text-paper text-sm tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
                 whileTap={{ scale: 0.97 }}
               >
                 {placing ? "Opening Paystack…" : `Pay ${formatPrice(total, currency)} →`}
@@ -195,9 +195,9 @@ function Page() {
             </div>
           </form>
 
-          <aside className="lg:sticky lg:top-28 self-start border border-border/40 p-8 space-y-6">
+          <aside className="lg:sticky lg:top-28 self-start bg-paper/[0.06] p-8 space-y-6">
             <h2 className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Your bag</h2>
-            <ul className="divide-y divide-border/40">
+            <ul className="space-y-3">
               {enriched.map((l) => (
                 <li key={`${l.slug}-${l.size}-${l.color}`} className="flex gap-4 py-4">
                   <div className="relative w-16 aspect-[3/4] bg-muted/30 shrink-0">
@@ -211,12 +211,12 @@ function Page() {
                 </li>
               ))}
             </ul>
-            <div className="space-y-2 text-sm border-t border-border/40 pt-4">
+            <div className="space-y-2 text-sm pt-4">
               <Row label="Subtotal" value={formatPrice(subtotal, currency)} />
               <Row label="Shipping" value={ship.price === 0 ? "Free" : formatPrice(ship.price, currency)} />
               <Row label="Tax" value="Inclusive" muted />
             </div>
-            <div className="border-t border-border/40 pt-4 flex justify-between font-display text-xl">
+            <div className="pt-4 flex justify-between font-display text-xl">
               <span>Total</span>
               <span className="tabular-nums">{formatPrice(total, currency)}</span>
             </div>
@@ -242,7 +242,7 @@ function Field({ name, label, type = "text", required, defaultValue }: { name: s
   return (
     <div className="space-y-2">
       <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{label}{required && " *"}</label>
-      <input name={name} type={type} required={required} defaultValue={defaultValue} className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none transition-colors duration-200" />
+      <input name={name} type={type} required={required} defaultValue={defaultValue} className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors duration-200" />
     </div>
   );
 }

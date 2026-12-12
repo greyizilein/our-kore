@@ -759,7 +759,7 @@ function Page() {
               onClick={() => setDrawMode((v) => !v)}
               aria-pressed={drawMode}
               title="Toggle design / draw mode"
-              className={`shrink-0 h-10 w-10 grid place-items-center border transition-colors rounded-full ${drawMode ? "bg-accent text-accent-foreground border-accent" : "border-border hover:border-foreground"}`}
+              className={`shrink-0 h-10 w-10 grid place-items-center border transition-colors rounded-full ${drawMode ? "bg-accent text-paper border-accent" : "border-border hover:border-foreground"}`}
             >
               <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden>
                 <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
@@ -781,7 +781,7 @@ function Page() {
             <button
               type="submit"
               disabled={streaming || drawing || !draft.trim()}
-              className="shrink-0 px-4 sm:px-6 py-3 bg-accent text-accent-foreground text-[10px] sm:text-xs tracking-[0.2em] uppercase rounded-full disabled:opacity-50"
+              className="shrink-0 px-4 sm:px-6 py-3 bg-accent text-paper text-[10px] sm:text-xs tracking-[0.2em] uppercase rounded-full disabled:opacity-50"
             >
               {drawMode ? "Draw" : "Send"} →
             </button>

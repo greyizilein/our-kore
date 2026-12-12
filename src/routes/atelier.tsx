@@ -39,7 +39,7 @@ function Page() {
         align="left"
       />
       <section className="px-6 lg:px-10 max-w-[1500px] mx-auto pb-32 pt-16">
-        <p className="max-w-2xl text-base text-muted-foreground leading-relaxed mb-20 font-display italic whitespace-pre-line">
+        <p className="max-w-2xl text-base text-paper/75 leading-relaxed mb-20 font-display italic whitespace-pre-line">
           {intro}
         </p>
 
@@ -48,7 +48,7 @@ function Page() {
             <article key={h.city} className={i % 2 ? "md:translate-y-24" : ""}>
               <div className="relative aspect-[4/5] overflow-hidden bg-muted/30 mb-6">
                 <img src={h.img} alt={h.city} className="absolute inset-0 h-full w-full object-cover" />
-                <span className="absolute top-6 left-6 font-display text-7xl text-background/30 mix-blend-difference leading-none">0{i + 1}</span>
+                <span className="absolute top-6 left-6 font-display text-7xl text-background/30 mix-blend-difference leading-none">{["I","II","III","IV"][i]}</span>
               </div>
               <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-2">{h.years}</p>
               <h2 className="font-display text-3xl md:text-4xl font-light">{h.city}</h2>
@@ -57,11 +57,11 @@ function Page() {
           ))}
         </div>
 
-        <div className="mt-32 grid lg:grid-cols-[1fr_auto] gap-8 items-end border-t border-border/40 pt-12">
+        <div className="mt-32 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
           <p className="font-display italic text-2xl md:text-3xl max-w-2xl leading-snug whitespace-pre-line">
             "{quote}"
           </p>
-          <Link to="/contact" className="self-start lg:self-end px-8 py-4 bg-accent text-accent-foreground text-xs tracking-[0.2em] uppercase">
+          <Link to="/contact" className="self-start lg:self-end px-8 py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase">
             Visit a house →
           </Link>
         </div>

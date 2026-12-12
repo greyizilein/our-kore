@@ -75,7 +75,7 @@ function Page() {
 
   return (
     <SiteShell>
-      <section className="pt-24 grid lg:grid-cols-[1.4fr_1fr] gap-0 min-h-screen">
+      <section className="pt-24 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-0 min-h-screen overflow-x-clip [&>*]:min-w-0">
         {/* Gallery */}
         <div className="bg-muted/20 px-4 lg:px-12 py-12 flex flex-col gap-4">
           <div className="relative aspect-[9/16] sm:aspect-[4/5] overflow-hidden group bg-[#f6f3f0]">
@@ -102,7 +102,7 @@ function Page() {
                   key={src}
                   onClick={() => setActiveImg(i)}
                   className={`relative aspect-square w-20 overflow-hidden border transition-all duration-300 ${
-                    i === activeImg ? "border-foreground scale-[1.04]" : "border-border/40 hover:border-foreground/50"
+                    i === activeImg ? "border-foreground scale-[1.04]" : "border-transparent hover:border-foreground/50"
                   }`}
                 >
                   <img src={src} alt="" className="absolute inset-0 h-full w-full object-contain object-top bg-[#f6f3f0]" />
@@ -150,7 +150,7 @@ function Page() {
           </StaggerChild>
 
           <StaggerChild>
-            <dl className="mt-8 grid grid-cols-2 gap-y-4 text-xs max-w-md border-t border-border/40 pt-6">
+            <dl className="mt-8 grid grid-cols-2 gap-y-4 text-xs max-w-md">
               <dt className="uppercase tracking-[0.2em] text-muted-foreground">Fabric</dt>
               <dd>{product.fabric}</dd>
               <dt className="uppercase tracking-[0.2em] text-muted-foreground">Origin</dt>
@@ -170,7 +170,7 @@ function Page() {
                       onClick={() => setColor(c.name)}
                       aria-label={c.name}
                       className={`w-9 h-9 rounded-full border-2 transition-all duration-300 ${
-                        color === c.name ? "border-foreground scale-[1.18] shadow-[0_0_0_2px_var(--background)]" : "border-border/40 hover:scale-105"
+                        color === c.name ? "border-foreground scale-[1.18] shadow-[0_0_0_2px_var(--background)]" : "border-transparent hover:scale-105"
                       }`}
                       style={{ backgroundColor: c.hex }}
                     />
@@ -194,7 +194,7 @@ function Page() {
                       className={`py-3 text-xs border transition-all duration-200 ${
                         size === s
                           ? "border-foreground text-foreground"
-                          : "border-border/40 text-muted-foreground hover:text-foreground hover:border-foreground/40"
+                          : "border-transparent bg-paper/[0.07] text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {s}
@@ -211,7 +211,7 @@ function Page() {
                   <motion.button
                     key="add"
                     onClick={increment}
-                    className="w-full py-4 bg-accent text-accent-foreground text-sm tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors active:scale-[0.98]"
+                    className="w-full py-4 bg-accent text-paper text-sm tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors active:scale-[0.98]"
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
@@ -256,7 +256,7 @@ function Page() {
                 className={`w-full py-3 border text-xs tracking-[0.2em] uppercase transition-colors ${
                   isBookmarked
                     ? "border-accent text-accent"
-                    : "border-border text-muted-foreground hover:text-foreground hover:border-foreground"
+                    : "border-transparent bg-paper/[0.07] text-muted-foreground hover:text-foreground"
                 }`}
                 whileTap={{ scale: 0.98 }}
               >

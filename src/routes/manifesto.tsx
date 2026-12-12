@@ -56,7 +56,7 @@ function SignBook() {
   if (signedName) {
     return (
       <motion.div
-        className="mt-32 border-t border-border/40 pt-16"
+        className="mt-32"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -81,7 +81,7 @@ function SignBook() {
   }
 
   return (
-    <div className="mt-32 border-t border-border/40 pt-16">
+    <div className="mt-32">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
         <div className="max-w-md">
           <p className="text-xs uppercase tracking-[0.25em] text-accent mb-3">Sign the book</p>
@@ -95,12 +95,12 @@ function SignBook() {
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
             required
-            className="bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none w-52"
+            className="bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none w-52"
           />
           <button
             type="submit"
             disabled={signing || !name.trim()}
-            className="px-7 py-3 bg-accent text-accent-foreground text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+            className="px-7 py-3 bg-accent text-paper text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
           >
             {signing ? "Signing…" : "Sign →"}
           </button>
@@ -126,14 +126,14 @@ function Page() {
         align="left"
       />
       <section className="px-6 lg:px-10 max-w-[1100px] mx-auto pb-32 pt-12">
-        <p className="max-w-2xl text-lg text-muted-foreground leading-relaxed mb-24 font-display italic whitespace-pre-line">
+        <p className="max-w-2xl text-lg text-paper/75 leading-relaxed mb-24 font-display italic whitespace-pre-line">
           {intro}
         </p>
 
         <ol className="space-y-16 lg:space-y-24">
           {TENETS.map((t, i) => (
             <FadeUp key={t.n} delay={i * 0.04}>
-              <li className="grid grid-cols-[80px_1fr] md:grid-cols-[140px_1fr] gap-6 md:gap-12 border-t border-border/40 pt-10">
+              <li className="grid grid-cols-[80px_1fr] md:grid-cols-[140px_1fr] gap-6 md:gap-12 pt-10">
                 <SlideLeft delay={i * 0.04 + 0.05}>
                   <span className="font-display text-5xl md:text-7xl text-accent leading-none">{t.n}</span>
                 </SlideLeft>

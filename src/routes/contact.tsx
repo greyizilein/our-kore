@@ -60,7 +60,7 @@ function Page() {
   return (
     <SiteShell>
       <section className="pt-28 px-6 lg:px-10 max-w-[1300px] mx-auto pb-32">
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-16 lg:gap-24 border-b border-border/40 pb-16 mb-20">
+        <div className="grid lg:grid-cols-[1fr_1fr] gap-16 lg:gap-24 pb-16 mb-20">
           <div>
             <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3">{eyebrow}</p>
             <h1 className="font-display text-5xl md:text-7xl font-light leading-[0.92]">
@@ -73,7 +73,7 @@ function Page() {
 
           <ul className="space-y-8 self-end">
             {CHANNELS.map((c) => (
-              <li key={c.label} className="border-t border-border/40 pt-4">
+              <li key={c.label} className="bg-paper/[0.06] p-5">
                 <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-1">{c.label}</p>
                 <p className="font-display text-2xl">{c.value}</p>
                 <p className="text-xs text-muted-foreground mt-1">{c.note}</p>
@@ -83,7 +83,7 @@ function Page() {
         </div>
 
         {sent ? (
-          <div className="max-w-3xl border border-accent/30 bg-accent/5 px-8 py-10 text-center">
+          <div className="max-w-3xl bg-paper/[0.06] px-8 py-10 text-center">
             <p className="font-display text-2xl mb-2">Received.</p>
             <p className="text-sm text-muted-foreground">We'll reply within a working day.</p>
             <button
@@ -108,7 +108,7 @@ function Page() {
                 name="message"
                 required
                 rows={6}
-                className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none resize-none"
+                className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none resize-none"
               />
             </div>
             <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -121,7 +121,7 @@ function Page() {
               <button
                 type="submit"
                 disabled={sending}
-                className="px-10 py-4 bg-accent text-accent-foreground text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+                className="px-10 py-4 bg-paper text-ink text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
               >
                 {sending ? "Sending…" : "Send →"}
               </button>
@@ -137,7 +137,7 @@ function Field({ label, name, type = "text", required }: { label: string; name: 
   return (
     <div className="space-y-2">
       <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{label}{required && " *"}</label>
-      <input name={name} type={type} required={required} className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none" />
+      <input name={name} type={type} required={required} className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none" />
     </div>
   );
 }

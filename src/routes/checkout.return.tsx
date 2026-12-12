@@ -47,7 +47,7 @@ function Page() {
               <h1 className="font-display text-4xl font-light mb-4">Thank you. <em>Truly.</em></h1>
               <p className="text-sm text-muted-foreground mb-8">Your order is recorded. The atelier will be in touch with shipping details shortly.</p>
               <div className="flex gap-3 justify-center">
-                <Link to="/dashboard" className="px-6 py-3 bg-accent text-accent-foreground text-[11px] tracking-[0.2em] uppercase">My space →</Link>
+                <Link to="/dashboard" className="px-6 py-3 bg-accent text-paper text-[11px] tracking-[0.2em] uppercase">My space →</Link>
                 <Link to="/collection" className="px-6 py-3 border border-border text-[11px] tracking-[0.2em] uppercase">Keep browsing</Link>
               </div>
             </>

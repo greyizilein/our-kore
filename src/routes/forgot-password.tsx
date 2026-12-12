@@ -47,14 +47,14 @@ function Page() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full bg-muted/40 border border-border px-4 py-3 text-sm focus:border-accent outline-none"
+                className="w-full bg-paper/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none"
                 placeholder="you@email.com"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-accent text-accent-foreground text-sm tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+              className="w-full py-4 bg-accent text-paper text-sm tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
             >
               {loading ? "..." : "Send reset link →"}
             </button>

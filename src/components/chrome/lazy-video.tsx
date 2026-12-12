@@ -17,14 +17,22 @@ type Props = {
  *  - uses preload="metadata" so the browser doesn't pull the whole file
  *  - autoplays muted+inline once visible, pauses when scrolled away
  */
+/** Local films have a matching still in /posters (same file name), so every
+ *  frame shows a picture straight away instead of a black box. */
+function autoPoster(src: string): string | undefined {
+  const m = src.match(/^\/(?:media|v-theme)\/([\w-]+)\.mp4$/);
+  return m ? `/posters/${m[1]}.jpg` : undefined;
+}
+
 export function LazyVideo({
   src,
-  poster,
+  poster: posterProp,
   className,
   rootMargin = "200px",
   loop = true,
   preload = "metadata",
 }: Props) {
+  const poster = posterProp ?? autoPoster(src);
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
