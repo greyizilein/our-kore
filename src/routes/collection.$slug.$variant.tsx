@@ -112,7 +112,7 @@ function VariantPage() {
       {/* Header */}
       <FadeUp>
       <section className="pt-6 pb-10 px-3 sm:px-6 lg:px-10 max-w-[1600px] mx-auto">
-        <div className="border-b border-border/40 pb-10">
+        <div className="pb-10">
           <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3">{c.name} · N° {v.numeral}</p>
           <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-light leading-[0.9]">
             <em className="italic">{v.name}</em>
@@ -199,7 +199,7 @@ function VariantPage() {
       {/* Materials */}
       {v.materials && (
         <section className="px-3 sm:px-6 lg:px-10 max-w-[1600px] mx-auto pb-20">
-          <div className="border-t border-border/40 pt-10">
+          <div className="pt-10">
             <p className="text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-2">Materials</p>
             <p className="text-sm leading-relaxed max-w-2xl">{v.materials}</p>
           </div>
