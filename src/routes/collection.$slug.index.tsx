@@ -98,7 +98,7 @@ function CollectionPage() {
       {/* Header — collection story */}
       <FadeUp>
       <section className="pt-8 pb-10 px-3 sm:px-6 lg:px-10 max-w-[1600px] mx-auto">
-        <div className="border-b border-border/40 pb-10">
+        <div className="pb-10">
           <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3">{c.tagline}</p>
           <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-light leading-[0.9]">
             <em className="italic">{c.name}</em>
@@ -145,7 +145,7 @@ function CollectionPage() {
 
       {/* Editorial detail */}
       <section className="px-3 sm:px-6 lg:px-10 max-w-[1600px] mx-auto pb-20">
-        <div className="border-t border-border/40 pt-12">
+        <div className="pt-12">
           <div className="grid lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5">
               <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-4">On this chapter</p>

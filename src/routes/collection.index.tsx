@@ -40,7 +40,7 @@ function GalleryPage() {
   return (
     <SiteShell>
       <section className="pt-24 sm:pt-28 pb-8 sm:pb-12 px-3 sm:px-6 lg:px-10 max-w-[1600px] mx-auto">
-        <FadeUp className="border-b border-border/40 pb-8 sm:pb-12">
+        <FadeUp className="pb-8 sm:pb-12">
           <p className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-accent mb-3 sm:mb-4">{cEyebrow}</p>
           <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-light leading-[0.9] max-w-3xl">
             <em className="italic">{cTitle}</em>
