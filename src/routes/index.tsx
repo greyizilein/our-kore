@@ -176,8 +176,8 @@ function Index() {
               <span className="inline-block bg-paper text-ink px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
                 New Release
               </span>
-              <h2 className="mt-5 font-display font-light text-[clamp(5.5rem,16vw,11rem)] leading-[0.82] tracking-[-0.05em]">
-                FORMME <br className="sm:hidden" /><em>I</em>
+              <h2 className="mt-5 font-display font-light whitespace-nowrap text-[clamp(3.25rem,15.5vw,11rem)] leading-[0.9] tracking-[-0.05em]">
+                FORMME <em>I</em>
               </h2>
               <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-paper/75">
                 The complete outer shirt, inner layer and relaxed cuffed trouser system. Available as a full set.
@@ -205,13 +205,13 @@ function Index() {
                 transition={{ duration: 1, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="group block">
-                  <div className="relative aspect-[9/16] sm:aspect-[3/4] overflow-hidden bg-bone">
+                  <div className="relative aspect-[9/16] sm:aspect-[3/4] overflow-hidden bg-[#e6e0db]">
                     <img
                       src={look.src}
                       alt={`FORMME I in ${look.name}`}
                       loading="lazy"
                       decoding="async"
-                      className="absolute inset-0 h-full w-full object-contain object-top mix-blend-multiply transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+                      className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
                     />
                     <span className="absolute top-4 left-4 bg-paper text-ink px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
                       New Release
