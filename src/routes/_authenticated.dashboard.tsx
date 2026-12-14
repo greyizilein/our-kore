@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "My Space — KORE" }] }),
 });
 
-type Panel = "overview" | "fit" | "orders" | "saved" | "agent" | "theme" | "account" | "piece";
+type Panel = "overview" | "fit" | "orders" | "saved" | "theme" | "account" | "piece";
 
 const NAV: { id: Panel; label: string; icon: string; section: string }[] = [
   { id: "piece",    label: "My Piece",    icon: "▤",  section: "My Piece" },
@@ -27,7 +27,6 @@ const NAV: { id: Panel; label: string; icon: string; section: string }[] = [
   { id: "fit",      label: "Fit Studio",  icon: "◎",  section: "My Space" },
   { id: "orders",   label: "My Orders",   icon: "◻",  section: "My Space" },
   { id: "saved",    label: "Saved Pieces",icon: "◇",  section: "My Space" },
-  { id: "agent",    label: "My Agent",    icon: "✦",  section: "Intelligence" },
   { id: "theme",    label: "Theme",       icon: "◑",  section: "Preferences" },
   { id: "account",  label: "Account",     icon: "◯",  section: "Preferences" },
 ];
@@ -362,9 +361,6 @@ function Dashboard() {
               </Section>
             )}
 
-            {panel === "agent" && (
-              <AgentPanel profile={profile} onSave={update} />
-            )}
 
             {panel === "theme" && (
               <ThemePanel theme={theme} flash={flash} />
@@ -768,53 +764,6 @@ function FitPanel({ profile, onSave }: { profile: Profile | null; onSave: (p: Pa
         <button onClick={() => onSave(f)} className="px-7 py-3 bg-accent text-accent-foreground text-xs tracking-[0.15em] uppercase hover:opacity-90">
           Save measurements →
         </button>
-      </div>
-    </Section>
-  );
-}
-
-function AgentPanel({ profile, onSave }: { profile: Profile | null; onSave: (p: Partial<Profile>) => void }) {
-  const [name, setName] = useState(profile?.agent_name ?? "KORE");
-  const [style, setStyle] = useState(profile?.agent_style ?? "balanced");
-  useEffect(() => {
-    if (profile) {
-      const n = profile.agent_name ?? "KORE";
-      setName(n);
-      setStyle(profile.agent_style ?? "balanced");
-      // Sync the canonical agent name into localStorage so the concierge picks it up.
-      import("@/lib/agent-name").then((m) => m.setAgentName(n));
-    }
-  }, [profile]);
-
-  return (
-    <Section eyebrow="My Agent" title={<>AI <em>Personalisation</em></>} sub="Your agent is a private KORE intelligence. Name it and tune its responses.">
-      <div className="bg-foreground/[0.07] bg-muted/20 p-6 mb-6">
-        <p className="text-[11px] tracking-[0.18em] uppercase text-accent mb-3">Agent Name</p>
-        <input value={name} onChange={(e) => setName(e.target.value)}
-          className="w-full bg-background bg-foreground/[0.07] px-3 py-2 text-sm focus:border-accent outline-none" />
-        <div className="font-display text-3xl text-accent mt-4 tracking-[0.05em]">{name || "KORE"}</div>
-      </div>
-      <div className="bg-foreground/[0.07] bg-muted/20 p-6 mb-6">
-        <p className="text-[11px] tracking-[0.18em] uppercase text-accent mb-3">Response Style</p>
-        {["concise", "balanced", "detailed"].map((s) => (
-          <label key={s} className="flex items-center gap-3 py-2 cursor-pointer">
-            <input type="radio" name="style" value={s} checked={style === s} onChange={() => setStyle(s)} className="accent-accent" />
-            <span className="text-sm capitalize">{s}</span>
-          </label>
-        ))}
-      </div>
-      <div className="flex gap-3">
-        <button onClick={() => {
-          // Mirror to localStorage so concierge + chat widget pick up the new name instantly.
-          import("@/lib/agent-name").then((m) => m.setAgentName(name));
-          onSave({ agent_name: name, agent_style: style });
-        }}
-          className="px-7 py-3 bg-accent text-accent-foreground text-xs tracking-[0.15em] uppercase hover:opacity-90">
-          Save agent settings →
-        </button>
-        <Link to="/concierge" className="px-7 py-3 bg-foreground/[0.07] text-xs tracking-[0.15em] uppercase hover:border-foreground">
-          Open agent ↗
-        </Link>
       </div>
     </Section>
   );

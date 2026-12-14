@@ -180,16 +180,6 @@ export const PAGES: PageDef[] = [
     ],
   },
   {
-    id: "concierge",
-    label: "Concierge",
-    group: "Agent",
-    blocks: [
-      { id: "welcome",      label: "Welcome message",   default: "Hello,", wired: true },
-      { id: "welcome.sub",  label: "Welcome sub",       default: "How can I help you today?", wired: true },
-      { id: "placeholder",  label: "Input placeholder", default: "Ask about fit, pieces, or your wardrobe…", wired: true },
-    ],
-  },
-  {
     id: "login",
     label: "Login",
     group: "Account",

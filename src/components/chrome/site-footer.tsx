@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import { Link } from "@tanstack/react-router";
 import { usePageText } from "@/lib/cms/page-content";
 
@@ -42,7 +43,15 @@ export function SiteFooter({ flush = false }: { flush?: boolean }) {
           <div className="eyebrow text-muted-foreground mb-4">Account</div>
           <FooterLink to="/dashboard">My Space</FooterLink>
           <FooterLink to="/cart">Bag</FooterLink>
-          <FooterLink to="/concierge">Concierge</FooterLink>
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative block text-muted-foreground hover:text-foreground transition-colors duration-200 w-fit"
+          >
+            WhatsApp
+            <span className="absolute bottom-0 left-0 w-0 h-px bg-foreground group-hover:w-full transition-all duration-300" />
+          </a>
           <FooterLink to="/contact">Contact</FooterLink>
         </div>
       </div>

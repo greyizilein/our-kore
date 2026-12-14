@@ -3,7 +3,6 @@ import { useAuth } from "./auth/auth-context";
 import { supabase } from "@/integrations/kore-supabase/client";
 import { cart, subscribeToCart, getCartSnapshot, type CartLine } from "./cart-store";
 import { saved, subscribeToSaved, getSavedSnapshot, type SavedItem } from "./saved-store";
-import { setAgentName } from "./agent-name";
 
 const DEBOUNCE_MS = 1200;
 
@@ -77,10 +76,6 @@ export function useUserSync() {
             pushSaved(userId, local).catch(() => {});
             lastSavedPushRef.current = JSON.stringify(local);
           }
-        }
-
-        if (profileRes.data?.agent_name) {
-          setAgentName(profileRes.data.agent_name);
         }
       }).catch(() => { /* table may not exist yet */ });
     }
