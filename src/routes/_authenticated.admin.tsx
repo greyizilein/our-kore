@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Admin — KORE" }] }),
 });
 
-type Panel = "overview" | "orders" | "members" | "products" | "inventory" | "pieces" | "collections" | "pages" | "site" | "announcements" | "pricing" | "revenue" | "settings" | "journal" | "knowledge" | "whatsapp";
+type Panel = "overview" | "orders" | "members" | "products" | "inventory" | "pieces" | "collections" | "pages" | "site" | "announcements" | "pricing" | "revenue" | "settings" | "journal";
 
 const NAV: { id: Panel; label: string; icon: string; group: string }[] = [
   { id: "overview",     label: "Overview",     icon: "◈", group: "Overview" },
@@ -45,8 +45,6 @@ const NAV: { id: Panel; label: string; icon: string; group: string }[] = [
   { id: "site",         label: "Site Content", icon: "✎", group: "Editorial" },
   { id: "announcements",label: "Notices",      icon: "✦", group: "Editorial" },
   { id: "pricing",      label: "Pricing",      icon: "₦", group: "Editorial" },
-  { id: "knowledge",    label: "AI Knowledge", icon: "✦", group: "Intelligence" },
-  { id: "whatsapp",     label: "WhatsApp",     icon: "✦", group: "Intelligence" },
   { id: "revenue",      label: "Revenue",      icon: "◑", group: "Intelligence" },
   { id: "settings",     label: "Settings",     icon: "⚙", group: "Admin" },
 ];
@@ -172,8 +170,6 @@ function AdminPage() {
             {panel === "pricing" && <Pricing token={token} flash={flash} />}
             {panel === "revenue" && <Revenue token={token} />}
             {panel === "journal" && <JournalAdmin token={token} flash={flash} />}
-            {panel === "knowledge" && <KnowledgeAdmin token={token} flash={flash} />}
-            {panel === "whatsapp" && <WhatsAppAdmin token={token} flash={flash} />}
             {panel === "settings" && <Settings token={token} flash={flash} onSignOut={onSignOut} />}
           </div>
         </main>
@@ -1649,100 +1645,3 @@ function JournalAdmin({ token, flash }: { token: string; flash: (m: string) => v
   );
 }
 
-// --- AI Knowledge admin -----------------------------------------------------
-
-function KnowledgeAdmin({ token, flash }: { token: string; flash: (m: string) => void }) {
-  const listSC = useServerFn(adminListSiteContent);
-  const upsert = useServerFn(adminUpsertSiteContent);
-  const [pub, setPub] = useState("");
-  const [priv, setPriv] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    listSC({ data: { token } }).then((r) => {
-      const rows: any[] = (r as any).content ?? [];
-      const get = (k: string) => {
-        const row = rows.find((x) => x.key === k);
-        return (row?.value && typeof row.value === "object" && typeof row.value.body === "string") ? row.value.body : "";
-      };
-      setPub(get("knowledge:public"));
-      setPriv(get("knowledge:private"));
-    }).catch(() => {});
-  }, [token]);
-
-  const save = async (key: string, body: string) => {
-    setBusy(true);
-    try { await upsert({ data: { token, key, value: { body } } }); flash("Saved — AI updates within ~60s"); }
-    catch (e: any) { flash(e?.message ?? "Save failed"); }
-    finally { setBusy(false); }
-  };
-
-  return (
-    <div>
-      <Header eyebrow="Intelligence · Knowledge" title={<>What the <em>concierge</em> knows</>} sub="Public knowledge can be quoted to users. Private knowledge informs tone but is never quoted. The AI re-reads this within 60 seconds of saving." />
-      <div className="space-y-8">
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-[11px] tracking-[0.2em] uppercase text-accent">Public knowledge</p>
-            <button onClick={() => save("knowledge:public", pub)} disabled={busy} className="px-4 py-1.5 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase disabled:opacity-50">Save public</button>
-          </div>
-          <MarkdownEditor value={pub} onChange={setPub} rows={20} placeholder="# Brand, collections, pieces, prices, policies…" />
-        </div>
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-[11px] tracking-[0.2em] uppercase text-accent">Private knowledge</p>
-            <button onClick={() => save("knowledge:private", priv)} disabled={busy} className="px-4 py-1.5 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase disabled:opacity-50">Save private</button>
-          </div>
-          <MarkdownEditor value={priv} onChange={setPriv} rows={16} placeholder="# Internal context — tone, supplier notes, things AI should know but never repeat" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// --- WhatsApp settings admin -----------------------------------------------
-
-function WhatsAppAdmin({ token, flash }: { token: string; flash: (m: string) => void }) {
-  const getSet = useServerFn(getSiteSettings);
-  const upsert = useServerFn(adminUpsertSiteSetting);
-  const [number, setNumber] = useState("");
-  const [greeting, setGreeting] = useState("");
-  const [cta, setCta] = useState("Continue on WhatsApp");
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    getSet({ data: {} as any }).then((r: any) => {
-      const w = r.settings?.whatsapp ?? {};
-      setNumber(w.number ?? ""); setGreeting(w.greeting ?? ""); setCta(w.cta ?? "Continue on WhatsApp");
-    }).catch(() => {});
-  }, []);
-
-  const save = async () => {
-    setBusy(true);
-    try { await upsert({ data: { token, key: "whatsapp", value: { number: number.replace(/[^\d]/g, ""), greeting, cta } } }); flash("Saved"); }
-    catch (e: any) { flash(e?.message ?? "Save failed"); }
-    finally { setBusy(false); }
-  };
-
-  return (
-    <div>
-      <Header eyebrow="Intelligence · WhatsApp" title={<>WhatsApp <em>handoff</em></>} sub="Free wa.me deep links — no API. The site shows a 'Continue on WhatsApp' button on checkout, the concierge chat, and product pages. Customers tap, WhatsApp opens with a pre-filled message; you reply from your phone." />
-      <div className="max-w-xl space-y-4">
-        <div className="space-y-1">
-          <label className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">WhatsApp number (international, digits only — e.g. 2348012345678)</label>
-          <input value={number} onChange={(e) => setNumber(e.target.value)} placeholder="2348012345678" className="w-full bg-muted/40 bg-foreground/[0.07] px-4 py-3 text-sm" />
-        </div>
-        <div className="space-y-1">
-          <label className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Default greeting</label>
-          <textarea value={greeting} onChange={(e) => setGreeting(e.target.value)} rows={3} placeholder="Hi KORE — I'd like to talk to the atelier." className="w-full bg-muted/40 bg-foreground/[0.07] px-4 py-3 text-sm" />
-        </div>
-        <div className="space-y-1">
-          <label className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Button label</label>
-          <input value={cta} onChange={(e) => setCta(e.target.value)} className="w-full bg-muted/40 bg-foreground/[0.07] px-4 py-3 text-sm" />
-        </div>
-        <button onClick={save} disabled={busy || !number} className="px-5 py-2.5 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase disabled:opacity-50">{busy ? "Saving…" : "Save"}</button>
-        {!number && <p className="text-xs text-muted-foreground">Add a number to enable the WhatsApp buttons across the site.</p>}
-      </div>
-    </div>
-  );
-}

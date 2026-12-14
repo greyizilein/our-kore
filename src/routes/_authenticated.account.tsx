@@ -117,15 +117,6 @@ function Page() {
                 {F("Sizing", "sizing", "EU 40 · M · 32W")}
               </section>
 
-              <section className="space-y-5  pt-8">
-                <p className="text-[11px] tracking-[0.25em] uppercase text-accent">Your Agent</p>
-                {F("Agent name", "agent_name", "KORE")}
-                {F("Agent tone", "agent_tone", "warm, witty, friend-like")}
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  This is how your private concierge introduces itself and the voice it uses with you.
-                </p>
-              </section>
-
               <div className="flex gap-3 pt-2">
                 <button
                   onClick={onSave}

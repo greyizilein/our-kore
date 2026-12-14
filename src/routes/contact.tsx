@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const CHANNELS = [
+  { label: "WhatsApp", value: "+234 813 929 3216", note: "The quickest way to reach us.", href: whatsappUrl() },
   { label: "Concierge", value: "concierge@kore.studio", note: "Orders, fit, returns." },
   { label: "Atelier", value: "atelier@kore.studio", note: "Custom, repair, press." },
   { label: "Lagos", value: "+234 700 KORE 01", note: "Mon — Fri · 10:00 — 18:00 WAT" },
@@ -75,7 +77,11 @@ function Page() {
             {CHANNELS.map((c) => (
               <li key={c.label} className="bg-foreground/[0.06] p-5">
                 <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-1">{c.label}</p>
-                <p className="font-display text-2xl">{c.value}</p>
+                {"href" in c && c.href ? (
+                  <a href={c.href} target="_blank" rel="noreferrer" className="font-display text-2xl hover:text-accent transition-colors">{c.value}</a>
+                ) : (
+                  <p className="font-display text-2xl">{c.value}</p>
+                )}
                 <p className="text-xs text-muted-foreground mt-1">{c.note}</p>
               </li>
             ))}

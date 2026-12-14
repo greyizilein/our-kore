@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { SiteShell } from "@/components/chrome/site-shell";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { LazyVideo } from "@/components/chrome/lazy-video";
 import { FadeUp, Stagger, StaggerChild } from "@/lib/animation";
 import { usePageText } from "@/lib/cms/page-content";
@@ -130,12 +131,14 @@ function Index() {
             >
               {ctaPrimary}
             </Link>
-            <Link
-              to="/concierge"
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
               className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-paper hover:text-paper/70 transition-colors"
             >
               {ctaSecondary}
-            </Link>
+            </a>
           </motion.div>
 
           {/* Marquee strip */}
