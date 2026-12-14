@@ -71,14 +71,14 @@ export function VariantStrip({ collectionSlug, variants, palette, speed = 0.4 }:
           params={{ slug: collectionSlug, variant: v.slug }}
           className="group flex-shrink-0 snap-start w-[120px] sm:w-[160px]"
         >
-          <div className="relative aspect-[4/5] overflow-hidden bg-muted/20 border border-border/40">
+          <div className="relative aspect-[4/5] overflow-hidden bg-muted/20">
             {v.cover ? (
               <img
                 src={v.cover}
                 alt={v.name}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
               />
             ) : (
               <div

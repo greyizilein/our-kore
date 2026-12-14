@@ -84,7 +84,7 @@ function Page() {
               <img
                 src={post.cover_url}
                 alt={post.title}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
             </div>
           )}

@@ -201,7 +201,7 @@ function Page() {
               {enriched.map((l) => (
                 <li key={`${l.slug}-${l.size}-${l.color}`} className="flex gap-4 py-4">
                   <div className="relative w-16 aspect-[3/4] bg-muted/30 shrink-0">
-                    <img src={l.product.images[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={l.product.images[0]} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
                   </div>
                   <div className="flex-1 text-sm">
                     <p className="font-display">{l.product.name}</p>

@@ -84,7 +84,7 @@ export function LazyVideo({
           playsInline
           loop={loop}
           preload={preload}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-[50%_18%]"
         />
       )}
     </div>

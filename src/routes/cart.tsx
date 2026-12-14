@@ -62,7 +62,7 @@ function Page() {
                   >
                     <Link to="/product/$slug" params={{ slug: l.slug }} className="group block w-24 sm:w-32 shrink-0">
                       <div className="relative aspect-[3/4] bg-muted/30 overflow-hidden">
-                        <img src={l.product.images[0]} alt={l.product.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                        <img src={l.product.images[0]} alt={l.product.name} className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]" />
                       </div>
                     </Link>
                     <div className="flex-1 flex flex-col">

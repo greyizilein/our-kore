@@ -52,7 +52,7 @@ function Page() {
         {feature && (
           <Link to="/journal/$slug" params={{ slug: feature.slug }} className="group grid lg:grid-cols-2 gap-10 lg:gap-16 mb-24">
             <div className="relative aspect-[4/3] overflow-hidden bg-muted/30">
-              {feature.cover_url && <img src={feature.cover_url} alt={feature.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+              {feature.cover_url && <img src={feature.cover_url} alt={feature.title} className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />}
             </div>
             <div className="flex flex-col justify-center">
               <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-4">{feature.category} · {fmtDate(feature.published_at)}</p>
@@ -68,7 +68,7 @@ function Page() {
             {rest.map((p) => (
               <Link key={p.slug} to="/journal/$slug" params={{ slug: p.slug }} className="block group">
                 <div className="relative aspect-[4/5] overflow-hidden bg-muted/30 mb-5">
-                  {p.cover_url && <img src={p.cover_url} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+                  {p.cover_url && <img src={p.cover_url} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />}
                 </div>
                 <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-2">{p.category} · {fmtDate(p.published_at)}</p>
                 <h3 className="font-display text-xl leading-tight mb-2 group-hover:text-accent transition-colors">{p.title}</h3>

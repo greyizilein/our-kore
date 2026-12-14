@@ -74,7 +74,7 @@ function CollectionBlock({ collection: c, eager }: { collection: CollectionSet; 
         <Link
           to="/collection/$slug"
           params={{ slug: c.slug }}
-          className="group block relative aspect-[4/5] sm:aspect-[16/10] overflow-hidden bg-muted/20"
+          className="group block relative aspect-[4/5] sm:max-w-[560px] overflow-hidden bg-muted/20"
         >
           {c.cover ? (
             <img
@@ -83,7 +83,7 @@ function CollectionBlock({ collection: c, eager }: { collection: CollectionSet; 
               loading={eager ? "eager" : "lazy"}
               decoding="async"
               fetchPriority={eager ? "high" : "auto"}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.04]"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1400ms] group-hover:scale-[1.04]"
             />
           ) : (
             <PlaceholderArt collection={c} />

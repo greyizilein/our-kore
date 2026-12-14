@@ -205,7 +205,7 @@ function VariantTile({
             alt={v.name}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1200ms] group-hover:scale-[1.04]"
           />
         ) : (
           <div className="absolute inset-0 grid place-items-center"

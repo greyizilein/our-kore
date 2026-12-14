@@ -29,7 +29,7 @@ export function PageHero({
         <LazyVideo src={media} className="absolute inset-0 h-full w-full" preload="auto" />
       ) : (
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-top"
           style={{ backgroundImage: `url('${media}')` }}
         />
       )}
