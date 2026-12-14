@@ -50,6 +50,13 @@ function Page() {
             >
               Message us on WhatsApp →
             </a>
+            <p className="mt-10 text-[10px] uppercase tracking-[0.25em] text-accent mb-1">Email</p>
+            <a
+              href="mailto:xeros.opinion@gmail.com"
+              className="font-display text-2xl break-all hover:text-accent transition-colors"
+            >
+              xeros.opinion@gmail.com
+            </a>
           </div>
         </div>
       </section>
