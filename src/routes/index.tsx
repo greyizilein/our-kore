@@ -70,110 +70,110 @@ function Index() {
   const memBody    = usePageText("home", "membership.body",    "Members access new collections, discounted repairs, recraftings upon damage, and access to special editions ever open to a global 25-member circle. All in fit sizes, personal preferences and the KORE-class taste.");
   const memCta     = usePageText("home", "membership.cta",     "Become a member");
 
+  const sectionLabel = "font-mono text-[11px] uppercase tracking-[0.18em]";
+  const wrap = "mx-auto max-w-[1600px] px-6 lg:px-10";
+
   return (
     <SiteShell padTop={false} flushFooter>
-      {/* HERO — the film, full bleed; words on its dark foot */}
-      <section className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-void text-paper">
-        <LazyVideo
-          src="/v-theme/hero.mp4"
-          poster="/posters/hero.jpg"
-          className="absolute inset-0 h-full w-full"
-          preload="auto"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--void)_45%,transparent)_0%,transparent_18%,transparent_40%,color-mix(in_oklab,var(--void)_92%,transparent)_82%)]" />
-
-        <div className="relative z-10 w-full mx-auto max-w-[1600px] px-6 lg:px-10 pt-32 pb-7 sm:pb-12">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="eyebrow text-paper/90"
-          >
-            {eyebrow}
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-1.5 eyebrow text-paper/70"
-          >
-            Shipping worldwide
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="display mt-6 text-[clamp(4.5rem,13vw,12rem)] leading-[0.86] tracking-[-0.035em]"
-          >
-            {heroL1}
-            <span className="block italic font-light -ml-1">{heroL2}</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 1 }}
-            className="mt-6 max-w-md text-base leading-relaxed text-paper/90"
-          >
-            {subhead}
-          </motion.p>
+      {/* HERO — paper, ruled; the film sits in a numbered card */}
+      <section className="bg-paper text-ink pt-28 lg:pt-32">
+        <div className={`${wrap} grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-stretch`}>
+          <div className="flex flex-col justify-between py-2">
+            <div>
+              <div className={`${sectionLabel} flex flex-wrap items-center gap-x-4 gap-y-2`}>
+                <span className="border border-ink px-2.5 py-1">KORE</span>
+                <span>{eyebrow}</span>
+              </div>
+              <motion.h1
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                className="display mt-8 text-[clamp(3.75rem,9.6vw,9rem)] leading-[0.9] tracking-[-0.04em]"
+              >
+                {heroL1}
+                <span className="block italic font-light text-accent">{heroL2}</span>
+              </motion.h1>
+              <p className="mt-8 max-w-md text-lg leading-relaxed">{subhead}</p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/collection"
+                  className="h-14 px-8 inline-flex items-center bg-ink text-paper text-xs font-semibold uppercase tracking-[0.14em] hover:bg-accent transition-colors"
+                >
+                  {ctaPrimary}
+                </Link>
+                <a
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="h-14 px-8 inline-flex items-center border border-ink text-xs font-semibold uppercase tracking-[0.14em] hover:bg-ink hover:text-paper transition-colors"
+                >
+                  {ctaSecondary}
+                </a>
+              </div>
+            </div>
+            <p className={`${sectionLabel} mt-10 opacity-70`}>Shipping worldwide</p>
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="mt-7 flex items-center gap-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 1 }}
+            className="relative min-h-[460px] lg:min-h-[640px] overflow-hidden bg-void text-paper"
           >
-            <Link
-              to="/collection"
-              className="flex-1 sm:flex-none h-14 px-5 sm:px-8 inline-flex items-center justify-center whitespace-nowrap bg-paper text-ink text-xs font-semibold uppercase tracking-[0.12em] hover:bg-accent hover:text-paper transition-colors"
-            >
-              {ctaPrimary}
-            </Link>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-paper hover:text-paper/70 transition-colors"
-            >
-              {ctaSecondary}
-            </a>
-          </motion.div>
-
-          {/* Marquee strip */}
-          <div className="mt-7 -mx-6 lg:-mx-10 overflow-hidden">
-            <div className="flex gap-12 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.24em] text-paper/75 animate-[scroll_40s_linear_infinite]">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <span key={i} className="flex gap-12">
-                  <span>· Modular layering ·</span>
-                  <span>· Limited production ·</span>
-                  <span>· Engineered for form ·</span>
-                  <span>· Architectural cut ·</span>
-                  <span>· Wardrobe systems ·</span>
-                </span>
-              ))}
+            <LazyVideo src="/v-theme/hero.mp4" poster="/posters/hero.jpg" preload="auto" className="absolute inset-0 h-full w-full" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--void)_55%,transparent),transparent_30%,transparent_55%,color-mix(in_oklab,var(--void)_85%,transparent))]" />
+            <div className={`${sectionLabel} absolute top-6 inset-x-6 flex justify-between`}>
+              <span>Passport</span>
+              <span>KORE-001</span>
             </div>
+            <div className="absolute bottom-6 inset-x-6 flex items-end justify-between">
+              <div className="font-display font-light text-[clamp(4rem,9vw,8rem)] leading-[0.8] tracking-[-0.05em]">
+                No.<br />001
+              </div>
+              <p className={`${sectionLabel} text-right opacity-80`}>Owner<br />verified</p>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Marquee strip */}
+        <div className="mt-12 border-y border-ink overflow-hidden">
+          <div className="flex gap-12 py-4 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.24em] animate-[scroll_40s_linear_infinite]">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i} className="flex gap-12">
+                <span>· Modular layering ·</span>
+                <span>· Limited production ·</span>
+                <span>· Engineered for form ·</span>
+                <span>· Architectural cut ·</span>
+                <span>· Wardrobe systems ·</span>
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* PILLARS — dark field, numerals in the accent */}
-      <section className="bg-void text-paper">
-        <Stagger className="mx-auto max-w-[1600px] px-6 lg:px-10 py-20 sm:py-28 grid gap-14 lg:grid-cols-3 lg:gap-12">
+      {/* PILLARS — ruled columns */}
+      <section className="bg-paper text-ink">
+        <Stagger className={`${wrap} grid lg:grid-cols-3 lg:divide-x divide-ink/80`}>
           {pillars.map((p) => (
-            <StaggerChild key={p.n}>
-              <div className="font-display font-light text-accent text-[120px] leading-[0.8] tracking-[-0.06em]">{p.n}</div>
-              <h3 className="mt-4 font-display italic text-4xl sm:text-[2.75rem] leading-none">{p.t}</h3>
-              <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-paper/75">{p.d}</p>
+            <StaggerChild key={p.n} className="py-16 lg:py-24 lg:px-10 first:lg:pl-0 last:lg:pr-0">
+              <div className="flex items-baseline gap-4">
+                <span className="font-display font-light text-accent text-5xl leading-none">{p.n}</span>
+                <h3 className="font-display italic text-4xl sm:text-5xl leading-none">{p.t}</h3>
+              </div>
+              <p className="mt-5 max-w-sm text-[17px] leading-relaxed">{p.d}</p>
             </StaggerChild>
           ))}
         </Stagger>
       </section>
 
-      {/* FORMME I — NEW RELEASE, on void */}
+      {/* BAND FILM — full bleed */}
+      <section className="relative h-[70svh] min-h-[420px] overflow-hidden bg-void">
+        <LazyVideo src="/v-theme/band.mp4" poster="/posters/band.jpg" className="absolute inset-0 h-full w-full" />
+      </section>
+
+      {/* FORMME I — ink panel */}
       <section className="bg-void text-paper">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-10 pt-20 pb-24 sm:py-28">
+        <div className={`${wrap} pt-20 pb-24 sm:py-28`}>
           <FadeUp className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-6 mb-10 sm:mb-14">
             <div>
               <span className="inline-block bg-paper text-ink px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
@@ -232,11 +232,11 @@ function Index() {
         </div>
       </section>
 
-      {/* KORE FILMS — sliding filmstrip on mobile, names set into each frame's foot */}
-      <section className="bg-void text-paper py-20 sm:py-28">
-        <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-10 sm:mb-14">
+      {/* KORE FILMS — paper */}
+      <section className="bg-paper text-ink py-20 sm:py-28">
+        <FadeUp className={`${wrap} flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-10 sm:mb-14`}>
           <div>
-            <div className="eyebrow text-paper/60">In motion</div>
+            <div className={`${sectionLabel} opacity-70`}>In motion</div>
             <h2 className="mt-3 font-display font-light text-6xl sm:text-7xl leading-[0.9] tracking-[-0.035em]">
               The KORE <em className="text-accent">films</em>
             </h2>
@@ -246,7 +246,6 @@ function Index() {
           </Link>
         </FadeUp>
 
-        {/* Mobile filmstrip: slides by */}
         <div className="sm:hidden overflow-hidden">
           <div className="flex w-max gap-5 animate-[scroll_38s_linear_infinite]">
             {[...KORE_FILMS, ...KORE_FILMS].map((film, index) => (
@@ -254,16 +253,14 @@ function Index() {
                 <div className="aspect-[3/4] bg-ink relative overflow-hidden">
                   <LazyVideo src={film.src} poster={film.poster} className="absolute inset-0 h-full w-full" />
                 </div>
-                <h3 className="relative z-10 -mt-8 px-5 font-display italic font-light text-4xl leading-[0.95] tracking-[-0.04em]">
-                  {film.name}
-                </h3>
+                <h3 className="mt-4 font-display italic font-light text-3xl leading-[0.95] tracking-[-0.03em]">{film.name}</h3>
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="hidden sm:grid mx-auto max-w-[1600px] px-6 lg:px-10 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {KORE_FILMS.map((film) => (
+        <div className={`hidden sm:grid ${wrap} sm:grid-cols-2 lg:grid-cols-3 gap-6`}>
+          {KORE_FILMS.map((film, i) => (
             <Link key={film.name} to="/collection" className="group block">
               <div className="aspect-[3/4] bg-ink relative overflow-hidden">
                 <LazyVideo
@@ -272,88 +269,87 @@ function Index() {
                   className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              <h3 className="relative z-10 -mt-8 font-display italic font-light text-5xl leading-[0.95] tracking-[-0.04em]">
-                {film.name}
-              </h3>
+              <div className="mt-4 flex items-baseline justify-between border-t border-ink pt-3">
+                <h3 className="font-display italic font-light text-4xl leading-[0.95] tracking-[-0.03em]">{film.name}</h3>
+                <span className={sectionLabel}>0{i + 1}</span>
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* MEMBERSHIP TIERS — each tier its own tone */}
-      <section className="bg-void text-paper pt-6 sm:pt-10">
-        <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+      {/* MEMBERSHIP TIERS — ruled grid */}
+      <section className="bg-paper text-ink border-t border-ink">
+        <FadeUp className={`${wrap} pt-16 sm:pt-20 mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4`}>
           <div>
-            <div className="eyebrow text-accent mb-3">Membership</div>
+            <div className={`${sectionLabel} text-accent mb-3`}>Membership</div>
             <h2 className="font-display font-light text-6xl lg:text-7xl leading-[0.9] tracking-[-0.035em]">
               Choose your <em className="text-accent">circle</em>.
             </h2>
           </div>
-          <Link to="/membership" className="eyebrow text-paper/70 hover:text-paper transition-colors">
+          <Link to="/membership" className="eyebrow hover:text-accent transition-colors">
             Compare all →
           </Link>
         </FadeUp>
 
-        <div className="mx-auto max-w-[1600px] lg:px-10 grid md:grid-cols-3">
-          {SUBSCRIPTION_TIERS.map((tier, i) => {
-            const featured = (tier as any).featured;
-            const tone = featured ? "bg-paper/[0.09] text-paper" : "bg-ink text-paper";
-            const btn = featured
-              ? "bg-accent text-paper hover:opacity-90"
-              : "bg-paper text-ink hover:bg-accent hover:text-paper";
-            return (
-              <div key={tier.slug} className={`px-6 py-11 sm:p-10 flex flex-col h-full ${tone}`}>
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display italic font-light text-5xl leading-none">{tier.name}</h3>
-                  <div className="text-right">
-                    <span className="block font-display font-light text-5xl leading-none tracking-[-0.03em]">{tier.price}</span>
-                    <span className="text-[13px] opacity-70">{tier.period}</span>
+        <div className={`${wrap} pb-20 sm:pb-28`}>
+          <div className="grid md:grid-cols-3 border border-ink md:divide-x divide-y md:divide-y-0 divide-ink">
+            {SUBSCRIPTION_TIERS.map((tier) => {
+              const featured = (tier as any).featured;
+              return (
+                <div key={tier.slug} className={`p-8 sm:p-10 flex flex-col h-full ${featured ? "bg-ink text-paper" : ""}`}>
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display italic font-light text-5xl leading-none">{tier.name}</h3>
+                    <div className="text-right">
+                      <span className="block font-display font-light text-5xl leading-none tracking-[-0.03em]">{tier.price}</span>
+                      <span className="text-[13px] opacity-70">{tier.period}</span>
+                    </div>
                   </div>
+                  <ul className="mt-7 space-y-3 mb-8 flex-1">
+                    {tier.perks.map((p) => (
+                      <li key={p} className="flex gap-3 text-base">
+                        <span className="opacity-50">—</span>
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to="/subscribe"
+                    search={{ tier: tier.slug }}
+                    className={`mt-auto h-14 inline-flex items-center justify-center text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                      featured ? "bg-accent text-paper hover:opacity-90" : "bg-ink text-paper hover:bg-accent"
+                    }`}
+                  >
+                    Join {tier.name} →
+                  </Link>
                 </div>
-                <ul className="mt-7 space-y-3 mb-8 flex-1">
-                  {tier.perks.map((p) => (
-                    <li key={p} className="flex gap-3 text-base">
-                      <span className="opacity-50">—</span>
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/subscribe"
-                  search={{ tier: tier.slug }}
-                  className={`mt-auto h-14 inline-flex items-center justify-center text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${btn}`}
-                >
-                  Join {tier.name} →
-                </Link>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* FOUNDER QUOTE — original style, in full */}
-      <section className="bg-void text-paper">
-        <FadeUp className="py-16 px-6 lg:px-10">
-          <div className="pl-5 border-l-2 border-accent/60 max-w-2xl">
-            <p className="font-display italic text-base md:text-lg lg:text-xl font-light leading-relaxed text-paper/80">
+      {/* FOUNDER QUOTE */}
+      <section className="bg-bone text-ink border-t border-ink">
+        <FadeUp className={`${wrap} py-20 sm:py-28`}>
+          <div className="pl-6 border-l-2 border-accent max-w-3xl">
+            <p className="font-display italic text-xl md:text-2xl lg:text-3xl font-light leading-relaxed">
               "{founderQuote}"
             </p>
-            <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-accent">Grey, Izilein</p>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-paper/60">Founder, KORE</p>
+            <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-accent">Grey, Izilein</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.3em] opacity-60">Founder, KORE</p>
           </div>
         </FadeUp>
       </section>
 
       {/* MEMBERSHIP CTA — the one field of colour */}
       <section className="bg-accent text-paper">
-        <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 py-20 sm:py-28">
+        <FadeUp className={`${wrap} py-20 sm:py-28`}>
           <div className="eyebrow opacity-80">{memEyebrow}</div>
           <h2 className="mt-5 font-display font-light text-[clamp(3.75rem,8vw,6.5rem)] leading-[0.92] tracking-[-0.035em] max-w-4xl whitespace-pre-line">
             {memTitle}
           </h2>
-          <p className="mt-6 max-w-xl text-base leading-relaxed whitespace-pre-line">
-            {memBody}
-          </p>
+          <p className="mt-6 max-w-xl text-base leading-relaxed whitespace-pre-line">{memBody}</p>
           <Link
             to="/membership"
             className="mt-9 w-full sm:w-auto h-14 px-10 inline-flex items-center justify-center bg-paper text-ink text-xs font-semibold uppercase tracking-[0.14em] hover:bg-ink hover:text-paper transition-colors"
