@@ -14,7 +14,7 @@ export function passportUrl(token: string) {
 }
 
 /** QR code (SVG) that opens the piece's passport. */
-export function PieceQR({ token, href, label, dark = "#0c2340", light = "#f3f1ec" }: { token: string; href?: string; label?: string; dark?: string; light?: string }) {
+export function PieceQR({ token, href, label, dark = "#000000", light = "#ffffff" }: { token: string; href?: string; label?: string; dark?: string; light?: string }) {
   const [svg, setSvg] = useState<string>("");
   useEffect(() => {
     let live = true;
@@ -50,7 +50,7 @@ export function PieceBarcode({ serial, height = 56 }: { serial: string; height?:
           height,
           width: 1.6,
           background: "transparent",
-          lineColor: "#0c2340",
+          lineColor: "#000000",
         });
         ref.current.setAttribute("preserveAspectRatio", "none");
       } catch {

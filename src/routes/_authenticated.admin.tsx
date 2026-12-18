@@ -103,8 +103,8 @@ function AdminPage() {
 
   return (
     <SiteShell padTop={false}>
-      <div className="grid md:grid-cols-[260px_minmax(0,1fr)] min-h-[100svh] pt-16 overflow-x-hidden">
-        <aside className="hidden md:flex flex-col border-r border-border bg-muted/20 sticky top-16 h-[calc(100svh-4rem)] overflow-y-auto">
+      <div className="grid md:grid-cols-[260px_minmax(0,1fr)] min-h-[100svh] pt-14 overflow-x-hidden">
+        <aside className="hidden md:flex flex-col border-r border-border bg-muted/20 sticky top-14 h-[calc(100svh-3.5rem)] overflow-y-auto">
           <div className="px-7 py-7 ">
             <div className="font-display text-xl tracking-[0.1em]">KORE</div>
             <div className="text-[10px] tracking-[0.2em] uppercase text-accent mt-1">Atelier Console</div>
@@ -129,7 +129,7 @@ function AdminPage() {
             })}
           </nav>
           <div className="px-7 py-5  space-y-2">
-            <Link to="/registry-desk" className="block text-[11px] tracking-[0.15em] uppercase text-accent hover:text-foreground">Registry desk: codes, labels, transfers</Link>
+            <Link to="/registry-desk" className="block text-[11px] tracking-[0.15em] uppercase text-accent hover:text-foreground">Registry desk</Link>
             <Link to="/dashboard" className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground">← My space</Link>
             <Link to="/" className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground">← Site</Link>
             <button onClick={onSignOut} className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-accent">Sign out</button>
@@ -137,7 +137,7 @@ function AdminPage() {
         </aside>
 
         <main className="flex flex-col min-w-0 overflow-x-hidden">
-          <div className="hidden md:flex sticky top-16 z-10 bg-background/80 backdrop-blur  h-12 items-center justify-between px-6 md:px-10">
+          <div className="hidden md:flex sticky top-14 z-10 bg-background/80 backdrop-blur  h-12 items-center justify-between px-6 md:px-10">
             <p className="text-xs tracking-[0.18em] uppercase text-muted-foreground">{NAV.find((n) => n.id === panel)?.label}</p>
             <div className="flex items-center gap-4">
               <ThemeSwitch />

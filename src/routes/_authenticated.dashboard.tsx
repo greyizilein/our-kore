@@ -149,9 +149,9 @@ function Dashboard() {
 
   return (
     <SiteShell padTop={false}>
-      <div className="grid md:grid-cols-[260px_minmax(0,1fr)] min-h-[100svh] pt-16 overflow-x-hidden">
+      <div className="grid md:grid-cols-[260px_minmax(0,1fr)] min-h-[100svh] pt-14 overflow-x-hidden">
         {/* SIDEBAR */}
-        <aside className="hidden md:flex flex-col border-r border-border bg-muted/20 sticky top-16 h-[calc(100svh-4rem)] overflow-y-auto">
+        <aside className="hidden md:flex flex-col border-r border-border bg-muted/20 sticky top-14 h-[calc(100svh-3.5rem)] overflow-y-auto">
           <div className="px-7 py-7 ">
             <div className="font-display text-xl tracking-[0.1em]">KORE</div>
             <div className="text-[10px] tracking-[0.2em] uppercase text-accent mt-1">My Space</div>
@@ -776,7 +776,7 @@ function FitPanel({ profile, onSave }: { profile: Profile | null; onSave: (p: Pa
 
 function ThemePanel({ theme, flash }: { theme: ReturnType<typeof useTheme>; flash: (m: string) => void }) {
   const labels: Record<ThemeName, string> = {
-    kore: "KORE", void: "VOID", bone: "BONE", iron: "IRON", ember: "EMBER", jade: "JADE",
+    void: "VOID", bone: "BONE", iron: "IRON", ember: "EMBER", jade: "JADE",
     blanc: "BLANC", terre: "TERRE", nuit: "NUIT",
   };
   return (

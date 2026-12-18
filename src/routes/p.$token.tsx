@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { HouseShell } from "@/components/chrome/house-shell";
+import { SiteShell } from "@/components/chrome/site-shell";
 import { PieceBarcode, PieceQR } from "@/components/registry/codes";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getPassport, LIFE_STEPS, STATUS_LABEL, type PieceStatus } from "@/lib/registry.functions";
@@ -51,7 +51,7 @@ function Passport() {
 
   if (error || (data && !data.found)) {
     return (
-      <HouseShell>
+      <SiteShell><div className="reg">
         <section>
           <div className="wrap" style={{ maxWidth: 760 }}>
             <h1 style={{ fontSize: "clamp(2.4rem,5vw,4rem)" }}>
@@ -62,28 +62,25 @@ function Passport() {
                 "Every genuine KORE piece opens a record here. If you scanned a label and landed on this page, the piece may not be ours. Tell us where you found it and we will look into it."}
             </p>
             <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
-              <Link to="/registry" hash="verify" className="btn">
-                Check another code
-              </Link>
-              <Link to="/contact" className="btn ghost">
+              <Link to="/contact" className="btn">
                 Report a piece
               </Link>
             </div>
           </div>
         </section>
-      </HouseShell>
+      </div></SiteShell>
     );
   }
 
   if (!data) {
     return (
-      <HouseShell>
+      <SiteShell><div className="reg">
         <section aria-busy="true">
           <div className="wrap">
             <h1 style={{ fontSize: "clamp(2rem,4vw,3rem)" }}>Opening the registry record…</h1>
           </div>
         </section>
-      </HouseShell>
+      </div></SiteShell>
     );
   }
 
@@ -93,9 +90,9 @@ function Passport() {
   const inCirculation = edition ? edition.total - edition.retired : piece.total;
 
   return (
-    <HouseShell>
-      <section className="hero" data-enter>
-        <div className="wrap enter">
+    <SiteShell><div className="reg">
+      <section>
+        <div className="wrap">
           <p className="kicker">{status === "out_of_circulation" ? "Retired piece" : "Genuine KORE piece"}</p>
           <div className="split wide-left" style={{ marginTop: 14, alignItems: "start" }}>
             <div>
@@ -137,7 +134,7 @@ function Passport() {
                   </Link>
                 </div>
               ) : (
-                <p style={{ marginTop: 18, color: "var(--h-muted)" }}>
+                <p style={{ marginTop: 18, color: "var(--reg-muted)" }}>
                   {data.currentOwner
                     ? `Held by ${data.currentOwner}. Owners are never named in public.`
                     : "Not yet with an owner."}
@@ -154,7 +151,7 @@ function Passport() {
                   <div className="label">Number</div>
                   <div className="big num">
                     {piece.number}
-                    <span style={{ fontSize: "0.45em", color: "#a3adb9" }}> / {piece.total}</span>
+                    <span style={{ fontSize: "0.45em", opacity: 0.6 }}> / {piece.total}</span>
                   </div>
                 </div>
                 <div className="qr">
@@ -178,13 +175,13 @@ function Passport() {
                 <PieceBarcode serial={piece.serial} />
               </div>
               <div className="row label">
-                <span>{piece.material || "Cotton–lyocell twill"}</span>
-                <span>{piece.workshop || "Made to order, Abuja"}</span>
+                <span>{piece.material || ""}</span>
+                <span>{piece.workshop || ""}</span>
               </div>
               {isOwner && piece.claimCode && (
                 <div className="row label">
                   <span>Private code</span>
-                  <span className="mono" style={{ color: "#f3f1ec" }}>
+                  <span className="mono" style={{ opacity: 1 }}>
                     {piece.claimCode}
                   </span>
                 </div>
@@ -194,11 +191,11 @@ function Passport() {
         </div>
       </section>
 
-      <section className="surface">
+      <section>
         <div className="wrap split" style={{ alignItems: "start" }}>
           <div>
             <h2>
-              Its life so far. <span className="soft">Every step, logged.</span>
+              History
             </h2>
             {stepIx >= 0 && (
               <ol className="g3" style={{ marginTop: 28, gridTemplateColumns: "repeat(3,1fr)", listStyle: "none", padding: 0 }}>
@@ -207,8 +204,8 @@ function Passport() {
                     key={s}
                     className="card"
                     style={{
-                      background: i <= stepIx ? "var(--h-ink)" : "var(--h-bg)",
-                      color: i <= stepIx ? "var(--h-inv-ink)" : "var(--h-muted)",
+                      background: i <= stepIx ? "var(--color-foreground)" : "var(--color-background)",
+                      color: i <= stepIx ? "var(--color-background)" : "var(--reg-muted)",
                       padding: 16,
                     }}
                   >
@@ -232,24 +229,13 @@ function Passport() {
         </div>
       </section>
 
-      <section className="inv">
+      <section>
         <div className="wrap split">
           <div>
-            <h2>
-              One owner at a time. <span className="soft">Passed on, never copied.</span>
-            </h2>
-            <p className="lede" style={{ marginTop: 18 }}>
-              A KORE piece can change hands. The owner asks, KORE approves, and the registry moves the piece to its new
-              owner with a new private code. The number stays with the piece for life.
+            <h2>Owners</h2>
+            <p className="lede" style={{ marginTop: 12 }}>
+              Owners are shown by initials only. Every change of owner is approved by KORE.
             </p>
-            <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
-              <Link to="/registry" className="btn">
-                How the registry works
-              </Link>
-              <Link to="/contact" className="btn ghost">
-                Report this piece
-              </Link>
-            </div>
           </div>
           <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
             {lineage.length === 0 && (
@@ -262,9 +248,9 @@ function Passport() {
                 <span>
                   <strong>Owner {o.n}</strong> · {o.who}
                   <br />
-                  <span style={{ color: "var(--h-inv-muted)" }}>{VIA[o.via] ?? o.via}</span>
+                  <span style={{ color: "var(--reg-muted)" }}>{VIA[o.via] ?? o.via}</span>
                 </span>
-                <span className="num" style={{ color: "var(--h-inv-muted)", textAlign: "right" }}>
+                <span className="num" style={{ color: "var(--reg-muted)", textAlign: "right" }}>
                   {fmt(o.since)}
                   {o.until ? ` – ${fmt(o.until)}` : " – today"}
                 </span>
@@ -273,6 +259,6 @@ function Passport() {
           </ol>
         </div>
       </section>
-    </HouseShell>
+    </div></SiteShell>
   );
 }

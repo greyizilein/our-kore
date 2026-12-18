@@ -5,7 +5,6 @@ import { SiteHeader } from "@/components/chrome/site-header";
 import { PieceBarcode, PieceQR } from "@/components/registry/codes";
 import { useAuth } from "@/lib/auth/auth-context";
 import { adminWhoAmI } from "@/lib/admin.functions";
-import { FORMME_I_PRODUCT } from "@/lib/products";
 import {
   adminDecideTransfer,
   adminListEditions,
@@ -41,12 +40,12 @@ function RegistryDesk() {
   }, [token]);
 
   return (
-    <div className="house" style={{ minHeight: "100svh" }}>
+    <div className="reg" style={{ minHeight: "100svh" }}>
       <SiteHeader />
       <div className="wrap no-print" style={{ paddingTop: 96, paddingBottom: 64 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16, flexWrap: "wrap" }}>
           <div>
-            <p className="kicker">KORE house</p>
+            <p className="kicker">Admin</p>
             <h1 style={{ fontSize: "clamp(2.2rem,4vw,3.4rem)", marginTop: 6 }}>Registry desk</h1>
             <p className="lede" style={{ marginTop: 8 }}>
               Open editions, print the codes, move pieces through the atelier, approve transfers and rebuilds.
@@ -101,13 +100,13 @@ function Editions({ token, onOpen }: { token: string; onOpen: (id: string) => vo
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({
-    productSlug: FORMME_I_PRODUCT.slug,
-    productNumber: FORMME_I_PRODUCT.number,
-    name: "FORMME I",
-    collection: "FORMME",
-    colorway: FORMME_I_PRODUCT.colorways[0].name,
-    total: "150",
-    material: FORMME_I_PRODUCT.fabric,
+    productSlug: "",
+    productNumber: "001",
+    name: "",
+    collection: "",
+    colorway: "",
+    total: "",
+    material: "",
     colourCode: "",
   });
   const refresh = useCallback(() => {
@@ -131,7 +130,7 @@ function Editions({ token, onOpen }: { token: string; onOpen: (id: string) => vo
               </strong>
               <span className="mono">{e.colour_code}</span>
             </div>
-            <p style={{ color: "var(--h-muted)", marginTop: 6 }} className="num">
+            <p style={{ color: "var(--reg-muted)", marginTop: 6 }} className="num">
               {e.total} pieces, locked. {e.counts?.owned ?? 0} sold, {e.counts?.unsold ?? e.total} waiting,{" "}
               {e.counts?.retired ?? 0} retired.
             </p>
@@ -158,7 +157,7 @@ function Editions({ token, onOpen }: { token: string; onOpen: (id: string) => vo
         }}
       >
         <h3>Open an edition</h3>
-        <p style={{ color: "var(--h-muted)" }}>
+        <p style={{ color: "var(--reg-muted)" }}>
           Mints every piece at once, numbered 001 to the total, each with its own QR code, barcode and private code. The
           total is locked forever.
         </p>
@@ -167,12 +166,8 @@ function Editions({ token, onOpen }: { token: string; onOpen: (id: string) => vo
           <input id="ed-name" value={form.name} onChange={set("name")} required />
         </div>
         <div className="field">
-          <label htmlFor="ed-col">Colourway</label>
-          <select id="ed-col" value={form.colorway} onChange={set("colorway")}>
-            {FORMME_I_PRODUCT.colorways.map((c) => (
-              <option key={c.name}>{c.name}</option>
-            ))}
-          </select>
+          <label htmlFor="ed-col">Colourway (exactly as named on the product page)</label>
+          <input id="ed-col" value={form.colorway} onChange={set("colorway")} required />
         </div>
         <div className="g3" style={{ gridTemplateColumns: "1fr 1fr 1fr" }}>
           <div className="field">
@@ -189,8 +184,8 @@ function Editions({ token, onOpen }: { token: string; onOpen: (id: string) => vo
           </div>
         </div>
         <div className="field">
-          <label htmlFor="ed-slug">Product page</label>
-          <input id="ed-slug" value={form.productSlug} onChange={set("productSlug")} />
+          <label htmlFor="ed-slug">Product slug (from the product page address)</label>
+          <input id="ed-slug" value={form.productSlug} onChange={set("productSlug")} required />
         </div>
         <div className="field">
           <label htmlFor="ed-mat">Material</label>
@@ -315,13 +310,13 @@ function Pieces({
             {STATUS_LABEL[m]}
           </button>
         ))}
-        {msg && <span style={{ color: "var(--h-muted)" }}>{msg}</span>}
+        {msg && <span style={{ color: "var(--reg-muted)" }}>{msg}</span>}
       </div>
 
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem" }}>
           <thead>
-            <tr style={{ textAlign: "left", borderBottom: "1px solid var(--h-line)" }}>
+            <tr style={{ textAlign: "left", borderBottom: "1px solid var(--color-border)" }}>
               <th style={{ padding: 10 }}>
                 <span className="sr-only">Select</span>
               </th>
@@ -336,7 +331,7 @@ function Pieces({
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.id} style={{ borderBottom: "1px solid var(--h-line)" }}>
+              <tr key={r.id} style={{ borderBottom: "1px solid var(--color-border)" }}>
                 <td style={{ padding: 10 }}>
                   <input
                     type="checkbox"
@@ -369,7 +364,7 @@ function Pieces({
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={8} style={{ padding: 16, color: "var(--h-muted)" }}>
+                <td colSpan={8} style={{ padding: 16, color: "var(--reg-muted)" }}>
                   No pieces match. Open an edition to mint pieces.
                 </td>
               </tr>
@@ -394,12 +389,12 @@ function LabelSheet({ pieces }: { pieces: any[] }) {
           .print-only, .print-only * { visibility: visible; }
           .print-only { position: absolute; left: 0; top: 0; width: 100%; }
           .label-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; padding: 6mm; }
-          .label { border: 0.3mm solid #0c2340; border-radius: 3mm; padding: 4mm; break-inside: avoid; font-family: Figtree, sans-serif; color: #0c2340; }
+          .label { border: 0.3mm solid #000; border-radius: 3mm; padding: 4mm; break-inside: avoid; font-family: Figtree, sans-serif; color: #000; }
           .label .qr { width: 26mm; height: 26mm; }
           .label .bc svg { width: 100%; height: 12mm; }
           .label .serial { font-family: 'JetBrains Mono', monospace; font-size: 8pt; }
           .label .num { font-family: Fraunces, serif; font-size: 18pt; }
-          .label .code { font-family: 'JetBrains Mono', monospace; font-size: 7pt; margin-top: 2mm; border-top: 0.2mm dashed #0c2340; padding-top: 1.5mm; }
+          .label .code { font-family: 'JetBrains Mono', monospace; font-size: 7pt; margin-top: 2mm; border-top: 0.2mm dashed #000; padding-top: 1.5mm; }
         }
       `}</style>
       <div className="label-grid">
@@ -416,7 +411,7 @@ function LabelSheet({ pieces }: { pieces: any[] }) {
                 </div>
               </div>
               <div className="qr">
-                <PieceQR token={p.public_token} dark="#0c2340" light="#ffffff" />
+                <PieceQR token={p.public_token} dark="#000" light="#ffffff" />
               </div>
             </div>
             <div className="bc">
@@ -457,7 +452,7 @@ function Requests({ token }: { token: string }) {
     <div className="split" style={{ alignItems: "start" }}>
       <div style={{ display: "grid", gap: 12 }}>
         <h2 style={{ fontSize: "1.8rem" }}>Transfers</h2>
-        {msg && <p style={{ color: "var(--h-muted)" }}>{msg}</p>}
+        {msg && <p style={{ color: "var(--reg-muted)" }}>{msg}</p>}
         {data?.transfers.length === 0 && <p className="card">No transfer requests.</p>}
         {data?.transfers.map((t) => (
           <div key={t.id} className="card" style={{ display: "grid", gap: 8 }}>
@@ -466,7 +461,7 @@ function Requests({ token }: { token: string }) {
               To {t.to_email}
               {t.price_ngn ? `, for ₦${Number(t.price_ngn).toLocaleString("en-NG")}` : ""}. {t.note}
             </p>
-            <p style={{ color: "var(--h-muted)" }}>
+            <p style={{ color: "var(--reg-muted)" }}>
               {t.status === "pending" ? "Waiting for KORE" : `${t.status} by ${t.decided_by ?? "owner"}`}
             </p>
             {t.status === "pending" && (
@@ -491,7 +486,7 @@ function Requests({ token }: { token: string }) {
               {r.member_pieces?.serial} · build {r.member_pieces?.build_count}
             </strong>
             <p>{r.description}</p>
-            <p style={{ color: "var(--h-muted)" }}>Status: {r.status}</p>
+            <p style={{ color: "var(--reg-muted)" }}>Status: {r.status}</p>
             {["requested", "received", "rebuilding"].includes(r.status) && (
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {r.status === "requested" && (

@@ -1,7 +1,6 @@
 import { useTheme, type ThemeName } from "@/lib/theme/theme-context";
 
 const THEMES: { id: ThemeName; label: string; swatch: string }[] = [
-  { id: "kore",  label: "KORE",  swatch: "#173fae" },
   { id: "void",  label: "Void",  swatch: "oklch(0.55 0.2 30)" },
   { id: "bone",  label: "Bone",  swatch: "oklch(0.78 0.07 75)" },
   { id: "iron",  label: "Iron",  swatch: "oklch(0.55 0.04 250)" },

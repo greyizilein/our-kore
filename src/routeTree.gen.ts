@@ -22,7 +22,6 @@ import { Route as JournalRouteImport } from './routes/journal'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ManifestoRouteImport } from './routes/manifesto'
 import { Route as MembershipRouteImport } from './routes/membership'
-import { Route as RegistryRouteImport } from './routes/registry'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
@@ -105,11 +104,6 @@ const ManifestoRoute = ManifestoRouteImport.update({
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegistryRoute = RegistryRouteImport.update({
-  id: '/registry',
-  path: '/registry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -223,7 +217,6 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/manifesto': typeof ManifestoRoute
   '/membership': typeof MembershipRoute
-  '/registry': typeof RegistryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
@@ -255,7 +248,6 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/manifesto': typeof ManifestoRoute
   '/membership': typeof MembershipRoute
-  '/registry': typeof RegistryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
@@ -290,7 +282,6 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/manifesto': typeof ManifestoRoute
   '/membership': typeof MembershipRoute
-  '/registry': typeof RegistryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
@@ -326,7 +317,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/manifesto'
     | '/membership'
-    | '/registry'
     | '/reset-password'
     | '/subscribe'
     | '/subscription'
@@ -358,7 +348,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/manifesto'
     | '/membership'
-    | '/registry'
     | '/reset-password'
     | '/subscribe'
     | '/subscription'
@@ -392,7 +381,6 @@ export interface FileRouteTypes {
     | '/login'
     | '/manifesto'
     | '/membership'
-    | '/registry'
     | '/reset-password'
     | '/subscribe'
     | '/subscription'
@@ -428,7 +416,6 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ManifestoRoute: typeof ManifestoRoute
   MembershipRoute: typeof MembershipRoute
-  RegistryRoute: typeof RegistryRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SubscribeRoute: typeof SubscribeRouteWithChildren
   SubscriptionRoute: typeof SubscriptionRoute
@@ -529,13 +516,6 @@ declare module '@tanstack/react-router' {
       path: '/membership'
       fullPath: '/membership'
       preLoaderRoute: typeof MembershipRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/registry': {
-      id: '/registry'
-      path: '/registry'
-      fullPath: '/registry'
-      preLoaderRoute: typeof RegistryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -771,7 +751,6 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ManifestoRoute: ManifestoRoute,
   MembershipRoute: MembershipRoute,
-  RegistryRoute: RegistryRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SubscribeRoute: SubscribeRouteWithChildren,
   SubscriptionRoute: SubscriptionRoute,

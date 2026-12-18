@@ -1,529 +1,374 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { HouseShell, useInView } from "@/components/chrome/house-shell";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { SiteShell } from "@/components/chrome/site-shell";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { LazyVideo } from "@/components/chrome/lazy-video";
-import { PieceBarcode, PieceQR } from "@/components/registry/codes";
+import { FadeUp, Stagger, StaggerChild } from "@/lib/animation";
 import { usePageText } from "@/lib/cms/page-content";
-import { FORMME_I_PRODUCT } from "@/lib/products";
 
-/*
-  KORE home. Kind: product house (site-kind other). Deal: film hero; KORE's own
-  colours (paper #f3f1ec, navy #0c2340, KORE Blue #173fae) because the brand
-  already owns them; Fraunces + Figtree; nav split, footer columns, close type,
-  one brand band, pill buttons, wordmark. Moments: pinned chapters (how a piece
-  comes to exist) and picture develops (permanence).
-*/
-
-const TIERS = [
-  { slug: "access", name: "Access", price: "€50", perks: ["Full collection access", "Member pricing", "KORE concierge", "Book 1 piece before release"] },
-  { slug: "reserve", name: "Reserve", price: "€75", perks: ["Everything in Access", "Book 2 pieces before release", "Priority shipping", "Extended holds"] },
-  { slug: "atelier", name: "Atelier", price: "€120", perks: ["Everything in Reserve", "3 pieces in 2 colours", "Unlimited atelier visits", "A dedicated liaison"] },
+const SUBSCRIPTION_TIERS = [
+  {
+    slug: "access",
+    name: "Access",
+    price: "€50",
+    period: "/ month",
+    perks: ["Full collection access", "Member pricing", "KORE concierge", "Discounted repairs", "Book 1 piece pre-release"],
+  },
+  {
+    slug: "reserve",
+    name: "Reserve",
+    price: "€75",
+    period: "/ month",
+    perks: ["Everything in Access", "Book 2 pieces pre-release", "Priority shipping", "Extended holds"],
+    featured: true,
+  },
+  {
+    slug: "atelier",
+    name: "Atelier",
+    price: "€120",
+    period: "/ month",
+    perks: ["Everything in Reserve", "Book 3 pieces / 2 colours", "Unlimited atelier visits", "Dedicated liaison"],
+  },
 ] as const;
 
-const FILMS = [
-  { src: "/v-theme/reel1.mp4", poster: "/posters/reel1.jpg", name: "Field overcoat" },
-  { src: "/v-theme/reel2.mp4", poster: "/posters/reel2.jpg", name: "Atelier trouser" },
-  { src: "/media/tailor.mp4", poster: "/posters/tailor.jpg", name: "At the bench" },
+const FORMME_I_RELEASE = [
+  { src: "/formme-i/blue-set.svg", name: "KORE Blue", position: "Full colour set" },
+  { src: "/formme-i/yellow-set.svg", name: "Signal Yellow", position: "Full colour set" },
+] as const;
+
+const KORE_FILMS = [
+  { src: "/v-theme/reel1.mp4", poster: "/posters/reel1.jpg", name: "Field Overcoat" },
+  { src: "/v-theme/reel2.mp4", poster: "/posters/reel2.jpg", name: "Atelier Trouser" },
+  { src: "/v-theme/reel3.mp4", poster: "/posters/reel3.jpg", name: "Considered Knit" },
 ] as const;
 
 export const Route = createFileRoute("/")({
-  component: Home,
+  component: Index,
   head: () => ({
     meta: [
-      { title: "KORE — Intelligent casualwear, made to order in Abuja" },
-      {
-        name: "description",
-        content:
-          "KORE is a Nigerian casualwear house. Every piece is made to order, numbered, registered for life and rebuilt rather than replaced. FORMME I full set, ₦350,000.",
-      },
-      { name: "page-type", content: "product" },
-      { name: "site-kind", content: "other" },
-      { property: "og:title", content: "KORE — Intelligent casualwear" },
-      { property: "og:description", content: "Made to order in Abuja. Every piece numbered and registered for life." },
-      { property: "og:image", content: "/posters/hero.jpg" },
+      { title: "KORE — Intelligent Casualwear" },
+      { name: "description", content: "A small, considered wardrobe that thinks with you." },
     ],
   }),
 });
 
-function Home() {
-  useInView(".chapters .steps > article", { threshold: 0.55 });
-  useInView(".develop", { threshold: 0.35, once: true });
+function Index() {
+  const eyebrow    = usePageText("home", "hero.eyebrow",        "NEW RELEASE — FORMME I");
+  const heroL1     = usePageText("home", "hero.title.1",        "Intelligent");
+  const heroL2     = usePageText("home", "hero.title.2",        "casualwear.");
+  const subhead    = usePageText("home", "hero.subhead",        "Intelligent wardrobe systems: engineered for the people who already know what they want, and for the ones learning to.");
+  const ctaPrimary = usePageText("home", "hero.cta.primary",    "Enter the collection");
+  const ctaSecondary = usePageText("home", "hero.cta.secondary","Speak to KORE");
+  const pillars = [
+    { n: "I", t: usePageText("home", "pillar.1.title", "Intelligent"), d: usePageText("home", "pillar.1.body", "Every piece is intentionally functional. Nothing exists for fashion's sake. Each resolves into the next.") },
+    { n: "II", t: usePageText("home", "pillar.2.title", "Engineered"),  d: usePageText("home", "pillar.2.body", "Cut, fabric and finish are tested for years of wear. Our form is the residue of function.") },
+    { n: "III", t: usePageText("home", "pillar.3.title", "Luxurious"),   d: usePageText("home", "pillar.3.body", "Each collection is released periodically. Each piece is intentional. User-Specific. Non-replicable.") },
+  ];
+  const founderQuote = usePageText("home", "founder.quote", "Worth is derived from fit, material intelligence, construction, functional utility, and the KORE experience of ownership. Only 1 out of every 44 million people on Earth will ever own KORE, and we're fine with that. We don't intend to be popular; we want to sell perfectly good clothes that'll last a really long time.");
+  const memEyebrow = usePageText("home", "membership.eyebrow", "Membership");
+  const memTitle   = usePageText("home", "membership.title",   "For the wardrobe you'll keep ten years.");
+  const memBody    = usePageText("home", "membership.body",    "Members access new collections, discounted repairs, recraftings upon damage, and access to special editions ever open to a global 25-member circle. All in fit sizes, personal preferences and the KORE-class taste.");
+  const memCta     = usePageText("home", "membership.cta",     "Become a member");
 
   return (
-    <HouseShell>
-      <Hero />
-      <Release />
-      <House />
-      <Registry />
-      <Permanence />
-      <Films />
-      <Membership />
-      <Company />
-    </HouseShell>
-  );
-}
+    <SiteShell padTop={false} flushFooter>
+      {/* HERO — the film, full bleed; words on its dark foot */}
+      <section className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-void text-paper">
+        <LazyVideo
+          src="/v-theme/hero.mp4"
+          poster="/posters/hero.jpg"
+          className="absolute inset-0 h-full w-full"
+          preload="auto"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--void)_45%,transparent)_0%,transparent_18%,transparent_40%,color-mix(in_oklab,var(--void)_92%,transparent)_82%)]" />
 
-// 1 ------------------------------------------------------------------------------
-function Hero() {
-  const kicker = usePageText("home", "hero.eyebrow", "FORMME I, now taking orders");
-  const title = usePageText("home", "hero.house.title", "Intelligent casualwear, made to order in Abuja.");
-  const fact = usePageText(
-    "home",
-    "hero.house.fact",
-    "The FORMME I full set is ₦350,000. Every piece is numbered, registered and rebuilt for life.",
-  );
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.current?.pause();
-      setPlaying(false);
-    }
-  }, []);
-
-  return (
-    <section className="hero" aria-label="KORE" data-enter>
-      <div className="wrap" style={{ display: "flex", flex: 1 }}>
-        <div className="film" style={{ width: "100%" }}>
-          <video
-            ref={video}
-            src="/v-theme/hero.mp4"
-            poster="/posters/hero.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-          />
-          <div className="box enter hero-text">
-            <p className="kicker" style={{ color: "#9db2f0" }}>
-              {kicker}
-            </p>
-            <h1 style={{ marginTop: 10 }}>{title}</h1>
-            <p className="fact">{fact}</p>
-            <div className="acts">
-              <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="btn">
-                Order FORMME I
-              </Link>
-              <Link to="/registry" hash="verify" className="btn ghost" style={{ color: "#f3f1ec" }}>
-                Verify a piece
-              </Link>
-            </div>
-          </div>
-          <button
-            type="button"
-            className="play"
-            aria-pressed={!playing}
-            onClick={() => {
-              const v = video.current;
-              if (!v) return;
-              if (v.paused) {
-                v.play();
-                setPlaying(true);
-              } else {
-                v.pause();
-                setPlaying(false);
-              }
-            }}
+        <div className="relative z-10 w-full mx-auto max-w-[1600px] px-6 lg:px-10 pt-32 pb-7 sm:pb-12">
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="eyebrow text-paper/90"
           >
-            {playing ? "Pause film" : "Play film"}
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
+            {eyebrow}
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-1.5 eyebrow text-paper/70"
+          >
+            Shipping worldwide
+          </motion.p>
 
-// 2 ------------------------------------------------------------------------------
-function Release() {
-  const story = usePageText(
-    "home",
-    "release.body",
-    "A generously cut outer shirt that sits away from the body like a light jacket, an inner layer, and a relaxed trouser that finishes cleanly at the ankle. Breathable cotton–lyocell twill.",
-  );
-  const [colour, setColour] = useState(0);
-  const pics = ["/house/model-blue.jpg", "/house/forme1.jpg"];
-  return (
-    <section id="formme-i">
-      <div className="wrap split">
-        <div>
-          <p className="kicker">The current release</p>
-          <h2 style={{ marginTop: 10 }}>
-            The FORMME I full set: <span className="soft">outer shirt, inner layer and trouser</span>
-          </h2>
-          <p className="lede" style={{ marginTop: 18 }}>
-            {story}
-          </p>
-          <div style={{ marginTop: 26 }}>
-            <p style={{ fontWeight: 600 }}>Colourway: {FORMME_I_PRODUCT.colorways[colour].name}</p>
-            <div role="radiogroup" aria-label="Colourway" style={{ display: "flex", gap: 10, marginTop: 10, flexWrap: "wrap" }}>
-              {FORMME_I_PRODUCT.colorways.map((c, i) => (
-                <button
-                  key={c.name}
-                  type="button"
-                  role="radio"
-                  aria-checked={colour === i}
-                  aria-label={c.name}
-                  onClick={() => setColour(i)}
-                  style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 999,
-                    background: c.hex,
-                    border: colour === i ? "3px solid #0c2340" : "1px solid #d9d4c8",
-                    boxShadow: colour === i ? "inset 0 0 0 3px #f3f1ec" : "none",
-                    transition: "transform 160ms",
-                  }}
-                />
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="display mt-6 text-[clamp(4.5rem,13vw,12rem)] leading-[0.86] tracking-[-0.035em]"
+          >
+            {heroL1}
+            <span className="block italic font-light -ml-1">{heroL2}</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4, duration: 1 }}
+            className="mt-6 max-w-md text-base leading-relaxed text-paper/90"
+          >
+            {subhead}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="mt-7 flex items-center gap-6"
+          >
+            <Link
+              to="/collection"
+              className="flex-1 sm:flex-none h-14 px-5 sm:px-8 inline-flex items-center justify-center whitespace-nowrap bg-paper text-ink text-xs font-semibold uppercase tracking-[0.12em] hover:bg-accent hover:text-paper transition-colors"
+            >
+              {ctaPrimary}
+            </Link>
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-paper hover:text-paper/70 transition-colors"
+            >
+              {ctaSecondary}
+            </a>
+          </motion.div>
+
+          {/* Marquee strip */}
+          <div className="mt-7 -mx-6 lg:-mx-10 overflow-hidden">
+            <div className="flex gap-12 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.24em] text-paper/75 animate-[scroll_40s_linear_infinite]">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <span key={i} className="flex gap-12">
+                  <span>· Modular layering ·</span>
+                  <span>· Limited production ·</span>
+                  <span>· Engineered for form ·</span>
+                  <span>· Architectural cut ·</span>
+                  <span>· Wardrobe systems ·</span>
+                </span>
               ))}
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 28, flexWrap: "wrap" }}>
-            <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="btn">
-              Order the full set
-            </Link>
-            <span className="num" style={{ fontFamily: "Fraunces, serif", fontSize: "1.9rem" }}>
-              ₦350,000
-            </span>
-          </div>
         </div>
-        <Link
-          to="/product/$slug"
-          params={{ slug: "formme-i-full-set" }}
-          aria-label="FORMME I full set"
-          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}
-        >
-          {pics.map((src, i) => (
-            <div key={src} className="frame" style={{ aspectRatio: "3 / 4.4", marginTop: i === 1 ? 0 : 0 }}>
-              <img src={src} alt={i === 0 ? "FORMME I worn in KORE Blue" : "FORMME I outer shirt and trouser"} loading="lazy" />
-            </div>
+      </section>
+
+      {/* PILLARS — dark field, numerals in the accent */}
+      <section className="bg-void text-paper">
+        <Stagger className="mx-auto max-w-[1600px] px-6 lg:px-10 py-20 sm:py-28 grid gap-14 lg:grid-cols-3 lg:gap-12">
+          {pillars.map((p) => (
+            <StaggerChild key={p.n}>
+              <div className="font-display font-light text-accent text-[120px] leading-[0.8] tracking-[-0.06em]">{p.n}</div>
+              <h3 className="mt-4 font-display italic text-4xl sm:text-[2.75rem] leading-none">{p.t}</h3>
+              <p className="mt-3 max-w-sm text-[17px] leading-relaxed text-paper/75">{p.d}</p>
+            </StaggerChild>
           ))}
-        </Link>
-      </div>
-    </section>
-  );
-}
+        </Stagger>
+      </section>
 
-// 3 ------------------------------------------------------------------------------
-const CHAPTERS = [
-  {
-    img: "/house/sketch.jpg",
-    alt: "KORE design drawings for FORMME I",
-    title: "Designed in the house",
-    body: "Every piece starts as a drawing in Abuja and a fit tried on real bodies. Nothing is designed for a season, so nothing goes out of date.",
-  },
-  {
-    img: "/house/cuff.jpg",
-    alt: "A FORMME I cuff, sewn by hand",
-    title: "Made by hand, to order",
-    body: "Your order goes to the atelier. A tailor cuts and sews your piece, signs it off, and it is checked against the KORE standard before it is sealed.",
-  },
-  {
-    img: "/house/tags.jpg",
-    alt: "KORE labels carrying the piece code",
-    title: "Numbered and registered",
-    body: "Each piece carries a QR code and a barcode tied to one record in the KORE registry: its number, its edition, its maker and its owner.",
-  },
-  {
-    img: "/house/model-close.jpg",
-    alt: "FORMME I worn, close up",
-    title: "Delivered, then kept",
-    body: "It arrives boxed like good hardware. The moment you pay, it appears in your space with its codes, and it stays registered to you for life.",
-  },
-];
-
-function House() {
-  return (
-    <section data-h="2" id="system" style={{ justifyContent: "flex-start" }}>
-      <div className="wrap">
-        <h2 style={{ maxWidth: 900 }}>
-          How a KORE piece comes to exist, <span className="soft">in four steps and one record</span>
-        </h2>
-        <div className="chapters" style={{ marginTop: 32 }}>
-          <div className="steps">
-            {CHAPTERS.map((c, i) => (
-              <article key={c.title} data-i={i} style={{ minHeight: "calc((200svh - 340px) / 4)" }}>
-                <div className="frame mobile-pic">
-                  <img src={c.img} alt={c.alt} loading="lazy" />
-                </div>
-                <span className="n">0{i + 1}</span>
-                <h3>{c.title}</h3>
-                <p className="lede">{c.body}</p>
-              </article>
-            ))}
-          </div>
-          <div className="pin" aria-hidden="true">
-            <ChapterPictures />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ChapterPictures() {
-  const [on, setOn] = useState(0);
-  useEffect(() => {
-    const arts = Array.from(document.querySelectorAll<HTMLElement>(".chapters .steps > article"));
-    const mo = new MutationObserver(() => {
-      const lit = arts.filter((a) => a.dataset.on === "1").map((a) => Number(a.dataset.i));
-      if (lit.length) setOn(lit[lit.length - 1]);
-    });
-    arts.forEach((a) => mo.observe(a, { attributes: true, attributeFilter: ["data-on"] }));
-    return () => mo.disconnect();
-  }, []);
-  return (
-    <div className="frame">
-      {CHAPTERS.map((c, i) => (
-        <img key={c.img} src={c.img} alt="" data-on={on === i ? "1" : "0"} loading="lazy" />
-      ))}
-    </div>
-  );
-}
-
-// 4 ------------------------------------------------------------------------------
-function Registry() {
-  const navigate = useNavigate();
-  const [ref, setRef] = useState("");
-  const [err, setErr] = useState<string | null>(null);
-  return (
-    <section className="inv" id="registry">
-      <div className="wrap split">
-        <div>
-          <p className="kicker">The KORE registry</p>
-          <h2 style={{ marginTop: 10 }}>
-            One number, one code, one owner at a time.
-          </h2>
-          <p className="lede" style={{ marginTop: 18 }}>
-            Scan the code inside any KORE piece and its passport opens: what it is, which number it carries, how many exist,
-            and its life so far. Buy one and it lands in your space on its own. Sell one and KORE moves it to its new owner.
-          </p>
-          <form
-            style={{ marginTop: 28, display: "grid", gap: 10, maxWidth: 520 }}
-            onSubmit={(e) => {
-              e.preventDefault();
-              const v = ref.trim();
-              if (v.length < 6) {
-                setErr("Enter the serial printed under the barcode, for example KORE-001-BLU-043.");
-                return;
-              }
-              navigate({ to: "/p/$token", params: { token: v } });
-            }}
-          >
-            <div className="field">
-              <label htmlFor="home-verify">Verify a piece by its serial</label>
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <input
-                  id="home-verify"
-                  value={ref}
-                  onChange={(e) => setRef(e.target.value)}
-                  placeholder="KORE-001-BLU-043"
-                  autoComplete="off"
-                  style={{ flex: "1 1 220px" }}
-                />
-                <button className="btn">Check the registry</button>
-              </div>
-              {err && <p className="err">{err}</p>}
+      {/* FORMME I — NEW RELEASE, on void */}
+      <section className="bg-void text-paper">
+        <div className="mx-auto max-w-[1600px] px-6 lg:px-10 pt-20 pb-24 sm:py-28">
+          <FadeUp className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-6 mb-10 sm:mb-14">
+            <div>
+              <span className="inline-block bg-paper text-ink px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
+                New Release
+              </span>
+              <h2 className="mt-5 font-display font-light whitespace-nowrap text-[clamp(3.25rem,15.5vw,11rem)] leading-[0.9] tracking-[-0.05em]">
+                FORMME <em>I</em>
+              </h2>
+              <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-paper/75">
+                The complete outer shirt, inner layer and relaxed cuffed trouser system. Available as a full set.
+              </p>
             </div>
-          </form>
-        </div>
-        <PassportSample />
-      </div>
-    </section>
-  );
-}
-
-function PassportSample() {
-  return (
-    <div className="passport" style={{ background: "#13294a" }} role="img" aria-label="Example of a piece passport">
-      <div className="row">
-        <span className="label">KORE registry</span>
-        <span className="mono">KORE-001-BLU-043</span>
-      </div>
-      <div className="row" style={{ alignItems: "end" }}>
-        <div>
-          <div className="label">FORMME I · KORE Blue</div>
-          <div className="big num">
-            043<span style={{ fontSize: "0.45em", color: "#a3adb9" }}> / 150</span>
-          </div>
-        </div>
-        <div className="qr">
-          <PieceQR token="sample" href={typeof window !== "undefined" ? `${window.location.origin}/registry` : "/registry"} label="Example QR code" />
-        </div>
-      </div>
-      <div>
-        <div className="row label">
-          <span>Owned</span>
-          <span className="num">example</span>
-        </div>
-        <div className="meter" style={{ marginTop: 8 }}>
-          <i style={{ width: "62%" }} />
-        </div>
-      </div>
-      <div className="bar">
-        <PieceBarcode serial="KORE-001-BLU-043" />
-      </div>
-      <div className="row label">
-        <span>Build 1 · made to order</span>
-        <span>Owner: A. O.</span>
-      </div>
-    </div>
-  );
-}
-
-// 5 ------------------------------------------------------------------------------
-function Permanence() {
-  const runs = usePageText("home", "permanence.runs", "The first run of FORMME I in KORE Blue is 150 sets. When the 150th is sold, there will never be a 151st.");
-  return (
-    <section className="band" id="permanence">
-      <div className="wrap split">
-        <div>
-          <p className="kicker">Permanence</p>
-          <h2 style={{ marginTop: 10 }}>
-            A run is fixed forever. <span className="soft">Damaged pieces are rebuilt, never replaced.</span>
-          </h2>
-          <p className="lede" style={{ marginTop: 18 }}>
-            {runs}
-          </p>
-          <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0", display: "grid", gap: 14 }}>
-            <li>
-              <strong>Fixed runs.</strong> When an edition is opened its number is locked. The registry will not mint a
-              single piece past it.
-            </li>
-            <li>
-              <strong>Rebuilt under the same number.</strong> A damaged piece comes home and is remade from new. Its build
-              count rises; the edition does not.
-            </li>
-            <li>
-              <strong>Passed on.</strong> Father to son, owner to owner. KORE approves each transfer and the registry keeps
-              the line.
-            </li>
-          </ul>
-        </div>
-        <div className="frame develop" style={{ aspectRatio: "4 / 5" }}>
-          <img src="/house/fabric.jpg" alt="FORMME I cotton–lyocell twill, close up" loading="lazy" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// 6 ------------------------------------------------------------------------------
-function Films() {
-  return (
-    <section id="films">
-      <div className="wrap">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16, flexWrap: "wrap" }}>
-          <h2>
-            Films from the KORE house
-          </h2>
-          <Link to="/collection" className="link">
-            See the collection
-          </Link>
-        </div>
-        <div className="g3" style={{ marginTop: 32 }}>
-          {FILMS.map((f) => (
-            <Link key={f.name} to="/collection" className="card lift" style={{ padding: 0, overflow: "hidden", background: "transparent" }} aria-label={f.name}>
-              <div className="frame" style={{ aspectRatio: "3 / 4" }}>
-                <LazyVideo src={f.src} poster={f.poster} className="absolute inset-0 h-full w-full" />
-              </div>
-              <h3 style={{ marginTop: 14 }}>{f.name}</h3>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// 7 ------------------------------------------------------------------------------
-function Membership() {
-  const body = usePageText(
-    "home",
-    "membership.body",
-    "Members access new collections first, rebuilds and repairs, and special editions open to a 25-member circle.",
-  );
-  return (
-    <section className="surface" id="membership">
-      <div className="wrap">
-        <h2>
-          Membership <span className="soft">for the wardrobe you keep ten years</span>
-        </h2>
-        <p className="lede" style={{ marginTop: 14 }}>
-          {body}
-        </p>
-        <div className="g3" style={{ marginTop: 32 }}>
-          {TIERS.map((t, i) => (
-            <div
-              key={t.slug}
-              className="card lift"
-              style={{
-                background: i === 1 ? "var(--h-ink)" : "var(--h-bg)",
-                color: i === 1 ? "var(--h-inv-ink)" : undefined,
-                display: "flex",
-                flexDirection: "column",
-                gap: 14,
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                <h3>{t.name}</h3>
-                <span className="num" style={{ fontFamily: "Fraunces, serif", fontSize: "2rem" }}>
-                  {t.price}
-                  <span style={{ fontSize: "1rem", opacity: 0.7 }}> a month</span>
-                </span>
-              </div>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 8, flex: 1 }}>
-                {t.perks.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <Link to="/subscribe" search={{ tier: t.slug } as any} className={i === 1 ? "btn" : "btn ghost"}>
-                Join {t.name}
+            <div className="flex items-baseline gap-5 lg:flex-col lg:items-end lg:gap-3">
+              <p className="font-display font-light text-4xl tracking-[-0.02em]">₦350,000</p>
+              <Link
+                to="/product/$slug"
+                params={{ slug: "formme-i-full-set" }}
+                className="text-[11px] font-semibold tracking-[0.14em] uppercase text-accent hover:opacity-70 transition-opacity"
+              >
+                View the release →
               </Link>
             </div>
+          </FadeUp>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-14 sm:gap-6">
+            {FORMME_I_RELEASE.map((look, index) => (
+              <motion.article
+                key={look.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 1, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="group block">
+                  <div className="relative aspect-[9/16] sm:aspect-[3/4] overflow-hidden bg-[#e6e0db]">
+                    <img
+                      src={look.src}
+                      alt={`FORMME I in ${look.name}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute top-4 left-4 bg-paper text-ink px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
+                      New Release
+                    </span>
+                  </div>
+                  <div className="pt-5 grid grid-cols-[1fr_auto] items-baseline gap-x-4">
+                    <h3 className="col-span-2 font-display text-2xl tracking-[-0.02em]">FORMME I · {look.name}</h3>
+                    <p className="mt-1.5 text-sm text-paper/60">{look.position}</p>
+                    <p className="text-[15px] whitespace-nowrap">₦350,000</p>
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* KORE FILMS — sliding filmstrip on mobile, names set into each frame's foot */}
+      <section className="bg-void text-paper py-20 sm:py-28">
+        <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-10 sm:mb-14">
+          <div>
+            <div className="eyebrow text-paper/60">In motion</div>
+            <h2 className="mt-3 font-display font-light text-6xl sm:text-7xl leading-[0.9] tracking-[-0.035em]">
+              The KORE <em className="text-accent">films</em>
+            </h2>
+          </div>
+          <Link to="/collection" className="eyebrow text-accent hover:opacity-70 transition-opacity">
+            Enter the collection →
+          </Link>
+        </FadeUp>
+
+        {/* Mobile filmstrip: slides by */}
+        <div className="sm:hidden overflow-hidden">
+          <div className="flex w-max gap-5 animate-[scroll_38s_linear_infinite]">
+            {[...KORE_FILMS, ...KORE_FILMS].map((film, index) => (
+              <Link key={`${film.name}-${index}`} to="/collection" className="group block shrink-0 w-[72vw]">
+                <div className="aspect-[3/4] bg-ink relative overflow-hidden">
+                  <LazyVideo src={film.src} poster={film.poster} className="absolute inset-0 h-full w-full" />
+                </div>
+                <h3 className="relative z-10 -mt-8 px-5 font-display italic font-light text-4xl leading-[0.95] tracking-[-0.04em]">
+                  {film.name}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden sm:grid mx-auto max-w-[1600px] px-6 lg:px-10 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {KORE_FILMS.map((film) => (
+            <Link key={film.name} to="/collection" className="group block">
+              <div className="aspect-[3/4] bg-ink relative overflow-hidden">
+                <LazyVideo
+                  src={film.src}
+                  poster={film.poster}
+                  className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <h3 className="relative z-10 -mt-8 font-display italic font-light text-5xl leading-[0.95] tracking-[-0.04em]">
+                {film.name}
+              </h3>
+            </Link>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-// 8 ------------------------------------------------------------------------------
-function Company() {
-  const quote = usePageText(
-    "home",
-    "founder.quote",
-    "Worth is derived from fit, material intelligence, construction, functional utility, and the KORE experience of ownership. We don't intend to be popular; we want to sell perfectly good clothes that'll last a really long time.",
-  );
-  return (
-    <section id="company">
-      <div className="wrap split">
-        <div>
-          <p className="kicker">The company</p>
-          <h2 style={{ marginTop: 10 }}>
-            A clothing house <span className="soft">run like a maker of fine machines</span>
-          </h2>
-          <blockquote style={{ margin: "24px 0 0", fontFamily: "Fraunces, serif", fontSize: "clamp(1.1rem,1.5vw,1.35rem)", lineHeight: 1.45 }}>
-            “{quote}”
-            <footer style={{ marginTop: 12, fontFamily: "Figtree, sans-serif", fontSize: "1rem", color: "var(--h-muted)" }}>
-              Grey Izilein, founder
-            </footer>
-          </blockquote>
-          <p style={{ marginTop: 22, display: "flex", gap: 20, flexWrap: "wrap" }}>
-            <Link to="/atelier" className="link">Atelier</Link>
-            <Link to="/manifesto" className="link">Manifesto</Link>
-            <Link to="/journal" className="link">Journal</Link>
-            <Link to="/contact" className="link">Contact</Link>
-          </p>
-          <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="btn" style={{ marginTop: 26 }}>
-            Order FORMME I
+      {/* MEMBERSHIP TIERS — each tier its own tone */}
+      <section className="bg-void text-paper pt-6 sm:pt-10">
+        <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 mb-10 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
+          <div>
+            <div className="eyebrow text-accent mb-3">Membership</div>
+            <h2 className="font-display font-light text-6xl lg:text-7xl leading-[0.9] tracking-[-0.035em]">
+              Choose your <em className="text-accent">circle</em>.
+            </h2>
+          </div>
+          <Link to="/membership" className="eyebrow text-paper/70 hover:text-paper transition-colors">
+            Compare all →
           </Link>
+        </FadeUp>
+
+        <div className="mx-auto max-w-[1600px] lg:px-10 grid md:grid-cols-3">
+          {SUBSCRIPTION_TIERS.map((tier, i) => {
+            const featured = (tier as any).featured;
+            const tone = featured ? "bg-paper/[0.09] text-paper" : "bg-ink text-paper";
+            const btn = featured
+              ? "bg-accent text-paper hover:opacity-90"
+              : "bg-paper text-ink hover:bg-accent hover:text-paper";
+            return (
+              <div key={tier.slug} className={`px-6 py-11 sm:p-10 flex flex-col h-full ${tone}`}>
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="font-display italic font-light text-5xl leading-none">{tier.name}</h3>
+                  <div className="text-right">
+                    <span className="block font-display font-light text-5xl leading-none tracking-[-0.03em]">{tier.price}</span>
+                    <span className="text-[13px] opacity-70">{tier.period}</span>
+                  </div>
+                </div>
+                <ul className="mt-7 space-y-3 mb-8 flex-1">
+                  {tier.perks.map((p) => (
+                    <li key={p} className="flex gap-3 text-base">
+                      <span className="opacity-50">—</span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/subscribe"
+                  search={{ tier: tier.slug }}
+                  className={`mt-auto h-14 inline-flex items-center justify-center text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${btn}`}
+                >
+                  Join {tier.name} →
+                </Link>
+              </div>
+            );
+          })}
         </div>
-        <div className="frame zoom" style={{ aspectRatio: "4 / 5" }}>
-          <img src="/house/lookbook.jpg" alt="The FORMME I lookbook" loading="lazy" />
-        </div>
-      </div>
-    </section>
+      </section>
+
+      {/* FOUNDER QUOTE — original style, in full */}
+      <section className="bg-void text-paper">
+        <FadeUp className="py-16 px-6 lg:px-10">
+          <div className="pl-5 border-l-2 border-accent/60 max-w-2xl">
+            <p className="font-display italic text-base md:text-lg lg:text-xl font-light leading-relaxed text-paper/80">
+              "{founderQuote}"
+            </p>
+            <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-accent">Grey, Izilein</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-paper/60">Founder, KORE</p>
+          </div>
+        </FadeUp>
+      </section>
+
+      {/* MEMBERSHIP CTA — the one field of colour */}
+      <section className="bg-accent text-paper">
+        <FadeUp className="mx-auto max-w-[1600px] px-6 lg:px-10 py-20 sm:py-28">
+          <div className="eyebrow opacity-80">{memEyebrow}</div>
+          <h2 className="mt-5 font-display font-light text-[clamp(3.75rem,8vw,6.5rem)] leading-[0.92] tracking-[-0.035em] max-w-4xl whitespace-pre-line">
+            {memTitle}
+          </h2>
+          <p className="mt-6 max-w-xl text-base leading-relaxed whitespace-pre-line">
+            {memBody}
+          </p>
+          <Link
+            to="/membership"
+            className="mt-9 w-full sm:w-auto h-14 px-10 inline-flex items-center justify-center bg-paper text-ink text-xs font-semibold uppercase tracking-[0.14em] hover:bg-ink hover:text-paper transition-colors"
+          >
+            {memCta}
+          </Link>
+        </FadeUp>
+      </section>
+
+      <style>{`
+        @keyframes scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+      `}</style>
+    </SiteShell>
   );
 }

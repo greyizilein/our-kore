@@ -44,7 +44,7 @@ export function MyPiecesPanel({ token }: { token: string }) {
   useEffect(refresh, [refresh]);
 
   return (
-    <div className="house" style={{ background: "transparent" }}>
+    <div className="reg">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16, flexWrap: "wrap" }}>
         <div>
           <p className="kicker">Registry</p>
@@ -72,13 +72,10 @@ export function MyPiecesPanel({ token }: { token: string }) {
       {data && data.pieces.length === 0 && (
         <div className="card" style={{ marginTop: 24 }}>
           <h3>No pieces yet</h3>
-          <p style={{ marginTop: 8, color: "var(--h-muted)" }}>
+          <p style={{ marginTop: 8, color: "var(--reg-muted)" }}>
             When you buy from KORE, your numbered pieces appear here with their codes. A piece passed on to you appears
             once KORE approves the transfer.
           </p>
-          <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="btn" style={{ marginTop: 16 }}>
-            Order FORMME I
-          </Link>
         </div>
       )}
 
@@ -109,7 +106,7 @@ function PieceCard({ piece: p, token, onChange }: { piece: Piece; token: string;
               </div>
               <div className="big num">
                 {p.number}
-                <span style={{ fontSize: "0.45em", color: "#a3adb9" }}> / {p.total}</span>
+                <span style={{ fontSize: "0.45em", opacity: 0.6 }}> / {p.total}</span>
               </div>
             </div>
             <div className="qr">
@@ -121,7 +118,7 @@ function PieceCard({ piece: p, token, onChange }: { piece: Piece; token: string;
           </div>
           <div className="row label">
             <span>Private code</span>
-            <span className="mono" style={{ color: "#f3f1ec" }}>
+            <span className="mono" style={{ opacity: 1 }}>
               {p.code}
             </span>
           </div>
@@ -130,15 +127,15 @@ function PieceCard({ piece: p, token, onChange }: { piece: Piece; token: string;
         <div style={{ padding: "clamp(18px,2vw,28px)", display: "grid", gap: 14, alignContent: "start" }}>
           <div>
             <p className="kicker">{STATUS_LABEL[p.status as PieceStatus]}</p>
-            <p style={{ marginTop: 4, color: "var(--h-muted)" }}>
+            <p style={{ marginTop: 4, color: "var(--reg-muted)" }}>
               {p.size ? `Size ${p.size}. ` : ""}
               Build {p.buildCount}. Scanned {p.scans} time{p.scans === 1 ? "" : "s"}.
               {p.edition ? ` ${p.edition.owned} of ${p.edition.total} now owned.` : ""}
             </p>
           </div>
           {stepIx >= 0 && (
-            <div className="meter" style={{ background: "var(--h-line)" }} aria-label={`Step ${stepIx + 1} of ${LIFE_STEPS.length}`}>
-              <i style={{ width: `${((stepIx + 1) / LIFE_STEPS.length) * 100}%`, background: "var(--h-accent)" }} />
+            <div className="meter" style={{ background: "var(--color-border)" }} aria-label={`Step ${stepIx + 1} of ${LIFE_STEPS.length}`}>
+              <i style={{ width: `${((stepIx + 1) / LIFE_STEPS.length) * 100}%`, background: "var(--color-accent)" }} />
             </div>
           )}
           <ul className="life" style={{ maxHeight: 220, overflowY: "auto" }}>
@@ -152,12 +149,12 @@ function PieceCard({ piece: p, token, onChange }: { piece: Piece; token: string;
             ))}
           </ul>
           {p.transfer && (
-            <p className="card" style={{ background: "var(--h-bg)" }}>
+            <p className="card" style={{ background: "var(--color-background)" }}>
               Transfer to {p.transfer.to_email} is waiting for KORE's approval.
             </p>
           )}
           {p.rebuild && (
-            <p className="card" style={{ background: "var(--h-bg)" }}>
+            <p className="card" style={{ background: "var(--color-background)" }}>
               Rebuild requested on {fmt(p.rebuild.created_at)}. KORE will contact you to collect the piece.
             </p>
           )}
@@ -233,7 +230,7 @@ function TransferForm({ token, pieceId, onDone }: { token: string; pieceId: stri
         }
       }}
     >
-      <p style={{ color: "var(--h-muted)" }}>
+      <p style={{ color: "var(--reg-muted)" }}>
         KORE checks every transfer. Once approved, the piece moves to the new owner's space with a new private code, and
         your code stops working.
       </p>
@@ -279,7 +276,7 @@ function RebuildForm({ token, pieceId, onDone }: { token: string; pieceId: strin
         }
       }}
     >
-      <p style={{ color: "var(--h-muted)" }}>
+      <p style={{ color: "var(--reg-muted)" }}>
         Damaged pieces are not replaced. They come back to the atelier and are rebuilt from new under the same number.
       </p>
       <div className="field">
