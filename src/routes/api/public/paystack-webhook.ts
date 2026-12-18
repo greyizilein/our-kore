@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHmac, timingSafeEqual } from "crypto";
 import { supabaseAdmin } from "@/integrations/kore-supabase/admin.server";
+import { registerOrderPieces } from "@/lib/registry.server";
 
 // Paystack signs webhook bodies with HMAC-SHA512 of the raw body using your
 // SECRET key. Header name: x-paystack-signature.
@@ -49,6 +50,8 @@ export const Route = createFileRoute("/api/public/paystack-webhook")({
               status: "paid",
             });
           }
+          // Give the order its numbered pieces (idempotent; never blocks the webhook).
+          await registerOrderPieces(tx.reference, tx.customer?.email ?? null);
         }
 
         if (event === "subscription.create" || event === "subscription.enable") {

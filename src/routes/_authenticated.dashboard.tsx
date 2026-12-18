@@ -10,6 +10,7 @@ import { getActiveAnnouncements, markAllAnnouncementsRead } from "@/lib/cms.func
 import { cn } from "@/lib/utils";
 import { useSaved, saved, enrichSaved } from "@/lib/saved-store";
 import { formatPrice } from "@/lib/products";
+import { MyPiecesPanel } from "@/components/registry/my-pieces";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -19,10 +20,11 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "My Space — KORE" }] }),
 });
 
-type Panel = "overview" | "fit" | "orders" | "saved" | "theme" | "account" | "piece";
+type Panel = "pieces" | "overview" | "fit" | "orders" | "saved" | "theme" | "account" | "piece";
 
 const NAV: { id: Panel; label: string; icon: string; section: string }[] = [
-  { id: "piece",    label: "My Piece",    icon: "▤",  section: "My Piece" },
+  { id: "pieces",   label: "My Pieces",   icon: "▤",  section: "Registry" },
+  { id: "piece",    label: "Add with a code", icon: "＋", section: "Registry" },
   { id: "overview", label: "Overview",    icon: "◈",  section: "My Space" },
   { id: "fit",      label: "Fit Studio",  icon: "◎",  section: "My Space" },
   { id: "orders",   label: "My Orders",   icon: "◻",  section: "My Space" },
@@ -53,7 +55,7 @@ function Dashboard() {
   const navigate = useNavigate();
   const theme = useTheme();
   const { panel: initialPanel } = Route.useSearch();
-  const [panel, setPanel] = useState<Panel>(initialPanel ?? "overview");
+  const [panel, setPanel] = useState<Panel>(initialPanel ?? "pieces");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [orderCount, setOrderCount] = useState(0);
   const [orders, setOrders] = useState<any[]>([]);
@@ -239,6 +241,9 @@ function Dashboard() {
           </div>
 
           <div className="px-3 sm:px-6 md:px-10 py-5 md:py-10 max-w-5xl w-full min-w-0 overflow-hidden">
+            {panel === "pieces" && (
+              <MyPiecesPanel token={session?.access_token ?? ""} />
+            )}
             {panel === "piece" && (
               <MemberPiecePanel token={session?.access_token ?? ""} />
             )}

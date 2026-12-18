@@ -1,0 +1,59 @@
+/*
+ * Registry UI (passport, My pieces, registry desk). Uses the site's own theme
+ * tokens so it follows whatever theme the visitor has chosen. No new palette.
+ */
+.reg { --reg-muted: var(--color-muted-foreground); color: var(--color-foreground); }
+.reg section { padding-block: 72px; }
+.reg section + section { border-top: 1px solid var(--color-border); }
+.reg .wrap { max-width: 1600px; margin-inline: auto; padding-inline: 1.5rem; }
+@media (min-width: 1024px) { .reg .wrap { padding-inline: 2.5rem; } }
+.reg h1, .reg h2, .reg h3 { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+.reg h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.reg h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); }
+.reg h3 { font-size: 1.4rem; }
+.reg .soft { color: var(--reg-muted); }
+.reg .lede { color: var(--reg-muted); font-size: 1.05rem; line-height: 1.6; max-width: 40rem; }
+.reg .kicker { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); }
+.reg .num { font-variant-numeric: tabular-nums; }
+.reg .mono { font-family: var(--font-mono); letter-spacing: 0.02em; }
+.reg .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem;
+  background: var(--color-foreground); color: var(--color-background); border: 1px solid var(--color-foreground);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: background-color 200ms, color 200ms;
+}
+.reg .btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-foreground); }
+.reg .btn.ghost { background: transparent; color: var(--color-foreground); }
+.reg .btn.ghost:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.reg .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.reg .link { text-decoration: underline; text-underline-offset: 3px; }
+.reg .card { background: var(--color-muted); padding: 20px; transition: transform 200ms; }
+.reg .card.lift:hover, .reg a.card:hover { transform: translateY(-2px); }
+.reg .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.reg .split.wide-left { grid-template-columns: 1.2fr 0.8fr; }
+.reg .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.reg .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 900px) { .reg .split, .reg .split.wide-left, .reg .g4 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .reg .g3 { grid-template-columns: 1fr; } }
+.reg .passport { background: var(--color-foreground); color: var(--color-background); padding: 28px; display: grid; gap: 18px; }
+.reg .passport .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.reg .passport .label { opacity: 0.65; font-size: 0.9rem; }
+.reg .passport .big { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: 1; }
+.reg .passport .qr { background: #fff; padding: 8px; width: 128px; height: 128px; flex: none; }
+.reg .passport .qr svg { width: 100%; height: 100%; display: block; }
+.reg .passport .bar { background: #fff; padding: 8px 10px 4px; }
+.reg .passport .bar svg { width: 100%; height: 60px; display: block; }
+.reg .meter { height: 6px; background: color-mix(in oklab, currentColor 18%, transparent); overflow: hidden; }
+.reg .meter > i { display: block; height: 100%; background: var(--color-accent); }
+.reg .life { list-style: none; margin: 0; padding: 0; }
+.reg .life li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding-bottom: 16px; position: relative; }
+.reg .life li::before { content: ""; width: 8px; height: 8px; background: var(--color-accent); margin-top: 8px; }
+.reg .life li::after { content: ""; position: absolute; left: 3px; top: 20px; bottom: 0; width: 1px; background: var(--color-border); }
+.reg .life li:last-child::after { display: none; }
+.reg .life time { color: var(--reg-muted); font-size: 0.9rem; }
+.reg .field { display: grid; gap: 6px; }
+.reg .field label { font-size: 0.8rem; font-weight: 600; }
+.reg .field input, .reg .field textarea, .reg .field select {
+  min-height: 46px; border: 1px solid var(--color-input); background: var(--color-background); color: var(--color-foreground);
+  padding: 10px 12px; font: inherit; width: 100%;
+}
+.reg .field .err { color: var(--color-destructive); font-size: 0.9rem; }

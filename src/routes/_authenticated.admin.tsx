@@ -129,6 +129,7 @@ function AdminPage() {
             })}
           </nav>
           <div className="px-7 py-5  space-y-2">
+            <Link to="/registry-desk" className="block text-[11px] tracking-[0.15em] uppercase text-accent hover:text-foreground">Registry desk</Link>
             <Link to="/dashboard" className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground">← My space</Link>
             <Link to="/" className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground">← Site</Link>
             <button onClick={onSignOut} className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-accent">Sign out</button>
