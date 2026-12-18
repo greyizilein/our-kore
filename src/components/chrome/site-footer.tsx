@@ -12,7 +12,7 @@ export function SiteFooter({ flush = false }: { flush?: boolean }) {
 
   return (
     <footer className="house-foot" style={flush ? undefined : { marginTop: 96 }}>
-      <div style={{ maxWidth: 1440, marginInline: "auto", paddingInline: "clamp(20px, 4.2vw, 56px)" }}>
+      <div style={{ width: "min(100% - 2 * clamp(20px, 5vw, 96px), 1296px)", marginInline: "auto", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
         <div className="close" aria-hidden="true">
           KORE
         </div>

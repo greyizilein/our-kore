@@ -94,8 +94,8 @@ function Passport() {
 
   return (
     <HouseShell>
-      <section className="hero">
-        <div className="wrap" data-enter>
+      <section className="hero" data-enter>
+        <div className="wrap enter">
           <p className="kicker">{status === "out_of_circulation" ? "Retired piece" : "Genuine KORE piece"}</p>
           <div className="split wide-left" style={{ marginTop: 14, alignItems: "start" }}>
             <div>

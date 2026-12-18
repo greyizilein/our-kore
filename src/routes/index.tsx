@@ -82,7 +82,7 @@ function Hero() {
   }, []);
 
   return (
-    <section className="hero" aria-label="KORE">
+    <section className="hero" aria-label="KORE" data-enter>
       <div className="wrap" style={{ display: "flex", flex: 1 }}>
         <div className="film" style={{ width: "100%" }}>
           <video
@@ -96,14 +96,14 @@ function Hero() {
             preload="auto"
             aria-hidden="true"
           />
-          <div className="box" data-enter>
+          <div className="box enter hero-text">
             <p className="kicker" style={{ color: "#9db2f0" }}>
               {kicker}
             </p>
             <h1 style={{ marginTop: 10 }}>{title}</h1>
             <p className="fact">{fact}</p>
             <div className="acts">
-              <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="btn" style={{ background: "#f3f1ec", color: "#0c2340", borderColor: "#f3f1ec" }}>
+              <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="btn">
                 Order FORMME I
               </Link>
               <Link to="/registry" hash="verify" className="btn ghost" style={{ color: "#f3f1ec" }}>
@@ -150,7 +150,7 @@ function Release() {
         <div>
           <p className="kicker">The current release</p>
           <h2 style={{ marginTop: 10 }}>
-            FORMME I. <span className="soft">Three pieces that work as one.</span>
+            The FORMME I full set: <span className="soft">outer shirt, inner layer and trouser</span>
           </h2>
           <p className="lede" style={{ marginTop: 18 }}>
             {story}
@@ -192,7 +192,7 @@ function Release() {
           to="/product/$slug"
           params={{ slug: "formme-i-full-set" }}
           aria-label="FORMME I full set"
-          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}
+          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}
         >
           {pics.map((src, i) => (
             <div key={src} className="frame" style={{ aspectRatio: "3 / 4.4", marginTop: i === 1 ? 0 : 0 }}>
@@ -238,12 +238,12 @@ function House() {
     <section data-h="2" id="system" style={{ justifyContent: "flex-start" }}>
       <div className="wrap">
         <h2 style={{ maxWidth: 900 }}>
-          How a KORE piece comes to exist. <span className="soft">Four steps, one record.</span>
+          How a KORE piece comes to exist, <span className="soft">in four steps and one record</span>
         </h2>
         <div className="chapters" style={{ marginTop: 32 }}>
           <div className="steps">
             {CHAPTERS.map((c, i) => (
-              <article key={c.title} data-i={i} style={{ minHeight: "calc((100svh - var(--h-nav)) / 2)" }}>
+              <article key={c.title} data-i={i} style={{ minHeight: "calc((200svh - 340px) / 4)" }}>
                 <div className="frame mobile-pic">
                   <img src={c.img} alt={c.alt} loading="lazy" />
                 </div>
@@ -336,7 +336,7 @@ function Registry() {
 
 function PassportSample() {
   return (
-    <div className="passport" style={{ background: "#13294a" }} aria-label="Example of a piece passport">
+    <div className="passport" style={{ background: "#13294a" }} role="img" aria-label="Example of a piece passport">
       <div className="row">
         <span className="label">KORE registry</span>
         <span className="mono">KORE-001-BLU-043</span>
@@ -416,7 +416,7 @@ function Films() {
       <div className="wrap">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16, flexWrap: "wrap" }}>
           <h2>
-            The KORE films. <span className="soft">The house, in motion.</span>
+            Films from the KORE house
           </h2>
           <Link to="/collection" className="link">
             See the collection
@@ -448,7 +448,7 @@ function Membership() {
     <section className="surface" id="membership">
       <div className="wrap">
         <h2>
-          Membership. <span className="soft">For the wardrobe you keep ten years.</span>
+          Membership <span className="soft">for the wardrobe you keep ten years</span>
         </h2>
         <p className="lede" style={{ marginTop: 14 }}>
           {body}
@@ -478,7 +478,7 @@ function Membership() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <Link to="/subscribe" search={{ tier: t.slug } as any} className={i === 1 ? "btn" : "btn ghost"} style={i === 1 ? { background: "#f3f1ec", color: "#0c2340", borderColor: "#f3f1ec" } : undefined}>
+              <Link to="/subscribe" search={{ tier: t.slug } as any} className={i === 1 ? "btn" : "btn ghost"}>
                 Join {t.name}
               </Link>
             </div>
@@ -499,38 +499,29 @@ function Company() {
   return (
     <section id="company">
       <div className="wrap split">
-        <div className="frame zoom" style={{ aspectRatio: "4 / 5" }}>
-          <img src="/house/lookbook.jpg" alt="The FORMME I lookbook" loading="lazy" />
-        </div>
         <div>
           <p className="kicker">The company</p>
           <h2 style={{ marginTop: 10 }}>
-            A house, not a label. <span className="soft">Run like a maker of fine machines.</span>
+            A clothing house <span className="soft">run like a maker of fine machines</span>
           </h2>
-          <blockquote style={{ margin: "24px 0 0", fontFamily: "Fraunces, serif", fontSize: "clamp(1.15rem,1.6vw,1.45rem)", lineHeight: 1.45 }}>
+          <blockquote style={{ margin: "24px 0 0", fontFamily: "Fraunces, serif", fontSize: "clamp(1.1rem,1.5vw,1.35rem)", lineHeight: 1.45 }}>
             “{quote}”
             <footer style={{ marginTop: 12, fontFamily: "Figtree, sans-serif", fontSize: "1rem", color: "var(--h-muted)" }}>
               Grey Izilein, founder
             </footer>
           </blockquote>
-          <div className="g4" style={{ marginTop: 28, gridTemplateColumns: "repeat(2, 1fr)" }}>
-            <Link to="/atelier" className="card lift">
-              <h3>Atelier</h3>
-              <p style={{ color: "var(--h-muted)", marginTop: 6 }}>Who makes KORE, and how they are paid.</p>
-            </Link>
-            <Link to="/manifesto" className="card lift">
-              <h3>Manifesto</h3>
-              <p style={{ color: "var(--h-muted)", marginTop: 6 }}>What the house believes and refuses.</p>
-            </Link>
-            <Link to="/journal" className="card lift">
-              <h3>Journal</h3>
-              <p style={{ color: "var(--h-muted)", marginTop: 6 }}>Notes from the studio and the bench.</p>
-            </Link>
-            <Link to="/contact" className="card lift">
-              <h3>Contact</h3>
-              <p style={{ color: "var(--h-muted)", marginTop: 6 }}>Orders, press, partners and fittings.</p>
-            </Link>
-          </div>
+          <p style={{ marginTop: 22, display: "flex", gap: 20, flexWrap: "wrap" }}>
+            <Link to="/atelier" className="link">Atelier</Link>
+            <Link to="/manifesto" className="link">Manifesto</Link>
+            <Link to="/journal" className="link">Journal</Link>
+            <Link to="/contact" className="link">Contact</Link>
+          </p>
+          <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="btn" style={{ marginTop: 26 }}>
+            Order FORMME I
+          </Link>
+        </div>
+        <div className="frame zoom" style={{ aspectRatio: "4 / 5" }}>
+          <img src="/house/lookbook.jpg" alt="The FORMME I lookbook" loading="lazy" />
         </div>
       </div>
     </section>

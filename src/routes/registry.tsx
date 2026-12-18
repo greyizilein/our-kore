@@ -42,9 +42,9 @@ function RegistryPage() {
 
   return (
     <HouseShell>
-      <section className="hero">
-        <div className="wrap split" style={{ flex: 1 }}>
-          <div data-enter>
+      <section className="hero" data-enter>
+        <div className="wrap split" style={{ flex: 1, alignContent: "center" }}>
+          <div className="enter">
             <p className="kicker">The KORE registry</p>
             <h1 style={{ marginTop: 10 }}>Every KORE piece, numbered and registered for life.</h1>
             <p className="lede" style={{ marginTop: 18 }}>
@@ -90,7 +90,7 @@ function RegistryPage() {
       <section id="life">
         <div className="wrap">
           <h2 style={{ maxWidth: 940 }}>
-            From payment to your space. <span className="soft">Nothing to claim, nothing to type.</span>
+            From payment to your space, <span className="soft">with nothing to claim</span>
           </h2>
           <p className="lede" style={{ marginTop: 14 }}>
             The email you pay with is the key. Sign in with it and your pieces are already there, even if you checked out
@@ -114,7 +114,7 @@ function RegistryPage() {
         <div className="wrap split">
           <div>
             <h2>
-              Passing a piece on. <span className="soft">The house approves every change of hands.</span>
+              Passing a piece on, <span className="soft">with the house's approval</span>
             </h2>
             <p className="lede" style={{ marginTop: 18 }}>
               KORE pieces are kept, given and resold. As an edition shrinks, each piece in it becomes rarer, so the record
@@ -142,13 +142,10 @@ function RegistryPage() {
 
       <section className="band" id="rebuild">
         <div className="wrap split">
-          <div className="frame develop" style={{ aspectRatio: "4 / 5", maxHeight: "calc(100svh - 160px)" }}>
-            <img src="/house/hem.jpg" alt="A FORMME I trouser hem, finished by hand" loading="lazy" />
-          </div>
           <div>
             <p className="kicker">Rebuilds</p>
             <h2 style={{ marginTop: 10 }}>
-              Damaged pieces come home. <span className="soft">They leave new, under the same number.</span>
+              Damaged pieces come home <span className="soft">and leave new, under the same number</span>
             </h2>
             <p className="lede" style={{ marginTop: 18 }}>
               Nothing is replaced and no extra piece is ever made. The atelier rebuilds the piece from new and the registry
@@ -160,6 +157,9 @@ function RegistryPage() {
               <li>It comes back to you with the same number, build 2.</li>
             </ul>
           </div>
+          <div className="frame develop" style={{ aspectRatio: "4 / 5", maxHeight: "calc(100svh - 160px)" }}>
+            <img src="/house/hem.jpg" alt="A FORMME I trouser hem, finished by hand" loading="lazy" />
+          </div>
         </div>
       </section>
 
@@ -167,7 +167,7 @@ function RegistryPage() {
         <div className="wrap split">
           <div>
             <h2>
-              Already own KORE? <span className="soft">Your pieces are waiting in your space.</span>
+              Already own KORE? <span className="soft">Your pieces are waiting</span>
             </h2>
             <p className="lede" style={{ marginTop: 18 }}>
               Sign in with the email you paid with. If your piece came with a private code on its owner card, you can add it

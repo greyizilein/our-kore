@@ -109,6 +109,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en" className="theme-kore face-modern" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* The hero's one entrance on load (house design). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter')" }} />
       </head>
       <body>
         {children}
