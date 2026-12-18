@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export const THEMES = ["void", "bone", "iron", "ember", "jade", "blanc", "terre", "nuit"] as const;
+export const THEMES = ["kore", "void", "bone", "iron", "ember", "jade", "blanc", "terre", "nuit"] as const;
 export type ThemeName = (typeof THEMES)[number];
 export type Mode = "light" | "dark";
 export type Density = "comfortable" | "compact";
@@ -17,11 +17,12 @@ interface ThemeState {
   set: (patch: Partial<Omit<ThemeState, "set">>) => void;
 }
 
-const KEY = "kore.theme.v2";
+// v3: the house redesign moves everyone to the KORE light theme once.
+const KEY = "kore.theme.v3";
 const defaults: Omit<ThemeState, "set"> = {
-  theme: "void",
-  mode: "dark",
-  grain: true,
+  theme: "kore",
+  mode: "light",
+  grain: false,
   motion: true,
   fontScale: 1,
   density: "comfortable",

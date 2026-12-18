@@ -18,7 +18,7 @@ export function SiteShell({
   return (
     <div className="min-h-screen flex flex-col">
       <SiteHeader />
-      <main className={padTop ? "flex-1 pt-20" : "flex-1"}>{children}</main>
+      <main className={padTop ? "flex-1 pt-16" : "flex-1"}>{children}</main>
       <SiteFooter flush={flushFooter} />
       <Suspense fallback={null}><ChatWidget /></Suspense>
     </div>

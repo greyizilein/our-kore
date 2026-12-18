@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "KORE — Intelligent Casualwear" },
       { name: "description", content: "KORE designs intelligent casualwear: a small, considered wardrobe that thinks with you." },
-      { name: "theme-color", content: "#0a0a0b" },
+      { name: "theme-color", content: "#f3f1ec" },
       { property: "og:title", content: "KORE — Intelligent Casualwear" },
       { property: "og:description", content: "KORE designs intelligent casualwear: a small, considered wardrobe that thinks with you." },
       { property: "og:type", content: "website" },
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="theme-kore face-modern" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

@@ -22,6 +22,7 @@ import { Route as JournalRouteImport } from './routes/journal'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ManifestoRouteImport } from './routes/manifesto'
 import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as RegistryRouteImport } from './routes/registry'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
@@ -29,11 +30,13 @@ import { Route as SystemRouteImport } from './routes/system'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated.account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
+import { Route as AuthenticatedRegistryDeskRouteImport } from './routes/_authenticated.registry-desk'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as CollectionIndexRouteImport } from './routes/collection.index'
 import { Route as CollectionSlugRouteImport } from './routes/collection.$slug'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
+import { Route as PTokenRouteImport } from './routes/p.$token'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SubscribeReturnRouteImport } from './routes/subscribe.return'
 import { Route as ApiPublicPaystackWebhookRouteImport } from './routes/api/public/paystack-webhook'
@@ -104,6 +107,11 @@ const MembershipRoute = MembershipRouteImport.update({
   path: '/membership',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegistryRoute = RegistryRouteImport.update({
+  id: '/registry',
+  path: '/registry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -139,6 +147,12 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedRegistryDeskRoute =
+  AuthenticatedRegistryDeskRouteImport.update({
+    id: '/registry-desk',
+    path: '/registry-desk',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/return',
   path: '/return',
@@ -163,6 +177,11 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => JournalRoute,
+} as any)
+const PTokenRoute = PTokenRouteImport.update({
+  id: '/p/$token',
+  path: '/p/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProductSlugRoute = ProductSlugRouteImport.update({
   id: '/product/$slug',
@@ -204,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/manifesto': typeof ManifestoRoute
   '/membership': typeof MembershipRoute
+  '/registry': typeof RegistryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
@@ -211,9 +231,11 @@ export interface FileRoutesByFullPath {
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/registry-desk': typeof AuthenticatedRegistryDeskRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collection/$slug': typeof CollectionSlugRouteWithChildren
   '/journal/$slug': typeof JournalSlugRoute
+  '/p/$token': typeof PTokenRoute
   '/product/$slug': typeof ProductSlugRoute
   '/subscribe/return': typeof SubscribeReturnRoute
   '/collection/': typeof CollectionIndexRoute
@@ -233,6 +255,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/manifesto': typeof ManifestoRoute
   '/membership': typeof MembershipRoute
+  '/registry': typeof RegistryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
@@ -240,8 +263,10 @@ export interface FileRoutesByTo {
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/registry-desk': typeof AuthenticatedRegistryDeskRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/p/$token': typeof PTokenRoute
   '/product/$slug': typeof ProductSlugRoute
   '/subscribe/return': typeof SubscribeReturnRoute
   '/collection': typeof CollectionIndexRoute
@@ -265,6 +290,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/manifesto': typeof ManifestoRoute
   '/membership': typeof MembershipRoute
+  '/registry': typeof RegistryRoute
   '/reset-password': typeof ResetPasswordRoute
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
@@ -272,9 +298,11 @@ export interface FileRoutesById {
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/registry-desk': typeof AuthenticatedRegistryDeskRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collection/$slug': typeof CollectionSlugRouteWithChildren
   '/journal/$slug': typeof JournalSlugRoute
+  '/p/$token': typeof PTokenRoute
   '/product/$slug': typeof ProductSlugRoute
   '/subscribe/return': typeof SubscribeReturnRoute
   '/collection/': typeof CollectionIndexRoute
@@ -298,6 +326,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/manifesto'
     | '/membership'
+    | '/registry'
     | '/reset-password'
     | '/subscribe'
     | '/subscription'
@@ -305,9 +334,11 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/dashboard'
+    | '/registry-desk'
     | '/checkout/return'
     | '/collection/$slug'
     | '/journal/$slug'
+    | '/p/$token'
     | '/product/$slug'
     | '/subscribe/return'
     | '/collection/'
@@ -327,6 +358,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/manifesto'
     | '/membership'
+    | '/registry'
     | '/reset-password'
     | '/subscribe'
     | '/subscription'
@@ -334,8 +366,10 @@ export interface FileRouteTypes {
     | '/account'
     | '/admin'
     | '/dashboard'
+    | '/registry-desk'
     | '/checkout/return'
     | '/journal/$slug'
+    | '/p/$token'
     | '/product/$slug'
     | '/subscribe/return'
     | '/collection'
@@ -358,6 +392,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/manifesto'
     | '/membership'
+    | '/registry'
     | '/reset-password'
     | '/subscribe'
     | '/subscription'
@@ -365,9 +400,11 @@ export interface FileRouteTypes {
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/_authenticated/registry-desk'
     | '/checkout/return'
     | '/collection/$slug'
     | '/journal/$slug'
+    | '/p/$token'
     | '/product/$slug'
     | '/subscribe/return'
     | '/collection/'
@@ -391,10 +428,12 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ManifestoRoute: typeof ManifestoRoute
   MembershipRoute: typeof MembershipRoute
+  RegistryRoute: typeof RegistryRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SubscribeRoute: typeof SubscribeRouteWithChildren
   SubscriptionRoute: typeof SubscriptionRoute
   SystemRoute: typeof SystemRoute
+  PTokenRoute: typeof PTokenRoute
   ProductSlugRoute: typeof ProductSlugRoute
   ApiPublicPaystackWebhookRoute: typeof ApiPublicPaystackWebhookRoute
 }
@@ -492,6 +531,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/registry': {
+      id: '/registry'
+      path: '/registry'
+      fullPath: '/registry'
+      preLoaderRoute: typeof RegistryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -541,6 +587,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/registry-desk': {
+      id: '/_authenticated/registry-desk'
+      path: '/registry-desk'
+      fullPath: '/registry-desk'
+      preLoaderRoute: typeof AuthenticatedRegistryDeskRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/checkout/return': {
       id: '/checkout/return'
       path: '/return'
@@ -575,6 +628,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/journal/$slug'
       preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof JournalRoute
+    }
+    '/p/$token': {
+      id: '/p/$token'
+      path: '/p/$token'
+      fullPath: '/p/$token'
+      preLoaderRoute: typeof PTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/product/$slug': {
       id: '/product/$slug'
@@ -618,12 +678,14 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedRegistryDeskRoute: typeof AuthenticatedRegistryDeskRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedRegistryDeskRoute: AuthenticatedRegistryDeskRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -709,10 +771,12 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ManifestoRoute: ManifestoRoute,
   MembershipRoute: MembershipRoute,
+  RegistryRoute: RegistryRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SubscribeRoute: SubscribeRouteWithChildren,
   SubscriptionRoute: SubscriptionRoute,
   SystemRoute: SystemRoute,
+  PTokenRoute: PTokenRoute,
   ProductSlugRoute: ProductSlugRoute,
   ApiPublicPaystackWebhookRoute: ApiPublicPaystackWebhookRoute,
 }

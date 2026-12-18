@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/kore-supabase/admin.server";
+import { registerOrderPieces } from "@/lib/registry.server";
 
 const PAYSTACK_API = "https://api.paystack.co";
 
@@ -137,6 +138,8 @@ export const verifyPaystackPayment = createServerFn({ method: "POST" })
           status: "paid",
         });
       }
+      // Give the order its numbered pieces (idempotent; never blocks checkout).
+      await registerOrderPieces(tx.reference, tx.customer?.email ?? null);
     }
     return {
       success,

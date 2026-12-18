@@ -536,10 +536,16 @@ export const verifyMemberCode = createServerFn({ method: "POST" })
     }
 
     if (!piece.user_id) {
+      // A piece that has not been sold yet cannot be claimed with its code.
+      if ((piece as any).status === "available") {
+        throw new Error("This piece has not left KORE yet. Its code works once it has been bought.");
+      }
       await supabaseAdmin
         .from("member_pieces")
-        .update({ user_id: user.id, unlocked_at: new Date().toISOString() })
+        .update({ user_id: user.id, unlocked_at: new Date().toISOString(), claimed_at: new Date().toISOString() } as any)
         .eq("id", piece.id);
+      // Keep the registry's owner line in step (ignored if the registry migration has not run).
+      await supabaseAdmin.from("ownership_history").update({ user_id: user.id } as any).eq("piece_id", piece.id).is("to_at", null);
       piece.user_id = user.id;
       piece.unlocked_at = new Date().toISOString();
     } else if (piece.user_id !== user.id) {
