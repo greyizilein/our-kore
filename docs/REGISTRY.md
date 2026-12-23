@@ -29,7 +29,7 @@ Without a sending account every message waits on the desk's **Messages** tab, wh
 
 ## What a customer has
 
-- **My ID card**: bank-card sized, front and back. About the person only: photo, name, username, KORE ID, age, sex, city, size, membership, date joined, and a QR inside a fingerprint mark (a design, not a fingerprint reading). Age, sex and city are typed in by the customer and not verified. Their colour, from the site's eight. Pieces are never listed on it.
+- **My ID card**: bank-card sized, front and back. About the person only: photo, name, username, KORE ID, age, sex, city, size, membership, date joined, and a QR inside the fingerprint icon Xeros chose (`fingerprint.ts`; a design, not a fingerprint reading). The photo is cropped to the face on the member's device (`face.ts`, model in `public/models/face`); if no face is found the card shows their initial and asks for a clearer photo. Age, sex and city are typed in by the customer and not verified. Their colour, from the site's eight. Pieces are never listed on it.
 - **Each piece's record** (`/p/<token>`, opened by its QR): strangers see genuine, number and status, plus picture and username if the owner allows it. The owner also sees size, material, price and history.
 - **Signing in by card**: scanning the QR opens their space. A new phone asks for their PIN once. A card sign-in can never move, delete or export anything without a fresh password or email link.
 - **Live code**: changes every 30 seconds and proves the owner is holding it. Anyone checks it at `/verify`.

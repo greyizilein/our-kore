@@ -5,13 +5,13 @@ import { problem } from "@/components/registry/parts";
 
 /** Both sides of the card, with saving and printing at bank-card size. */
 export function IdCard({ face }: { face: CardFace }) {
-  const [sides, setSides] = useState<{ front: string; back: string } | null>(null);
+  const [sides, setSides] = useState<{ front: string; back: string; noFace: boolean } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const key = JSON.stringify(face);
   useEffect(() => {
     let on = true;
     Promise.all([drawCard("front", face), drawCard("back", face)])
-      .then(([f, b]) => on && setSides({ front: f.toDataURL("image/png"), back: b.toDataURL("image/png") }))
+      .then(([f, b]) => on && setSides({ front: f.toDataURL("image/png"), back: b.toDataURL("image/png"), noFace: !!f.dataset.noFace }))
       .catch((e) => on && setErr(problem(e)));
     return () => { on = false; };
   }, [key]);
@@ -30,6 +30,7 @@ export function IdCard({ face }: { face: CardFace }) {
         <figure><img src={sides.front} alt={`Front of your KORE ID card: ${about}. ${face.qr ? "Its QR code opens your space." : ""}`} /><figcaption className="soft no-print">Front</figcaption></figure>
         <figure><img src={sides.back} alt="Back of your KORE ID card, with the signature strip and barcode" /><figcaption className="soft no-print">Back</figcaption></figure>
       </div>
+      {sides.noFace && <p className="soft no-print" role="status">We could not find a face in your photo. Add a clear photo of your face to show it here.</p>}
       <div className="row-btns no-print">
         <button className="btn" onClick={() => save("front").catch((e) => setErr(problem(e)))}>Save front</button>
         <button className="btn ghost" onClick={() => save("back").catch((e) => setErr(problem(e)))}>Save back</button>

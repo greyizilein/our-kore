@@ -1,4 +1,6 @@
 import { codeLines, engraving, qrPath, textSeal } from "@/components/registry/engraving";
+import { faceCrop } from "@/components/registry/face";
+import { PRINT_D, PRINT_H, PRINT_W } from "@/components/registry/fingerprint";
 
 // The KORE ID card, drawn once for the screen, the saved picture and print, so
 // all three are the same. Bank-card proportions (85.6 x 54 mm), front and back.
@@ -53,36 +55,11 @@ function foot(g: Ctx, t: ReturnType<typeof theme>, c: CardFace, width: number) {
 }
 
 /** A fingerprint with the sign-in code held in the middle of it. */
-function fingerprint(g: Ctx, t: ReturnType<typeof theme>, cx: number, cy: number, qr: string | null, seed: string) {
+function fingerprint(g: Ctx, t: ReturnType<typeof theme>, cx: number, cy: number, qr: string | null) {
   const code = qr ? qrPath(qr) : null;
-  const size = 348, quiet = code ? (size / code.size) * 3 : 24, plate = size + quiet * 2, half = plate / 2;
-  const byte = (i: number) => parseInt(seed.substr((i * 2) % (seed.length - 1), 2), 16) / 255;
-  g.save();
-  const outside = new Path2D();
-  outside.rect(0, 0, CARD_W, CARD_H);
-  outside.roundRect(cx - half - 6, cy - half - 6, plate + 12, plate + 12, 26);
-  g.clip(outside, "evenodd");
-  g.strokeStyle = t.brand; g.lineCap = "round"; g.lineWidth = 8.5;
-  for (let i = 0; i < 9; i++) {
-    const rx = 118 + i * 20.5, ry = 150 + i * 29, n = 2.5 - i * 0.05;
-    const gap = byte(i) * Math.PI * 2, gap2 = gap + 2.1 + byte(i + 9) * 2;
-    let drawing = false;
-    g.beginPath();
-    for (let k = 0; k <= 360; k++) {
-      const a = (k / 360) * Math.PI * 2;
-      // The outer ridges open at the foot, as a print does.
-      const open = i > 3 && Math.abs(a - Math.PI / 2) < 0.16 + (i - 4) * 0.05;
-      const broken = Math.abs(a - gap) < 0.09 || Math.abs(a - (gap2 % (Math.PI * 2))) < 0.07;
-      if (open || broken) { drawing = false; continue; }
-      const c = Math.cos(a), s = Math.sin(a), ripple = 1 + 0.018 * Math.sin(3 * a + i);
-      const x = cx + rx * ripple * Math.sign(c) * Math.abs(c) ** (2 / n);
-      const y = cy + ry * ripple * Math.sign(s) * Math.abs(s) ** (2 / n);
-      if (drawing) g.lineTo(x, y); else g.moveTo(x, y);
-      drawing = true;
-    }
-    g.stroke();
-  }
-  g.restore();
+  const size = 316, quiet = code ? (size / code.size) * 3 : 24, plate = size + quiet * 2, half = plate / 2;
+  const k = 806 / PRINT_H;
+  g.save(); g.translate(cx - (PRINT_W * k) / 2, cy - (PRINT_H * k) / 2); g.scale(k, k); g.fillStyle = t.brand; g.fill(new Path2D(PRINT_D), "evenodd"); g.restore();
   g.fillStyle = "#fff"; g.beginPath(); g.roundRect(cx - half, cy - half, plate, plate, 22); g.fill();
   if (code) {
     g.save(); g.translate(cx - size / 2, cy - size / 2); g.scale(size / code.size, size / code.size); g.fillStyle = "#000"; g.fill(new Path2D(code.d)); g.restore();
@@ -100,10 +77,10 @@ async function portrait(g: Ctx, t: ReturnType<typeof theme>, c: CardFace, x: num
   if (c.avatar) {
     try {
       const img = await createImageBitmap(await (await fetch(c.avatar)).blob());
-      const k = Math.max(w / img.width, h / img.height);
-      g.drawImage(img, x + (w - img.width * k) / 2, y + Math.min(0, (h - img.height * k) / 2), img.width * k, img.height * k);
-      drawn = true;
-    } catch { /* the initial stands in */ }
+      const face = await faceCrop(img, w / h);
+      if (face) { g.drawImage(img, face.x, face.y, face.w, face.h, x, y, w, h); drawn = true; }
+      else g.canvas.dataset.noFace = "1";
+    } catch { g.canvas.dataset.noFace = "1"; /* the initial stands in */ }
   }
   if (!drawn) { g.fillStyle = t.on; text(g, c.name.replace(/^@/, "").charAt(0).toUpperCase(), x + w / 2, y + h / 2 + 62, `180px ${t.serif}`, { align: "center" }); }
   g.restore();
@@ -141,7 +118,7 @@ async function front(g: Ctx, t: ReturnType<typeof theme>, c: CardFace) {
   foot(g, t, c, split - 150);
 
   const mid = split + (CARD_W - split) / 2;
-  fingerprint(g, t, mid, 500, c.qr, seed);
+  fingerprint(g, t, mid, 478, c.qr);
   g.fillStyle = INK;
   text(g, "Scan to access", mid, 962, `30px ${t.sans}`, { align: "center" });
   text(g, "your private KORE space", mid, 1002, `30px ${t.sans}`, { align: "center" });

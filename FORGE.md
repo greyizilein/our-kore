@@ -71,3 +71,5 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 - Owner steps and limits: docs/REGISTRY.md.
 - Next: run both migrations on the live database (needs Xeros's yes), connect email and WhatsApp sending, per-IP limit on starting checkout (someone could hold numbers without paying for 30 minutes), government ID checks are not included.
 - Shipping prices in src/lib/shipping.ts (₦15, ₦45) look like old euro amounts. Xeros to confirm.
+
+- ID card (Xeros, 2026-12-23): use their fingerprint icon with the QR inside; the card photo is the face only, never full body.
