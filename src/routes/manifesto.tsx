@@ -32,9 +32,9 @@ const FACES = [
 ];
 
 const PLATES = [
-  { img: "pattern-table", alt: "Paper pattern pieces and shears laid on black cloth", title: "The pattern", note: "Every cut is precise and made to order." },
-  { img: "cloth-rolls", alt: "Rolls of black, white and undyed cloth beside a pair of shears", title: "The cloth", note: "Long-staple fibres and mineral dyes." },
-  { img: "machine-light", alt: "A sewing machine needle lit by its own lamp", title: "The seam", note: "Engineered to last, stubbornly." },
+  { img: "pattern-table", alt: "Paper pattern pieces and shears laid on black cloth" },
+  { img: "cloth-rolls", alt: "Rolls of black, white and undyed cloth beside a pair of shears" },
+  { img: "machine-light", alt: "A sewing machine needle lit by its own lamp" },
 ];
 
 const SIGN_KEY = "kore.manifesto.signed";

@@ -24,9 +24,9 @@ const HOUSES = [
 
 // Working tailors in Nigeria, photographed by others. Say where each picture was taken; never call them KORE staff.
 const TRADE = [
-  { img: "abuja-hands", alt: "Hands guiding white cloth under the needle of a black and gold sewing machine", title: "Hands and machine", note: "A tailor at work in Abuja. Photograph: Muhammad-Taha Ibrahim." },
-  { img: "abuja-tailor", alt: "A tailor bent over his sewing machine, in black and white", title: "Head down", note: "A tailor at work in Abuja. Photograph: Muhammad-Taha Ibrahim." },
-  { img: "kano-tailor", alt: "An older tailor sewing in warm window light", title: "A life at the bench", note: "A tailor at work in Kano. Photograph: Nasiru Othman." },
+  { img: "abuja-hands", alt: "Hands guiding white cloth under the needle of a black and gold sewing machine", note: "Abuja. Photograph: Muhammad-Taha Ibrahim" },
+  { img: "abuja-tailor", alt: "A tailor bent over his sewing machine, in black and white", note: "Abuja. Photograph: Muhammad-Taha Ibrahim" },
+  { img: "kano-tailor", alt: "An older tailor sewing in warm window light", note: "Kano. Photograph: Nasiru Othman" },
 ];
 
 function Page() {
@@ -61,8 +61,7 @@ function Page() {
       </section>
       <section className="k-sec" data-tone="paper">
         <div className="k-wrap">
-          <h2 className="k-h1">The trade, up close</h2>
-          <div className="mt-14"><Plates items={TRADE} /></div>
+          <Plates items={TRADE} />
         </div>
       </section>
       <section className="k-sec" data-tone="panel" style={{ background: "var(--panel)" }}>
