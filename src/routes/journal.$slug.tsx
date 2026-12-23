@@ -14,9 +14,9 @@ export const Route = createFileRoute("/journal/$slug")({
     <SiteShell>
       <section className="min-h-[60vh] grid place-items-center text-center px-6">
         <div>
-          <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">404</p>
-          <h1 className="font-display text-3xl font-light mb-4">No such note.</h1>
-          <Link to="/journal" className="text-sm text-accent">← Back to the Journal</Link>
+          <p className="k-mono k-dim mb-3">404</p>
+          <h1 className="k-lead mb-4">No such note.</h1>
+          <Link to="/journal" className="text-sm text-accent">Back to the Journal</Link>
         </div>
       </section>
     </SiteShell>
@@ -26,14 +26,14 @@ export const Route = createFileRoute("/journal/$slug")({
       <section className="min-h-[60vh] grid place-items-center text-center px-6">
         <div>
           <p className="text-sm text-destructive mb-2">{error.message}</p>
-          <Link to="/journal" className="text-sm text-accent">← Back to the Journal</Link>
+          <Link to="/journal" className="text-sm text-accent">Back to the Journal</Link>
         </div>
       </section>
     </SiteShell>
   ),
   head: ({ loaderData }) => {
     const p = loaderData?.post;
-    if (!p) return { meta: [{ title: "Journal — KORE" }] };
+    if (!p) return { meta: [{ title: "Journal | KORE" }] };
     return {
       meta: [
         { title: `${p.title} — KORE Journal` },
@@ -53,21 +53,21 @@ function Page() {
 
   return (
     <SiteShell>
-      <div className="pt-20 md:pt-28 pb-20 md:pb-32 px-5 sm:px-8 lg:px-10">
+      <div className="pt-12 md:pt-16 pb-20 md:pb-32 px-5 sm:px-8 lg:px-10">
         <article className="max-w-2xl mx-auto">
           {/* Back + meta */}
           <Link
             to="/journal"
-            className="text-[10px] tracking-[0.25em] uppercase text-muted-foreground hover:text-accent transition-colors"
+            className="k-mono text-muted-foreground hover:text-accent transition-colors"
           >
-            ← Journal
+            Journal
           </Link>
-          <p className="text-[10px] tracking-[0.25em] uppercase text-accent mt-6 mb-2">
+          <p className="k-mono k-dim mt-6 mb-2">
             {[post.category, date].filter(Boolean).join(" · ")}
           </p>
 
           {/* Title */}
-          <h1 className="font-display text-[2rem] sm:text-5xl md:text-6xl font-light leading-[1.05] tracking-[-0.02em] mb-5 mt-1">
+          <h1 className="k-h1 text-[2rem] mb-5 mt-1">
             {post.title}
           </h1>
 

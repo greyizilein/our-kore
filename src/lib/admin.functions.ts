@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/kore-supabase/admin.server";
 import { KORE_SUPABASE_URL, KORE_SUPABASE_ANON_KEY } from "@/integrations/kore-supabase/client";
-import { FORMME_I_PRODUCT } from "@/lib/products";
+import { SHOW_DAYS, type Product } from "@/lib/products";
 
 // --- Admin gate -----------------------------------------------------------
 async function getAuthedUser(token: string) {
@@ -122,6 +122,37 @@ type AdminProductInput = {
   hero?: string;
   featured?: boolean;
   is_new?: boolean;
+  released_at?: string | null;
+  show_days?: number;
+};
+
+// A starting point for Admin. It stays on the server until it is released.
+const FORMME_I_PRODUCT: Product = {
+  slug: "formme-i-full-set",
+  number: "001",
+  name: "FORMME I — Full Set",
+  collection: "forme",
+  variant: "forme-i",
+  category: "set",
+  price: 35_000_000,
+  currency: "NGN",
+  fabric: "Breathable cotton–lyocell twill",
+  origin: "Designed by KORE · made to order",
+  story:
+    "The first complete KORE wardrobe system: a generously cut outer shirt, inner layer and relaxed cuffed trouser. The outer shirt is designed to sit away from the body like a light jacket, while the trouser falls cleanly and finishes at the ankle.",
+  sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+  colorways: [
+    { name: "KORE Blue", hex: "#173FAE" },
+    { name: "Signal Yellow", hex: "#D9A51A" },
+    { name: "Yellow / Black", hex: "#D9A51A" },
+    { name: "Black", hex: "#111111" },
+    { name: "White / Maroon", hex: "#741C2B" },
+    { name: "Black / White", hex: "#F5F5F3" },
+  ],
+  images: [],
+  hero: "",
+  featured: true,
+  is_new: true,
 };
 
 const formmeIAdminSeed: AdminProductInput = {
@@ -134,7 +165,7 @@ const formmeIAdminSeed: AdminProductInput = {
   category: FORMME_I_PRODUCT.category,
   price_ngn: FORMME_I_PRODUCT.price / 100,
   currency: FORMME_I_PRODUCT.currency,
-  status: "live",
+  status: "draft",
   sort_order: 1,
   description: FORMME_I_PRODUCT.story,
   material: FORMME_I_PRODUCT.fabric,
@@ -203,8 +234,14 @@ export const adminUpsertProduct = createServerFn({ method: "POST" })
       .single();
     if (error) throw new Error(error.message);
 
+    const catalogue = await readExtendedCatalogue();
+    const before = catalogue.find((item) => item.id === saved.id || item.slug === input.slug);
+    const isLive = (s?: string) => ["live", "active"].includes(s || "");
     const record: AdminProductInput = {
       ...input,
+      // The clock starts when a piece goes live. Editing it does not restart it.
+      released_at: isLive(input.status) ? (isLive(before?.status) && before?.released_at) || new Date().toISOString() : null,
+      show_days: Number(input.show_days) > 0 ? Number(input.show_days) : SHOW_DAYS,
       id: saved.id,
       price_ngn: Number(input.price_ngn || 0),
       sort_order: Number(input.sort_order || 0),
@@ -212,7 +249,6 @@ export const adminUpsertProduct = createServerFn({ method: "POST" })
       sizes: Array.isArray(input.sizes) ? input.sizes.filter(Boolean) : [],
       colorways: Array.isArray(input.colorways) ? input.colorways.filter((c) => c?.name) : [],
     };
-    const catalogue = await readExtendedCatalogue();
     const next = catalogue.filter((item) => item.id !== saved.id && item.slug !== record.slug);
     next.push(record);
     next.sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));

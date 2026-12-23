@@ -45,30 +45,30 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
     slug: "forme",
     numeral: "I",
     name: "FORMME",
-    tagline: "New release — FORMME I",
-    status: "showing",
-    cover: PRODUCTS[0]?.images?.[0],
+    tagline: "First release, coming",
+    status: "next",
+    cover: "/posters/face-grey.jpg",
     paletteHex: ["#173FAE", "#D9A51A", "#111111", "#F5F5F3", "#741C2B"],
     defaultEditorial: {
       intro:
-        "FORMME I is the opening statement of the house: a complete intelligent-casualwear system built around a generous outer shirt, inner layer and relaxed cuffed trouser.",
+        "FORMME is the opening chapter of the house. Its pieces appear here when they are released.",
       materials:
-        "Breathable cotton–lyocell twill selected for a cool hand, fluid structure and dependable everyday wear.",
+        "Announced with the release.",
       construction:
-        "An oversized jacket-fit outer shirt, matte clip buttons, integrated round cuffs, a concealed side-seam zip pocket and relaxed ankle-finished trousers. Designed by KORE and made to order.",
-      dates: "Released August 2026",
+        "Designed by KORE and made to order.",
+      dates: "Not yet released",
     },
     variants: [
       {
         slug: "forme-i",
         numeral: "I",
         name: "FORMME I",
-        status: "showing",
-        cover: PRODUCTS[0]?.images?.[0],
+        status: "next",
+        cover: "/posters/face-grey.jpg",
         story:
-          "The first KORE collection, released as one resolved full set. The outer shirt is deliberately spacious and usually worn open over the inner layer.",
-        materials: "Breathable cotton–lyocell twill.",
-        dates: "Showing May 2026 — August 2026",
+          "The first KORE collection, not yet released.",
+        materials: "Announced with the release.",
+        dates: "Not yet released",
         pieceSlugs: FORME_CLOTHING_SLUGS,
       },
       {

@@ -9,9 +9,10 @@ import { PAGES, pageKeys } from "./registry";
 
 type Overrides = Record<string, Record<string, string>>; // pageId -> blockId -> text
 
-const Ctx = createContext<{ overrides: Overrides; ready: boolean; refresh: () => void }>({
+const Ctx = createContext<{ overrides: Overrides; ready: boolean; loaded: boolean; refresh: () => void }>({
   overrides: {},
   ready: false,
+  loaded: false,
   refresh: () => {},
 });
 
@@ -19,6 +20,7 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
   const fetcher = useServerFn(getSiteContent);
   const [overrides, setOverrides] = useState<Overrides>({});
   const [ready, setReady] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   const load = () => {
     fetcher({ data: { keys: pageKeys() } })
@@ -32,6 +34,7 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
           }
         });
         setOverrides(map);
+        setLoaded(true);
       })
       .catch((err) => { console.error("[cms] Failed to load site content:", err); })
       .finally(() => setReady(true));
@@ -39,8 +42,13 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { load(); /* eslint-disable-next-line */ }, []);
 
-  const value = useMemo(() => ({ overrides, ready, refresh: load }), [overrides, ready]);
+  const value = useMemo(() => ({ overrides, ready, loaded, refresh: load }), [overrides, ready, loaded]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** True once saved copy has loaded successfully. */
+export function usePageContentReady(): boolean {
+  return useContext(Ctx).loaded;
 }
 
 export function usePageText(pageId: string, blockId: string, fallback: string): string {

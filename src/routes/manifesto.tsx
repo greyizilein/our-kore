@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { PageHero } from "@/components/chrome/page-hero";
-import { FadeUp, SlideLeft } from "@/lib/animation";
+import { Plates } from "@/components/house/plates";
 import { usePageText } from "@/lib/cms/page-content";
 
 export const Route = createFileRoute("/manifesto")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Manifesto — KORE" },
+      { title: "Manifesto | KORE" },
       { name: "description", content: "Five principles. One garment at a time." },
     ],
   }),
@@ -24,12 +23,19 @@ const TENETS = [
   { n: "V", t: "Repair, don't replace", b: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home." },
 ];
 
+// Stock portraits. Never caption them as KORE owners, makers or models.
+const FACES = [
+  { img: "face-01", alt: "Model in a layered beige and ivory outfit with heeled boots" },
+  { img: "face-02", alt: "Model in a pinstripe three-piece suit with the jacket over one shoulder" },
+  { img: "face-03", alt: "Model in a tailored dark suit and heels" },
+  { img: "face-04", alt: "Model in a dark suit, turtleneck and wide-brimmed hat" },
+];
+
 const SIGN_KEY = "kore.manifesto.signed";
 
 function SignBook() {
   const [signedName, setSignedName] = useState<string | null>(null);
   const [name, setName] = useState("");
-  const [signing, setSigning] = useState(false);
 
   useEffect(() => {
     try { setSignedName(localStorage.getItem(SIGN_KEY)); } catch { /* ssr */ }
@@ -39,12 +45,8 @@ function SignBook() {
     e.preventDefault();
     const n = name.trim();
     if (!n) return;
-    setSigning(true);
-    setTimeout(() => {
-      try { localStorage.setItem(SIGN_KEY, n); } catch { /* quota */ }
-      setSignedName(n);
-      setSigning(false);
-    }, 600);
+    try { localStorage.setItem(SIGN_KEY, n); } catch { /* quota */ }
+    setSignedName(n);
   };
 
   const unsign = () => {
@@ -53,60 +55,28 @@ function SignBook() {
     setName("");
   };
 
-  if (signedName) {
-    return (
-      <motion.div
-        className="mt-32"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <p className="text-xs uppercase tracking-[0.25em] text-accent mb-3">The book</p>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <p className="font-display text-2xl max-w-md">
-              Signed — <em className="italic text-accent">{signedName}</em>
-            </p>
-            <p className="text-sm text-muted-foreground mt-2">Your name is in the book.</p>
-          </div>
-          <button
-            onClick={unsign}
-            className="self-start text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Remove signature
-          </button>
-        </div>
-      </motion.div>
-    );
-  }
+  const ask = usePageText("manifesto", "sign.title", "Add your name to the principles. Hold the house to them.");
 
   return (
-    <div className="mt-32">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
-        <div className="max-w-md">
-          <p className="text-xs uppercase tracking-[0.25em] text-accent mb-3">Sign the book</p>
-          <p className="font-display text-2xl leading-snug whitespace-pre-line">
-            {usePageText("manifesto", "sign.title", "Add your name to the principles. Hold the house to them.")}
-          </p>
-        </div>
-        <form onSubmit={sign} className="flex gap-3 items-stretch self-start md:self-end">
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
-            required
-            className="bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none w-52"
-          />
-          <button
-            type="submit"
-            disabled={signing || !name.trim()}
-            className="px-7 py-3 bg-accent text-paper text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
-          >
-            {signing ? "Signing…" : "Sign →"}
-          </button>
-        </form>
+    <section className="k-sec k-sign" data-tone="panel">
+      <div className="k-wrap k-half">
+        <h2 className="k-h1" aria-live="polite">{signedName ? `Signed, ${signedName}` : ask}</h2>
+        {signedName ? (
+          <div className="self-end">
+            <p className="k-body">Your name is saved on this device, next to the five principles.</p>
+            <button type="button" onClick={unsign} className="k-btn k-btn-ink mt-8">Remove signature</button>
+          </div>
+        ) : (
+          <form onSubmit={sign} className="k-footer-join self-end">
+            <label className="k-mono" htmlFor="sign-name">[Sign the book]</label>
+            <div>
+              <input id="sign-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" maxLength={80} required />
+              <button type="submit" disabled={!name.trim()} className="k-btn k-btn-s k-btn-ink">Sign</button>
+            </div>
+          </form>
+        )}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -115,39 +85,27 @@ function Page() {
   const intro = usePageText(
     "manifesto",
     "intro",
-    "We started KORE because we couldn't find the right thing to wear. Most wardrobes are full but we all have our favourites and we like to wear them out until they're literally worn out—especially for guys who just reach and wear. So we decided to start making clothes for those people: the ones who play favourites and the ones who do but don't yet know why.",
+    "We started KORE because we couldn't find the right thing to wear. Most wardrobes are full but we all have our favourites and we like to wear them out until they're literally worn out, especially for guys who just reach and wear. So we decided to start making clothes for those people: the ones who play favourites and the ones who do but don't yet know why.",
   );
   return (
     <SiteShell padTop={false}>
-      <PageHero
-        eyebrow={eyebrow}
-        title={<>Five principles.<br /><em className="italic">One</em> garment at a time.</>}
-        media="/media/couture.mp4"
-        align="left"
-      />
-      <section className="px-6 lg:px-10 max-w-[1100px] mx-auto pb-32 pt-12">
-        <p className="max-w-2xl text-lg text-foreground/75 leading-relaxed mb-24 font-display italic whitespace-pre-line">
-          {intro}
-        </p>
-
-        <ol className="space-y-16 lg:space-y-24">
-          {TENETS.map((t, i) => (
-            <FadeUp key={t.n} delay={i * 0.04}>
-              <li className="grid grid-cols-[80px_1fr] md:grid-cols-[140px_1fr] gap-6 md:gap-12 pt-10">
-                <SlideLeft delay={i * 0.04 + 0.05}>
-                  <span className="font-display text-5xl md:text-7xl text-accent leading-none">{t.n}</span>
-                </SlideLeft>
-                <div>
-                  <h2 className="font-display text-2xl md:text-4xl font-light mb-4">{t.t}</h2>
-                  <p className="text-base text-muted-foreground leading-relaxed max-w-xl">{t.b}</p>
-                </div>
+      <PageHero eyebrow={eyebrow} title={<>Five principles.<br />One garment at a time.</>} media="/media/face-man.mp4" position="50% 25%" />
+      <section className="k-sec" data-tone="paper">
+        <div className="k-wrap">
+          <p className="k-h3 max-w-[980px] whitespace-pre-line">{intro}</p>
+          <div className="mt-24"><Plates items={FACES} /></div>
+          <ol className="k-rows mt-24">
+            {TENETS.map((t) => (
+              <li key={t.n}>
+                <span className="k-mono">[{t.n}]</span>
+                <h2 className="k-h3">{t.t}</h2>
+                <p className="k-body k-muted">{t.b}</p>
               </li>
-            </FadeUp>
-          ))}
-        </ol>
-
-        <SignBook />
+            ))}
+          </ol>
+        </div>
       </section>
+      <SignBook />
     </SiteShell>
   );
 }

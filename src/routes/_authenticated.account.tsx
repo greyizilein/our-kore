@@ -7,7 +7,7 @@ import { getMyProfile, updateMyProfile } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/account")({
   component: Page,
-  head: () => ({ meta: [{ title: "Account — KORE" }] }),
+  head: () => ({ meta: [{ title: "Account | KORE" }] }),
 });
 
 type Profile = {
@@ -80,7 +80,7 @@ function Page() {
 
   const F = (label: string, key: keyof Profile, placeholder?: string, type: "text" | "tel" = "text") => (
     <div className="space-y-2">
-      <label className="text-xs tracking-[0.15em] uppercase text-muted-foreground">{label}</label>
+      <label className="k-mono k-dim">{label}</label>
       <input
         type={type}
         value={p[key]}
@@ -94,8 +94,8 @@ function Page() {
   return (
     <SiteShell>
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <p className="text-xs tracking-[0.2em] uppercase text-accent mb-4">Your account</p>
-        <h1 className="font-display text-5xl font-light mb-2">Account</h1>
+        <p className="k-mono k-dim mb-4">Your account</p>
+        <h1 className="k-h3 mb-2">Account</h1>
         <p className="text-sm text-muted-foreground mb-12">{user?.email}</p>
 
         <div className="space-y-10 max-w-lg">
@@ -106,11 +106,11 @@ function Page() {
           )}
 
           {loading ? (
-            <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">Loading…</p>
+            <p className="k-mono k-dim">Loading…</p>
           ) : (
             <>
               <section className="space-y-5">
-                <p className="text-[11px] tracking-[0.25em] uppercase text-accent">You</p>
+                <p className="k-mono k-dim">You</p>
                 {F("Full name", "full_name", "Your name")}
                 {F("Phone", "phone", "+234…", "tel")}
                 {F("City", "city", "Lagos · London · Tokyo")}
@@ -121,13 +121,13 @@ function Page() {
                 <button
                   onClick={onSave}
                   disabled={saving}
-                  className="px-8 py-3 bg-accent text-accent-foreground text-sm tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+                  className="k-btn k-btn-ink disabled:opacity-50"
                 >
                   {saving ? "Saving…" : "Save"}
                 </button>
                 <button
                   onClick={onSignOut}
-                  className="px-8 py-3 bg-foreground/[0.07] text-sm tracking-[0.15em] uppercase hover:border-foreground transition-colors"
+                  className="k-btn k-btn-soft"
                 >
                   Sign out
                 </button>

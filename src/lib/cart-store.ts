@@ -78,6 +78,11 @@ export const cart = {
     state = state.filter((_, i) => i !== ix);
     emit();
   },
+  /** Re-reads the bag once released pieces have loaded. */
+  refresh() {
+    state = [...state];
+    listeners.forEach((l) => l());
+  },
   clear() {
     state = [];
     emit();

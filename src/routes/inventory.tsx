@@ -1,3 +1,4 @@
+import { useReleased } from "@/lib/released";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -8,7 +9,7 @@ import { FadeUp } from "@/lib/animation";
 
 export const Route = createFileRoute("/inventory")({
   component: InventoryPage,
-  head: () => ({ meta: [{ title: "Inventory — KORE" }] }),
+  head: () => ({ meta: [{ title: "Inventory | KORE" }] }),
 });
 
 interface InventoryItem {
@@ -39,10 +40,13 @@ function toRoman(num: number): string {
 }
 
 function InventoryPage() {
+  const released = useReleased();
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [live, setLive] = useState(false);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  // Only pieces on show are listed.
+  const shown = items.filter((i) => released?.some((p) => p.slug === i.piece_slug));
 
   const load = async () => {
     const { data } = await supabase
@@ -85,15 +89,15 @@ function InventoryPage() {
 
   return (
     <SiteShell>
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10 pt-24 pb-24">
+      <div className="k-wrap k-top pb-24">
         {/* Header */}
         <div className="mb-14">
           <div className="flex items-start justify-between gap-6 flex-wrap">
             <div>
-              <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">
+              <p className="k-mono k-dim mb-3">
                 Live Inventory
               </p>
-              <h1 className="font-display text-4xl md:text-5xl font-light">
+              <h1 className="k-h3">
                 {activeCollection ?? "Collection"}
               </h1>
               {!loading && (
@@ -103,7 +107,7 @@ function InventoryPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase mt-1">
+            <div className="k-mono flex items-center gap-2 mt-1">
               <span
                 className={cn(
                   "w-1.5 h-1.5 rounded-full",
@@ -119,19 +123,19 @@ function InventoryPage() {
 
         {/* Inventory grid */}
         {loading ? (
-          <div className="text-sm text-muted-foreground tracking-[0.15em] uppercase">
+          <div className="k-mono k-dim">
             Loading inventory…
           </div>
-        ) : items.length === 0 ? (
+        ) : shown.length === 0 ? (
           <div className="bg-foreground/[0.06] p-16 text-center">
-            <p className="font-display text-3xl font-light mb-3">No active collection</p>
+            <p className="k-lead mb-3">No active collection</p>
             <p className="text-sm text-muted-foreground">
               Inventory will appear here when a collection is live.
             </p>
           </div>
         ) : (
           <div className="space-y-px bg-border">
-            {items.map((item, idx) => {
+            {shown.map((item, idx) => {
               const pct =
                 item.total_units > 0
                   ? Math.round((item.available_units / item.total_units) * 100)
@@ -155,17 +159,17 @@ function InventoryPage() {
                         N° {item.piece_number}
                       </span>
                       {isSoldOut && (
-                        <span className="text-[9px] tracking-[0.2em] uppercase border border-muted-foreground/40 px-1.5 py-0.5 text-muted-foreground">
+                        <span className="k-mono border border-muted-foreground/40 px-1.5 py-0.5 k-dim">
                           Sold out
                         </span>
                       )}
                       {item.status === "coming_soon" && (
-                        <span className="text-[9px] tracking-[0.2em] uppercase border border-accent/40 px-1.5 py-0.5 text-accent">
+                        <span className="k-mono border border-accent/40 px-1.5 py-0.5 k-dim">
                           Soon
                         </span>
                       )}
                     </div>
-                    <p className="font-display text-xl md:text-2xl font-light">{item.piece_name}</p>
+                    <p className="k-lead text-xl">{item.piece_name}</p>
 
                     {/* Availability bar — animates width from 0 on mount */}
                     <div className="mt-4 flex items-center gap-3">
@@ -180,7 +184,7 @@ function InventoryPage() {
                           transition={{ delay: idx * 0.06 + 0.3, duration: 0.9, ease: "easeOut" }}
                         />
                       </div>
-                      <span className="text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
+                      <span className="k-mono k-dim">
                         {item.sold_units + item.booked_units} claimed
                       </span>
                     </div>
@@ -195,7 +199,7 @@ function InventoryPage() {
                   >
                     <div
                       className={cn(
-                        "font-display font-light leading-none tracking-[0.05em]",
+                        "font-display",
                         item.available_units > 9
                           ? "text-3xl md:text-4xl"
                           : "text-4xl md:text-5xl",
@@ -208,7 +212,7 @@ function InventoryPage() {
                     >
                       {isSoldOut ? "—" : toRoman(item.available_units)}
                     </div>
-                    <p className="text-[9px] tracking-[0.2em] uppercase text-muted-foreground mt-1.5">
+                    <p className="k-mono k-dim mt-1.5">
                       {isSoldOut ? "None left" : "Available"}
                     </p>
                   </motion.div>
@@ -219,8 +223,8 @@ function InventoryPage() {
         )}
 
         {/* Footer note */}
-        {items.length > 0 && (
-          <div className="mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-4 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+        {shown.length > 0 && (
+          <div className="k-mono mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-4 k-dim">
             <span>Counts update in real time · booked + sold considered unavailable</span>
             <span>
               Last updated:{" "}

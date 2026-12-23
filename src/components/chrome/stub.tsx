@@ -16,7 +16,7 @@ export function Stub({
     <SiteShell>
       <section className="mx-auto max-w-[1400px] px-6 lg:px-10 py-24 lg:py-32">
         <div className="eyebrow text-accent">{eyebrow}</div>
-        <h1 className="mt-6 text-6xl lg:text-8xl font-display max-w-4xl">{title}</h1>
+        <h1 className="mt-6 k-h1 max-w-4xl">{title}</h1>
         {body && (
           <p className="mt-10 max-w-2xl text-lg text-muted-foreground leading-relaxed">
             {body}

@@ -26,8 +26,8 @@ export const Route = createFileRoute("/product/$slug")({
   notFoundComponent: () => (
     <SiteShell>
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
-        <p className="text-xs uppercase tracking-[0.25em] text-accent">404</p>
-        <h1 className="font-display text-4xl">Garment not found</h1>
+        <p className="k-mono k-dim">404</p>
+        <h1 className="k-h3">Garment not found</h1>
         <Link to="/collection" className="text-sm underline">Back to collection</Link>
       </div>
     </SiteShell>
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/product/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.product.name} — KORE` },
+          { title: `${loaderData.product.name} | KORE` },
           { name: "description", content: loaderData.product.story },
           { property: "og:image", content: loaderData.product.images[0] },
         ]
@@ -75,7 +75,7 @@ function Page() {
 
   return (
     <SiteShell>
-      <section className="pt-24 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-0 min-h-screen overflow-x-clip [&>*]:min-w-0">
+      <section className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-0 min-h-screen overflow-x-clip [&>*]:min-w-0">
         {/* Gallery */}
         <div className="bg-muted/20 px-4 lg:px-12 py-12 flex flex-col gap-4">
           <div className="relative aspect-[9/16] sm:aspect-[4/5] overflow-hidden group bg-[#f6f3f0]">
@@ -91,7 +91,7 @@ function Page() {
                 transition={{ duration: 0.4 }}
               />
             </AnimatePresence>
-            <span className="absolute top-6 left-6 font-display text-7xl text-background/15 mix-blend-difference leading-none pointer-events-none">
+            <span className="absolute top-6 left-6 k-h1 text-background/15 mix-blend-difference pointer-events-none">
               {product.number}
             </span>
           </div>
@@ -116,7 +116,7 @@ function Page() {
         <Stagger className="px-6 lg:px-12 py-12 lg:py-20 flex flex-col">
           {/* Breadcrumb */}
           <StaggerChild>
-            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-8 flex-wrap">
+            <div className="k-mono flex items-center gap-2 k-dim mb-8 flex-wrap">
               <Link to="/collection" className="hover:text-foreground transition-colors">Collection</Link>
               {col && (
                 <>
@@ -140,9 +140,9 @@ function Page() {
           </StaggerChild>
 
           <StaggerChild>
-            <p className="text-xs tracking-[0.25em] uppercase text-accent mb-3">N° {product.number} · {product.category}</p>
-            <h1 className="font-display text-4xl md:text-5xl font-light leading-tight">{product.name}</h1>
-            <p className="mt-4 text-2xl tabular-nums font-display">{formatPrice(product.price, product.currency)}</p>
+            <p className="k-mono k-dim mb-3">N° {product.number} · {product.category}</p>
+            <h1 className="k-h3">{product.name}</h1>
+            <p className="mt-4 tabular-nums k-lead">{formatPrice(product.price, product.currency)}</p>
           </StaggerChild>
 
           <StaggerChild>
@@ -151,9 +151,9 @@ function Page() {
 
           <StaggerChild>
             <dl className="mt-8 grid grid-cols-2 gap-y-4 text-xs max-w-md">
-              <dt className="uppercase tracking-[0.2em] text-muted-foreground">Fabric</dt>
+              <dt className="k-mono k-dim">Fabric</dt>
               <dd>{product.fabric}</dd>
-              <dt className="uppercase tracking-[0.2em] text-muted-foreground">Origin</dt>
+              <dt className="k-mono k-dim">Origin</dt>
               <dd>{product.origin}</dd>
             </dl>
           </StaggerChild>
@@ -162,7 +162,7 @@ function Page() {
             {/* Colour */}
             <StaggerChild>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">Colour — {color}</p>
+                <p className="k-mono k-dim mb-3">Colour — {color}</p>
                 <div className="flex gap-2">
                   {product.colorways.map((c: { name: string; hex: string }) => (
                     <button
@@ -183,8 +183,8 @@ function Page() {
             <StaggerChild>
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Size</p>
-                  <Link to="/dashboard" search={{ panel: "fit" }} className="text-[10px] uppercase tracking-[0.2em] text-accent">Fit guide</Link>
+                  <p className="k-mono k-dim">Size</p>
+                  <Link to="/dashboard" search={{ panel: "fit" }} className="k-mono k-dim">Fit guide</Link>
                 </div>
                 <div className="grid grid-cols-5 gap-1">
                   {product.sizes.map((s: string) => (
@@ -211,7 +211,7 @@ function Page() {
                   <motion.button
                     key="add"
                     onClick={increment}
-                    className="w-full py-4 bg-accent text-paper text-sm tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors active:scale-[0.98]"
+                    className="k-btn k-btn-ink w-full"
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
@@ -253,7 +253,7 @@ function Page() {
             <StaggerChild>
               <motion.button
                 onClick={book}
-                className={`w-full py-3 border text-xs tracking-[0.2em] uppercase transition-colors ${
+                className={`k-btn k-btn-soft w-full ${
                   isBookmarked
                     ? "border-accent text-accent"
                     : "border-transparent bg-foreground/[0.07] text-muted-foreground hover:text-foreground"
@@ -279,7 +279,7 @@ function Page() {
                       exit={{ opacity: 0, y: 4 }}
                       className="block"
                     >
-                      Save this piece →
+                      Save this piece
                     </motion.span>
                   )}
                 </AnimatePresence>

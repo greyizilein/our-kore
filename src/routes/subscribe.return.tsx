@@ -11,7 +11,7 @@ export const Route = createFileRoute("/subscribe/return")({
     reference: typeof s.reference === "string" ? s.reference : (typeof s.trxref === "string" ? s.trxref : ""),
     tier: typeof s.tier === "string" ? s.tier : "circle",
   }),
-  head: () => ({ meta: [{ title: "Confirming membership — KORE" }] }),
+  head: () => ({ meta: [{ title: "Confirming membership | KORE" }] }),
 });
 
 function Page() {
@@ -37,22 +37,22 @@ function Page() {
         <div className="max-w-lg">
           {state === "verifying" && (
             <>
-              <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">One moment</p>
-              <h1 className="font-display text-3xl font-light">Confirming your membership…</h1>
+              <p className="k-mono k-dim mb-3">One moment</p>
+              <h1 className="k-lead">Confirming your membership…</h1>
             </>
           )}
           {state === "ok" && (
             <>
-              <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">Welcome</p>
-              <h1 className="font-display text-4xl font-light mb-4">You're in. <em>Finally.</em></h1>
+              <p className="k-mono k-dim mb-3">Welcome</p>
+              <h1 className="k-h3 mb-4">You're in. Finally.</h1>
               <p className="text-sm text-muted-foreground mb-8">
                 Your membership is confirmed. Head to your space to see your benefits.
               </p>
               <div className="flex gap-3 justify-center">
-                <Link to="/dashboard" className="px-6 py-3 bg-accent text-paper text-[11px] tracking-[0.2em] uppercase">
-                  My space →
+                <Link to="/dashboard" className="k-btn k-btn-ink">
+                  My space
                 </Link>
-                <Link to="/collection" className="px-6 py-3 bg-foreground/[0.07] text-[11px] tracking-[0.2em] uppercase">
+                <Link to="/collection" className="k-btn k-btn-soft">
                   Browse collection
                 </Link>
               </div>
@@ -60,11 +60,11 @@ function Page() {
           )}
           {state === "fail" && (
             <>
-              <p className="text-[11px] tracking-[0.25em] uppercase text-destructive mb-3">Not confirmed</p>
-              <h1 className="font-display text-3xl font-light mb-4">We couldn't verify the payment.</h1>
+              <p className="k-mono text-destructive mb-3">Not confirmed</p>
+              <h1 className="k-lead mb-4">We couldn't verify the payment.</h1>
               <p className="text-sm text-muted-foreground mb-6">{msg}</p>
-              <Link to="/membership" className="inline-block px-6 py-3 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">
-                ← Back to membership
+              <Link to="/membership" className="k-btn k-btn-ink">
+                Back to membership
               </Link>
             </>
           )}

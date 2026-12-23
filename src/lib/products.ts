@@ -1,6 +1,5 @@
-// KORE catalogue seed. Supabase catalogue entries override these records when
-// they are edited in Admin; the seed keeps the live release available during
-// first deployment and if the catalogue service is temporarily unavailable.
+// KORE catalogue. Nothing about a piece is kept here: the public sees a piece only
+// while it is on show after its release.
 
 export type Product = {
   slug: string;
@@ -23,42 +22,14 @@ export type Product = {
   is_new?: boolean;
 };
 
-export const FORMME_I_PRODUCT: Product = {
-  slug: "formme-i-full-set",
-  number: "001",
-  name: "FORMME I — Full Set",
-  collection: "forme",
-  variant: "forme-i",
-  category: "set",
-  price: 35_000_000,
-  currency: "NGN",
-  fabric: "Breathable cotton–lyocell twill",
-  origin: "Designed by KORE · made to order",
-  story:
-    "The first complete KORE wardrobe system: a generously cut outer shirt, inner layer and relaxed cuffed trouser. The outer shirt is designed to sit away from the body like a light jacket, while the trouser falls cleanly and finishes at the ankle.",
-  sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
-  colorways: [
-    { name: "KORE Blue", hex: "#173FAE" },
-    { name: "Signal Yellow", hex: "#D9A51A" },
-    { name: "Yellow / Black", hex: "#D9A51A" },
-    { name: "Black", hex: "#111111" },
-    { name: "White / Maroon", hex: "#741C2B" },
-    { name: "Black / White", hex: "#F5F5F3" },
-  ],
-  images: [
-    "/formme-i/yellow-set.svg",
-    "/formme-i/blue-set.svg",
-    "/formme-i/yellow-black.svg",
-    "/formme-i/white-maroon.svg",
-    "/formme-i/black-set.svg",
-    "/formme-i/black-white.svg",
-  ],
-  hero: "/formme-i/blue-set.svg",
-  featured: true,
-  is_new: true,
-};
+/** Days a released piece stays on show, unless Admin says otherwise. */
+export const SHOW_DAYS = 7;
 
-export const PRODUCTS: Product[] = [FORMME_I_PRODUCT];
+/**
+ * What the public site may show. Nothing is listed until it is released from
+ * Admin (status "live"); released pieces are added here as they load.
+ */
+export const PRODUCTS: Product[] = [];
 
 export const findProduct = (slug: string) =>
   PRODUCTS.find((p) => p.slug === slug);

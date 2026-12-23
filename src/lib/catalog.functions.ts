@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { supabaseAdmin } from "@/integrations/kore-supabase/admin.server";
-import type { Product } from "./products";
+import { SHOW_DAYS, type Product } from "./products";
 
 type CatalogueRecord = {
   slug?: string;
@@ -24,6 +24,16 @@ type CatalogueRecord = {
   is_new?: boolean;
   status?: string;
   sort_order?: number;
+  released_at?: string | null;
+  show_days?: number;
+};
+
+/** A released piece is shown for a short while, then taken down again. */
+const onShow = (row: CatalogueRecord) => {
+  if (!["live", "active"].includes(row.status || "") || !row.released_at) return false;
+  const days = Number(row.show_days) > 0 ? Number(row.show_days) : SHOW_DAYS;
+  const age = Date.now() - Date.parse(row.released_at);
+  return age >= 0 && age < days * 86_400_000;
 };
 
 const normalise = (row: CatalogueRecord): Product | null => {
@@ -63,7 +73,7 @@ async function loadCatalogue(): Promise<Product[]> {
 
   if (error || !Array.isArray(data?.value)) return [];
   return data.value
-    .filter((row: CatalogueRecord) => ["live", "active"].includes(row.status || ""))
+    .filter(onShow)
     .sort((a: CatalogueRecord, b: CatalogueRecord) => Number(a.sort_order || 0) - Number(b.sort_order || 0))
     .map(normalise)
     .filter((item: Product | null): item is Product => !!item && item.images.length > 0);

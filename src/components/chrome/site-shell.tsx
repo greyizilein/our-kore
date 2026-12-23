@@ -1,26 +1,31 @@
+import { useReleased } from "@/lib/released";
 import { lazy, Suspense, type ReactNode } from "react";
-import { SiteHeader } from "./site-header";
+import { Announcement, SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 
-// Defer the chat widget out of the initial bundle — it's not LCP-critical.
+// Defer the chat widget out of the initial bundle: it's not LCP-critical.
 const ChatWidget = lazy(() => import("./chat-widget").then((m) => ({ default: m.ChatWidget })));
 
 export function SiteShell({
   children,
   padTop = true,
-  flushFooter = false,
+  home = false,
 }: {
   children: ReactNode;
+  /** false when the page opens on a colour field that runs up behind the header. */
   padTop?: boolean;
-  /** Footer sits directly under the last section, with no gap (for pages that end on a full-bleed block). */
-  flushFooter?: boolean;
+  /** The front page carries the announcement bar and no floating WhatsApp button. */
+  home?: boolean;
 }) {
+  useReleased(); // lets the bag and saved pieces resolve on any page
   return (
-    <div className="min-h-screen flex flex-col">
-      <SiteHeader />
-      <main className={padTop ? "flex-1 pt-20" : "flex-1"}>{children}</main>
-      <SiteFooter flush={flushFooter} />
-      <Suspense fallback={null}><ChatWidget /></Suspense>
+    <div className="k-site">
+      <a href="#main" className="k-skip">Skip to content</a>
+      {home && <Announcement />}
+      <SiteHeader initialTone={padTop ? "paper" : "brand"} />
+      <main id="main" className={padTop ? undefined : "k-under"}>{children}</main>
+      <SiteFooter />
+      {!home && <Suspense fallback={null}><ChatWidget /></Suspense>}
     </div>
   );
 }

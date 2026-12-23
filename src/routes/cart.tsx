@@ -9,7 +9,7 @@ export const Route = createFileRoute("/cart")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Bag — KORE" },
+      { title: "Bag | KORE" },
       { name: "description", content: "Items waiting for you." },
     ],
   }),
@@ -21,16 +21,16 @@ function Page() {
 
   return (
     <SiteShell>
-      <section className="pt-28 px-6 lg:px-10 max-w-[1200px] mx-auto pb-32 min-h-screen">
+      <section className="k-wrap k-top pb-32 min-h-[70vh]">
         <div className="mb-12 flex items-end justify-between">
           <div>
-            <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">Your Bag</p>
-            <h1 className="font-display text-5xl font-light">
-              {enriched.length === 0 ? <em>Empty</em> : <>{enriched.length} <em>piece{enriched.length > 1 ? "s" : ""}</em></>}
+            <p className="k-mono k-dim mb-2">Your Bag</p>
+            <h1 className="k-h3">
+              {enriched.length === 0 ? "Your bag is empty" : <>{enriched.length} piece{enriched.length > 1 ? "s" : ""}</>}
             </h1>
           </div>
           {enriched.length > 0 && (
-            <button onClick={() => cart.clear()} className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground">
+            <button onClick={() => cart.clear()} className="k-mono text-muted-foreground hover:text-foreground">
               Clear bag
             </button>
           )}
@@ -43,8 +43,8 @@ function Page() {
             transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
           >
             <p className="text-muted-foreground mb-6">Nothing held yet.</p>
-            <Link to="/collection" className="inline-block px-8 py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors">
-              Browse collection →
+            <Link to="/collection" className="k-btn k-btn-ink">
+              Browse collection
             </Link>
           </motion.div>
         ) : (
@@ -68,7 +68,7 @@ function Page() {
                     <div className="flex-1 flex flex-col">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">N° {l.product.number}</p>
+                          <p className="k-mono k-dim">N° {l.product.number}</p>
                           <Link to="/product/$slug" params={{ slug: l.slug }} className="font-display text-xl mt-1 block hover:underline">
                             {l.product.name}
                           </Link>
@@ -90,7 +90,7 @@ function Page() {
                           </motion.span>
                           <button onClick={() => cart.setQty(i, l.qty + 1)} className="px-3 py-1 hover:bg-muted transition-colors">+</button>
                         </div>
-                        <button onClick={() => cart.remove(i)} className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-destructive transition-colors">
+                        <button onClick={() => cart.remove(i)} className="k-mono text-muted-foreground hover:text-destructive transition-colors">
                           Remove
                         </button>
                       </div>
@@ -101,7 +101,7 @@ function Page() {
             </ul>
 
             <aside className="lg:sticky lg:top-28 self-start bg-foreground/[0.06] p-8 space-y-6">
-              <h2 className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Summary</h2>
+              <h2 className="k-mono k-dim">Summary</h2>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between"><span>Subtotal</span><span className="tabular-nums">{formatPrice(subtotal, currency)}</span></div>
                 <div className="flex justify-between text-muted-foreground"><span>Shipping</span><span>{subtotal >= 50000 ? "Free" : "From free · select at checkout"}</span></div>
@@ -111,10 +111,10 @@ function Page() {
                 <span>Total</span>
                 <span className="tabular-nums">{formatPrice(subtotal, currency)}</span>
               </div>
-              <Link to="/checkout" className="block text-center w-full py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors">
-                Checkout →
+              <Link to="/checkout" className="k-btn k-btn-ink block w-full">
+                Checkout
               </Link>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground text-center">
+              <p className="k-mono k-dim text-center">
                 Free worldwide shipping over {formatPrice(50000, currency)}
               </p>
             </aside>
