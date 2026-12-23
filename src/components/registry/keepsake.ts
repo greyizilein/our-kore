@@ -1,10 +1,10 @@
 import { engraving, qrPath } from "@/components/registry/engraving";
 
 type Card = {
-  kicker: string; big: string; small?: string; lines: [string, string][]; foot: string[]; qr?: string; list?: [string, string][]; seal: string; avatar?: string | null; round?: boolean; fileName: string; vars?: Record<string, string>;
+  kicker: string; big: string; small?: string; lines: [string, string][]; foot: string[]; qr: string; seal: string; avatar?: string | null; round?: boolean; fileName: string; vars?: Record<string, string>;
 };
 
-/** Saves a passport or card as a picture on the phone. */
+/** Saves a piece record as a picture on the phone. */
 export async function savePicture(card: Card) {
   await document.fonts.ready;
   const css = getComputedStyle(document.documentElement);
@@ -46,22 +46,11 @@ export async function savePicture(card: Card) {
     g.globalAlpha = 0.7; g.font = `22px ${mono}`; g.fillText(k.toUpperCase(), P, y);
     g.globalAlpha = 1; g.font = `34px ${serif}`; g.fillText(val, P, y + 44, 520); y += 98;
   }
-  // An owner's passport lists their pieces where a card has its code.
-  const list = card.list ?? [], room = Math.min(list.length, 9), more = list.length - room;
-  y += 10;
-  for (const [no, name] of list.slice(0, room)) {
-    g.globalAlpha = 0.3; g.fillRect(P, y - 42, W - P * 2, 1); g.globalAlpha = 1;
-    g.font = `32px ${mono}`; g.fillText(no, P, y); g.font = `34px ${serif}`; g.fillText(name, P + 260, y, W - P * 2 - 260); y += 62;
-  }
-  if (more > 0) { g.font = `28px ${serif}`; g.fillText(`and ${more} more`, P, y); }
-
-  if (card.qr) {
   const qr = qrPath(card.qr), S = 330, x0 = W - P - S, y0 = H - 230 - S;
   g.fillStyle = "#fff";
   if (card.round) { g.beginPath(); g.arc(x0 + S / 2, y0 + S / 2, S / 2 + 44, 0, 7); g.fill(); } else g.fillRect(x0, y0, S, S);
   const inner = card.round ? S * 0.78 : S * 0.86, k = inner / qr.size;
   g.save(); g.translate(x0 + (S - inner) / 2, y0 + (S - inner) / 2); g.scale(k, k); g.fillStyle = "#000"; g.fill(new Path2D(qr.d)); g.restore();
-  }
 
   g.fillStyle = ink; g.font = `38px ${mono}`;
   card.foot.forEach((t, i) => g.fillText(t, P, H - 110 + i * 50, W - P * 2));

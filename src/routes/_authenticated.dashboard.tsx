@@ -16,7 +16,6 @@ import { ConciergePanel } from "@/components/registry/concierge";
 import { MyCardPanel } from "@/components/registry/my-card";
 import { MyFitPanel } from "@/components/registry/my-fit";
 import { MyOrdersPanel } from "@/components/registry/my-orders";
-import { MyPassportPanel } from "@/components/registry/my-passport";
 import { MyPiecesPanel } from "@/components/registry/my-pieces";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -26,13 +25,12 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "My Space | KORE" }] }),
 });
 
-type Panel = "passport" | "pieces" | "card" | "concierge" | "overview" | "fit" | "orders" | "saved" | "theme" | "account" | "piece";
+type Panel = "pieces" | "card" | "concierge" | "overview" | "fit" | "orders" | "saved" | "theme" | "account" | "piece";
 
 const NAV: { id: Panel; label: string; icon: string; section: string }[] = [
-  { id: "passport", label: "My Passport", icon: "❖",  section: "Registry" },
+  { id: "card",     label: "My ID Card",     icon: "▣",  section: "Registry" },
   { id: "pieces",   label: "My Pieces",   icon: "▤",  section: "Registry" },
   { id: "piece",    label: "Add with a code", icon: "＋", section: "Registry" },
-  { id: "card",     label: "My Card",     icon: "▣",  section: "Registry" },
   { id: "concierge", label: "Concierge",  icon: "✦",  section: "Registry" },
   { id: "overview", label: "Overview",    icon: "◈",  section: "My Space" },
   { id: "fit",      label: "Fit Studio",  icon: "◎",  section: "My Space" },
@@ -64,7 +62,7 @@ function Dashboard() {
   const navigate = useNavigate();
   const theme = useTheme();
   const { panel: initialPanel } = Route.useSearch();
-  const panel: Panel = initialPanel ?? "passport";
+  const panel: Panel = initialPanel ?? "card";
   const setPanel = (id: Panel) => { navigate({ to: "/dashboard", search: { panel: id } }); };
   const [profile, setProfile] = useState<Profile | null>(null);
   const [orderCount, setOrderCount] = useState(0);
@@ -243,7 +241,6 @@ function Dashboard() {
           </div>
 
           <div className="px-3 sm:px-6 md:px-10 py-5 md:py-10 max-w-5xl w-full min-w-0 overflow-hidden">
-            {panel === "passport" && <MyPassportPanel token={session?.access_token ?? ""} />}
             {panel === "pieces" && (
               <MyPiecesPanel token={session?.access_token ?? ""} />
             )}

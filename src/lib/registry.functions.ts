@@ -703,7 +703,7 @@ export const adminDecideTransfer = createServerFn({ method: "POST" })
     await audit(actor, "transfer.approved", tr.piece_id, { transfer: tr.id, kind: tr.kind });
     await db().from("kore_flags").update({ status: "closed", closed_by: admin.email }).eq("dedupe", `transfer:${tr.id}`);
     await tell({ userId: tr.from_user, email: seller?.user?.email }, "Your piece has a new owner", `${tr.member_pieces.serial} has passed on. Your access and codes for it have stopped.`, `transfer:${tr.id}:from`);
-    await tell({ userId: tr.to_user, email: tr.to_email }, "The piece is yours", `${tr.member_pieces.serial} is now registered to you. It is now in your passport.`, `transfer:${tr.id}:to`);
+    await tell({ userId: tr.to_user, email: tr.to_email }, "The piece is yours", `${tr.member_pieces.serial} is now registered to you. It is now in My pieces.`, `transfer:${tr.id}:to`);
     return { ok: true };
   });
 

@@ -98,14 +98,14 @@ export const askConcierge = createServerFn({ method: "POST" })
         answer = fit ? `Your measurements are saved as version ${fit.version}, from ${day(fit.created_at)}. New orders use the latest version.` : "Save your measurements once and every order uses them. Unusual numbers are checked with you before anything is cut.";
         go = user ? [{ label: "Fit Studio", panel: "fit" }] : signIn; break;
       case "card":
-        answer = "Your KORE card opens your space when you scan it. A new phone asks for your 6-digit PIN once. If you lose the card, replace it in My card: the old one stops at once and your KORE ID stays the same.";
-        go = user ? [{ label: "My card", panel: "card" }] : signIn; break;
+        answer = "Your KORE ID card opens your space when you scan it. A new phone asks for your 6-digit PIN once. If you lose the card, replace it in My ID card: the old one stops at once and your KORE ID stays the same.";
+        go = user ? [{ label: "My ID card", panel: "card" }] : signIn; break;
       case "member":
         answer = tier ? `Your ${tier[0].toUpperCase()}${tier.slice(1)} membership is active.` : "You do not have a membership right now.";
         if (!user) needs("your membership"); else go = [{ label: "Memberships", to: "/membership" }]; break;
       case "id":
         if (!user) needs("your KORE ID");
-        else { answer = `Your KORE ID is ${m!.kore_id}${m!.username ? `, and your username is @${m!.username}` : ""}. It is yours for life.`; go = [{ label: "My card", panel: "card" }]; }
+        else { answer = `Your KORE ID is ${m!.kore_id}${m!.username ? `, and your username is @${m!.username}` : ""}. It is yours for life.`; go = [{ label: "My ID card", panel: "card" }]; }
         break;
     }
 

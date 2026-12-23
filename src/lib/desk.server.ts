@@ -17,7 +17,7 @@ const NEWS: Record<string, [string, string]> = {
   made: ["Your piece is made", "It is made and now goes through KORE's checks."],
   verified: ["Your piece passed its checks", "It has been checked and sealed, and leaves soon."],
   dispatched: ["Your piece is on its way", "Your order has left the house."],
-  delivered: ["Your piece is with you", "Welcome. Open My space to see it in your passport."],
+  delivered: ["Your piece is with you", "Welcome. Open My space to see it in My pieces."],
 };
 
 /** An order is as far along as its slowest piece. Its customer hears once per step. */

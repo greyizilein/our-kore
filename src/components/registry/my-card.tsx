@@ -1,13 +1,14 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useState } from "react";
 import { ColourPicker, cover } from "@/components/registry/colour";
-import { textSeal } from "@/components/registry/engraving";
-import { savePicture, saveBlob } from "@/components/registry/keepsake";
-import { absolute, Act, Engraving, Face, Field, fmtDay, fmtTime, problem, StampQR, useFresh } from "@/components/registry/parts";
+import { IdCard } from "@/components/registry/id-card";
+import { saveBlob } from "@/components/registry/keepsake";
+import { siteOrigin } from "@/components/registry/codes";
+import { absolute, Act, Field, fmtDay, fmtTime, problem, useFresh } from "@/components/registry/parts";
 import { supabase } from "@/integrations/kore-supabase/client";
 import {
-  closeAccount, confirmPhone, exportMe, getMyCard, replaceCard, setPin, setUsername, setVisibility, signOutEverywhere, signOutPhone, startPhone,
+  closeAccount, confirmPhone, exportMe, getMyCard, replaceCard, setDetails, setPin, setUsername, setVisibility, signOutEverywhere, signOutPhone, startPhone,
 } from "@/lib/members.functions";
 
 type Card = Awaited<ReturnType<typeof getMyCard>>;
@@ -18,6 +19,7 @@ export function MyCardPanel({ token }: { token: string }) {
   const load = useServerFn(getMyCard);
   const saveName = useServerFn(setUsername), show = useServerFn(setVisibility), start = useServerFn(startPhone), confirm = useServerFn(confirmPhone);
   const pinFn = useServerFn(setPin), replace = useServerFn(replaceCard), outOne = useServerFn(signOutPhone), outAll = useServerFn(signOutEverywhere);
+  const details = useServerFn(setDetails);
   const download = useServerFn(exportMe), close = useServerFn(closeAccount);
   const { run, dialog } = useFresh();
   const [c, setC] = useState<Card | null>(null);
@@ -28,11 +30,12 @@ export function MyCardPanel({ token }: { token: string }) {
   const [code, setCode] = useState("");
   const [pin, setPinText] = useState("");
   const [bye, setBye] = useState("");
+  const [born, setBorn] = useState(""), [sex, setSex] = useState(""), [city, setCity] = useState("");
   const [codes, setCodes] = useState<{ serial: string; code: string }[] | null>(null);
 
   const refresh = useCallback(() => {
     if (!token) return;
-    load({ data: { token } }).then((d) => { setC(d); setName(d.username ?? ""); setPhone(d.phone ?? ""); setErr(null); }).catch((e) => setErr(problem(e)));
+    load({ data: { token } }).then((d) => { setC(d); setName(d.username ?? ""); setPhone(d.phone ?? ""); setBorn(d.dateOfBirth ?? ""); setSex(d.sex ?? ""); setCity(d.city ?? ""); setErr(null); }).catch((e) => setErr(problem(e)));
   }, [token]);
   useEffect(refresh, [refresh]);
   const leave = async () => { await supabase.auth.signOut({ scope: "local" }); navigate({ to: "/" }); };
@@ -48,34 +51,29 @@ export function MyCardPanel({ token }: { token: string }) {
   if (err) return <div className="reg"><p role="alert" className="card">{err}</p></div>;
   if (!c) return <div className="reg"><p aria-busy="true">Opening your card…</p></div>;
   const shown = c.username ? `@${c.username}` : c.name ?? "Your name";
-  const seal = textSeal(c.koreId);
 
   return (
     <div className="reg">
       {dialog}
-      <header className="panel-head"><div><h2>My card</h2><p className="lede">Scan the stamp to open your space. A new phone asks for your PIN once.</p></div></header>
+      <header className="panel-head"><div><h2>My ID card</h2><p className="lede">It is about you, not what you buy, so it stays the same as your pieces change. Scan it to open your space.</p></div></header>
 
-      <article className="kcard print-page" style={cover(c.colour)} aria-label="Your KORE card">
-        <Engraving seal={seal} />
-        <div className="kcard-id">
-          <span className="kcard-brand">KORE</span>
-          <div className="kcard-who"><Face src={c.avatar} name={shown} size={72} /><div><p className="kcard-name">{shown}</p><p>Since {fmtDay(c.since)}{c.tier ? `, ${c.tier}` : ""}</p></div></div>
-          <p className="mono kcard-no">{c.koreId}</p>
-        </div>
-        {c.cardPath && c.hasPin
-          ? <StampQR value={absolute(c.cardPath)} ring={`KORE ID ${c.koreId} · KORE ID ${c.koreId} · `} label="Your card's QR code. It opens your space." />
-          : <p className="kcard-wait">{c.cardPath ? "Set a PIN below to switch on your card." : "Cards are being set up."}</p>}
-      </article>
-      {c.cardPath && c.hasPin && (
-        <div className="row-btns no-print">
-          <Act label="Save to this phone" onSubmit={() => savePicture({ kicker: "Member card", big: shown, small: c.name ?? undefined, avatar: c.avatar, lines: [["KORE ID", c.koreId], ["Since", fmtDay(c.since)]], foot: [], qr: absolute(c.cardPath!), seal, round: true, fileName: "KORE-card", vars: cover(c.colour) })} />
-          <button className="btn ghost" onClick={() => window.print()}>Print</button>
-        </div>
-      )}
+      <IdCard face={{
+        name: c.name ?? (c.username ? `@${c.username}` : "Your name"), username: c.name ? c.username : null, avatar: c.avatar, koreId: c.koreId, age: c.age, sex: c.sex, city: c.city, size: c.size,
+        membership: c.tier ? c.tier[0].toUpperCase() + c.tier.slice(1) : null, since: new Date(c.since).toLocaleDateString("en-GB", { month: "short", year: "numeric" }), cardVersion: c.cardVersion,
+        qr: c.cardPath && c.hasPin ? absolute(c.cardPath) : null, vars: cover(c.colour), host: new URL(siteOrigin()).host,
+      }} />
 
       <ColourPicker token={token} value={c.colour} onChange={(colour) => setC({ ...c, colour })} />
 
       <div className="rows">
+        <Row title="Card details" now={c.age !== null ? `Age ${c.age}${c.city ? `, ${c.city}` : ""}` : "Add your age"} open={!c.dateOfBirth}>
+          <p className="soft">These are printed on your card and nobody else sees them here. Your size comes from <Link to="/dashboard" search={{ panel: "fit" }} className="link">Fit Studio</Link>, and your picture and name from <Link to="/dashboard" search={{ panel: "account" }} className="link">Account</Link>.</p>
+          <Act label="Save" onSubmit={async () => { await details({ data: { token, dateOfBirth: born, sex, city } }); refresh(); return "Saved."; }}>
+            <Field label="Date of birth">{(id) => <input id={id} type="date" value={born} autoComplete="bday" onChange={(e) => setBorn(e.target.value)} />}</Field>
+            <Field label="Sex">{(id) => <select id={id} value={sex} onChange={(e) => setSex(e.target.value)}><option value="">Leave empty</option><option>Female</option><option>Male</option></select>}</Field>
+            <Field label="City">{(id) => <input id={id} value={city} maxLength={40} autoComplete="address-level2" onChange={(e) => setCity(e.target.value)} />}</Field>
+          </Act>
+        </Row>
         <Row title="Username" now={c.username ? `@${c.username}` : "Not chosen"}>
           {c.renameAfter ? <p className="soft">You can change it again on {fmtDay(c.renameAfter)}.</p> : (
             <Act label="Save" onSubmit={async () => { await saveName({ data: { token, username: name } }); refresh(); return "Saved."; }}>

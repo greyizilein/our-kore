@@ -10,7 +10,7 @@ export function cover(colour: string | null | undefined): Record<string, string>
   return p ? brandVars(p.brand, p.signal) : undefined;
 }
 
-/** Owners pick one of the site's colours for their passport and card. */
+/** Owners pick one of the site's colours for their ID card. */
 export function ColourPicker({ token, value, onChange }: { token: string; value: string | null; onChange: (colour: string | null) => void }) {
   const save = useServerFn(setPassportColour);
   const [err, setErr] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export function ColourPicker({ token, value, onChange }: { token: string; value:
   };
   return (
     <div className="colours no-print">
-      <div role="group" aria-label="Passport colour">
+      <div role="group" aria-label="Card colour">
         {THEMES.map((t) => <button key={t} type="button" aria-pressed={value === t} aria-label={PALETTES[t].label} title={PALETTES[t].label} style={{ background: PALETTES[t].brand }} onClick={() => pick(t)} />)}
       </div>
       <p className="soft">{value ? <>{PALETTES[value as PresetName]?.label}. <button type="button" className="link" onClick={() => pick(null)}>Match the site instead</button></> : "Matches the site. Pick a colour to make it yours."}</p>

@@ -33,6 +33,10 @@ create table if not exists public.kore_members (
   show_public boolean not null default false,
   -- One of the site's house colours. Empty: the passport follows the site.
   passport_colour text check (passport_colour in ('kore','signal','maroon','ink','forest','clay','sky','plum')),
+  -- What the ID card says about the person. Filled in by them, shown only to them.
+  date_of_birth date check (date_of_birth >= '1900-01-01'),
+  sex text check (sex in ('Female','Male')),
+  city text check (char_length(city) <= 40),
   phone text,
   phone_confirmed_at timestamptz,
   phone_code_hash text,

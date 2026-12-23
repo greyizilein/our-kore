@@ -49,7 +49,7 @@ function Page() {
     reading: ["Opening your space…", ""],
     invalid: ["This card no longer opens a space", "It may have been replaced. Sign in to see your current card."],
     hold: ["This account is on hold", "Message KORE to sort it out."],
-    setup: ["Sign in once first", "This card needs a PIN before it can open your space. Sign in, open My card and set one."],
+    setup: ["Sign in once first", "This card needs a PIN before it can open your space. Sign in, open My ID card and set one."],
     error: ["That did not work", msg],
   };
   return (

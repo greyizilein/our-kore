@@ -63,7 +63,8 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 
 ## 2026-12-23: registry, passports, concierge (47 items, approved by Xeros)
 
-- One passport per owner (avatar, username, name, KORE ID, every piece by number and name). Material, care, size and price live on each piece's record, not the passport.
+- The ID card is about the person only (Xeros): bank-card proportions, two colours, front and back, QR inside a fingerprint mark. No clothing on it, because cards are not reissued per purchase. Drawn once on canvas (components/registry/idcard.ts) for screen, saved picture and print.
+- Xeros likes this two-colour passport design. Do not swap it for another card style.
 - Owners pick their passport colour from the site's eight palettes; empty follows the site.
 - Google AI is wired and off. Requests and invitations ships off. Intelligence map still says Concierge is being built, because no AI is on.
 - Rules learned: money and identity facts come from the server, never the browser; test the database guards with statements that match rows, and remember TRUNCATE skips row triggers.

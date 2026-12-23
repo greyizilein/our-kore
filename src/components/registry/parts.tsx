@@ -21,26 +21,6 @@ export function Engraving({ seal, className }: { seal: string; className?: strin
   );
 }
 
-/** The house stamp, with the card's QR code at its centre. */
-export function StampQR({ value, ring, label }: { value: string; ring: string; label: string }) {
-  const id = useId();
-  const qr = useMemo(() => qrPath(value), [value]);
-  const quiet = qr.size + 6;
-  const box = 118;
-  return (
-    <svg viewBox="0 0 240 240" className="stamp" role="img" aria-label={label}>
-      <defs><path id={id} d="M120 120m-99 0a99 99 0 1 1 198 0a99 99 0 1 1 -198 0" /></defs>
-      <circle cx="120" cy="120" r="119" fill="#fff" />
-      <circle cx="120" cy="120" r="114" fill="none" stroke="#000" strokeWidth="1.5" />
-      <circle cx="120" cy="120" r="90" fill="none" stroke="#000" strokeWidth="0.75" />
-      <text fontSize="11" fill="#000" style={{ fontFamily: "var(--font-mono)" }}>
-        <textPath href={`#${id}`} textLength="608" lengthAdjust="spacing">{ring}</textPath>
-      </text>
-      <svg x={120 - box / 2} y={120 - box / 2} width={box} height={box} viewBox={`-3 -3 ${quiet} ${quiet}`} shapeRendering="crispEdges"><path d={qr.d} fill="#000" /></svg>
-    </svg>
-  );
-}
-
 export function PlainQR({ value, label }: { value: string; label: string }) {
   const qr = useMemo(() => qrPath(value), [value]);
   return (

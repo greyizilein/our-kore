@@ -15,6 +15,7 @@ export function must<T = any>(r: { data: any; error: any }): T {
 
 export type Member = {
   user_id: string; kore_id: string; username: string | null; username_changed_at: string | null; show_public: boolean; passport_colour: string | null;
+  date_of_birth: string | null; sex: string | null; city: string | null;
   phone: string | null; phone_confirmed_at: string | null; phone_code_hash: string | null; phone_code_expires_at: string | null;
   state: "active" | "frozen"; card_version: number; pin_hash: string | null; password_changed_at: string | null; created_at: string;
 };
@@ -45,7 +46,7 @@ export async function requireMember(token?: string | null) {
 export async function requireReady(token?: string | null) {
   const m = await requireMember(token);
   if (!m.user.email_confirmed_at) throw new Error("Confirm your email first. The link is in your inbox.");
-  if (!m.member.phone_confirmed_at) throw new Error("Confirm your phone first, in My card.");
+  if (!m.member.phone_confirmed_at) throw new Error("Confirm your phone first, in My ID card.");
   return m;
 }
 

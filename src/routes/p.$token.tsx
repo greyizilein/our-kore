@@ -132,7 +132,7 @@ function Record({ d, signed, authToken }: { d: Found; signed: "checking" | "yes"
               }).catch((e) => setNote(problem(e)))}>Save to this phone</button>
               <button className="btn ghost" onClick={() => window.print()}>Print</button>
               <Link to="/paper/$kind/$id" params={{ kind: "certificate", id: d.pieceId }} className="btn ghost">Certificate</Link>
-              <Link to="/dashboard" search={{ panel: "passport" }} className="btn ghost">My passport</Link>
+              <Link to="/dashboard" search={{ panel: "card" }} className="btn ghost">My ID card</Link>
               <Link to="/dashboard" search={{ panel: "pieces" }} className="btn ghost">Pass on, repair or report</Link>
             </div>
             {note && <p role="alert" className="err">{note}</p>}

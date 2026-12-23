@@ -19,17 +19,18 @@ const hashOf = (label: string, value: string) => mac(label, value).toString("hex
 
 type Token = { token: string };
 
-// --- My card ------------------------------------------------------------------
+// --- My ID card ---------------------------------------------------------------
 
 export const getMyCard = createServerFn({ method: "POST" })
   .inputValidator((d: Token) => d)
   .handler(async ({ data }) => {
     const { user, member } = await requireMember(data.token);
-    const [person, tier, { data: devices }] = await Promise.all([
+    const [person, tier, { data: devices }, { data: fit }] = await Promise.all([
       personOf(user.id),
       tierOf(user.id),
       db().from("kore_devices").select("id, label, created_at, last_seen_at").eq("user_id", user.id).is("revoked_at", null)
         .gt("expires_at", new Date().toISOString()).order("last_seen_at", { ascending: false }),
+      db().from("fit_profiles").select("fit").eq("user_id", user.id).order("version", { ascending: false }).limit(1),
     ]);
     const mayRename = member.username_changed_at ? Date.parse(member.username_changed_at) + 30 * DAY : 0;
     return {
@@ -38,6 +39,11 @@ export const getMyCard = createServerFn({ method: "POST" })
       renameAfter: mayRename > Date.now() ? new Date(mayRename).toISOString() : null,
       showPublic: member.show_public,
       colour: member.passport_colour ?? null,
+      dateOfBirth: member.date_of_birth,
+      age: member.date_of_birth ? ageOn(member.date_of_birth) : null,
+      sex: member.sex,
+      city: member.city,
+      size: ((fit?.[0] as any)?.fit?.size as string | undefined) || null,
       name: person.name,
       avatar: person.avatar,
       email: user.email ?? null,
@@ -88,6 +94,30 @@ export const setPassportColour = createServerFn({ method: "POST" })
     if (data.colour !== null && !THEMES.includes(data.colour as PresetName)) throw new Error("Pick one of the site's colours.");
     must(await db().from("kore_members").update({ passport_colour: data.colour }).eq("user_id", user.id));
     await audit(user.id, "colour.set", member.kore_id, { colour: data.colour ?? "site" });
+    return { ok: true };
+  });
+
+/** Whole years since a date of birth. */
+function ageOn(born: string) {
+  const b = new Date(`${born}T00:00:00Z`), now = new Date();
+  const before = now.getUTCMonth() < b.getUTCMonth() || (now.getUTCMonth() === b.getUTCMonth() && now.getUTCDate() < b.getUTCDate());
+  return now.getUTCFullYear() - b.getUTCFullYear() - (before ? 1 : 0);
+}
+
+/** The details printed on the ID card. Each can be left empty. */
+export const setDetails = createServerFn({ method: "POST" })
+  .inputValidator((d: Token & { dateOfBirth: string; sex: string; city: string }) => d)
+  .handler(async ({ data }) => {
+    const { user, member } = await requireMember(data.token);
+    const born = (data.dateOfBirth ?? "").trim() || null;
+    if (born) {
+      const real = /^\d{4}-\d{2}-\d{2}$/.test(born) && !Number.isNaN(Date.parse(born)) && new Date(born).toISOString().slice(0, 10) === born;
+      if (!real || ageOn(born) < 13 || ageOn(born) > 120) throw new Error("Enter your real date of birth. Members are 13 or older.");
+    }
+    const sex = data.sex === "Female" || data.sex === "Male" ? data.sex : null;
+    const city = (data.city ?? "").replace(/\s+/g, " ").trim().slice(0, 40) || null;
+    must(await db().from("kore_members").update({ date_of_birth: born, sex, city }).eq("user_id", user.id));
+    await audit(user.id, "details.set", member.kore_id);
     return { ok: true };
   });
 
@@ -363,7 +393,7 @@ export const exportMe = createServerFn({ method: "POST" })
     const file = {
       made_at: new Date().toISOString(),
       account: { email: user.email, email_confirmed_at: user.email_confirmed_at, created_at: user.created_at },
-      member: { kore_id: m.kore_id, username: m.username, phone: m.phone, phone_confirmed_at: m.phone_confirmed_at, show_public: m.show_public, created_at: m.created_at },
+      member: { kore_id: m.kore_id, username: m.username, phone: m.phone, phone_confirmed_at: m.phone_confirmed_at, show_public: m.show_public, date_of_birth: m.date_of_birth, sex: m.sex, city: m.city, created_at: m.created_at },
       profile: await mine("profiles", "*", "id"),
       membership: await mine("subscriptions"),
       measurements: await mine("fit_profiles", "version, fit, warnings, created_at"),

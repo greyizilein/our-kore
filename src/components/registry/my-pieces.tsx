@@ -52,7 +52,7 @@ export function MyPiecesPanel({ token }: { token: string }) {
           {o.status === "accepted" ? <p className="soft">You accepted. The piece moves to you once KORE approves.</p> : (
             <>
               <p className="soft">Open until {fmtDay(o.expires_at)}. KORE does not hold the money for a sale, so agree on payment with {o.from} first.</p>
-              {!data.ready && <p>To accept, confirm your email and phone in <Link to="/dashboard" search={{ panel: "card" }} className="link">My card</Link>.</p>}
+              {!data.ready && <p>To accept, confirm your email and phone in <Link to="/dashboard" search={{ panel: "card" }} className="link">My ID card</Link>.</p>}
               <div className="row-btns">
                 {data.ready && <Act label="Accept" onSubmit={async () => { await run((t) => answer({ data: { token: t, id: o.id, accept: true } })); refresh(); }} />}
                 <Act ghost label="Decline" onSubmit={async () => { await answer({ data: { token, id: o.id, accept: false } }); refresh(); }} />
@@ -124,8 +124,8 @@ function PieceCard({ piece: p, token, run, ready, onChange }: { piece: Piece; to
           {tabs.map(([m, label]) => <button key={m} type="button" className="btn ghost" aria-expanded={mode === m} onClick={() => setMode(mode === m ? null : m)}>{label}</button>)}
         </div>
         {mode === "live" && <div className="card"><LiveCode token={token} pieceId={p.id} /></div>}
-        {mode === "pass" && (ready ? <PassOn p={p} run={run} done={done} /> : <p className="card">First confirm your email and phone in <Link to="/dashboard" search={{ panel: "card" }} className="link">My card</Link>. It protects your pieces.</p>)}
-        {mode === "heir" && (ready ? <Heir p={p} run={run} done={done} /> : <p className="card">First confirm your email and phone in <Link to="/dashboard" search={{ panel: "card" }} className="link">My card</Link>.</p>)}
+        {mode === "pass" && (ready ? <PassOn p={p} run={run} done={done} /> : <p className="card">First confirm your email and phone in <Link to="/dashboard" search={{ panel: "card" }} className="link">My ID card</Link>. It protects your pieces.</p>)}
+        {mode === "heir" && (ready ? <Heir p={p} run={run} done={done} /> : <p className="card">First confirm your email and phone in <Link to="/dashboard" search={{ panel: "card" }} className="link">My ID card</Link>.</p>)}
         {mode === "rebuild" && <Care p={p} token={token} kind="rebuild" done={done} />}
         {mode === "quality" && <Care p={p} token={token} kind="quality" done={done} />}
         {mode === "missing" && <Missing p={p} token={token} done={done} />}
