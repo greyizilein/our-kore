@@ -41,7 +41,7 @@ export function Doors() {
 }
 
 // ---------------------------------------------------------------------------
-// The people: a turning library of faces
+// The people: a turning library of models
 // ---------------------------------------------------------------------------
 
 type Part = { id: string; label: string; Icon: typeof I.Clip; big: string; line: string; match: string[] };
@@ -74,7 +74,7 @@ function Library({ match }: { match: string[] }) {
             const lon = ((i % PER) + (ring % 2) / 2) * (360 / PER);
             return (
               <span key={i} style={{ transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(var(--r)) rotateX(${lat}deg)` }}>
-                <u style={{ animationDelay: `${(-80 * (360 - lon)) / 360}s` }}><img src={t} alt="" loading="lazy" decoding="async" width="84" height="84" data-off={!match.some((m) => t.endsWith(`/${m}.webp`)) || undefined} /></u>
+                <u style={{ animationDelay: `${(-80 * (360 - lon)) / 360}s` }}><img src={t} alt="" loading="lazy" decoding="async" width="80" height="106" data-off={!match.some((m) => t.endsWith(`/${m}.webp`)) || undefined} /></u>
               </span>
             );
           })}

@@ -189,10 +189,10 @@
 .k-lib-stage { position: absolute; inset: 0; perspective: 1500px; display: grid; place-items: center; --r: 390px; }
 .k-lib-globe { position: relative; width: 0; height: 0; transform-style: preserve-3d; animation: k-turn 80s linear infinite paused; }
 .k-lib-globe[data-run] { animation-play-state: running; }
-.k-lib-globe span { position: absolute; margin: -50px 0 0 -50px; transform-style: preserve-3d; }
+.k-lib-globe span { position: absolute; margin: -53px 0 0 -40px; transform-style: preserve-3d; }
 .k-lib-globe u { display: block; animation: k-face 80s linear infinite paused; }
 .k-lib-globe[data-run] u { animation-play-state: running; }
-.k-lib-globe img { width: 100px; height: 100px; object-fit: cover; object-position: 50% 30%; background: var(--panel); transition: opacity .6s, filter .6s, scale .6s cubic-bezier(.22,1,.36,1); }
+.k-lib-globe img { width: 80px; max-width: none; height: 106px; object-fit: cover; object-position: 50% 30%; background: var(--panel); transition: opacity .6s, filter .6s, scale .6s cubic-bezier(.22,1,.36,1); }
 .k-lib-globe img[data-off] { opacity: .42; scale: .86; }
 .k-parts { position: absolute; z-index: 3; left: 24px; bottom: 0; display: grid; gap: 12px; }
 .k-parts button { display: flex; align-items: center; gap: 12px; text-align: left; }
@@ -486,7 +486,7 @@
   .k-wardrobe .k-wrap { height: auto; display: grid; }
   .k-lib { position: relative; left: auto; top: auto; height: 440px; margin: 8px -24px; }
   .k-lib-stage { --r: 230px; }
-  .k-lib-globe img { width: 60px; height: 60px; } .k-lib-globe span { margin: -30px 0 0 -30px; }
+  .k-lib-globe img { width: 48px; height: 64px; } .k-lib-globe span { margin: -32px 0 0 -24px; }
   .k-parts { position: relative; left: auto; display: flex; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; gap: 20px; scrollbar-width: none; }
   .k-parts button { flex: none; gap: 8px; }
   .k-part-card { position: relative; right: auto; bottom: auto; width: 100%; max-width: 480px; margin-top: 40px; padding: 16px; }
@@ -525,7 +525,7 @@
   .k-seg { height: 36px; } .k-seg button { height: 32px; }
 
   .k-doors-grid { grid-template-columns: 1fr 1fr; margin-top: 32px; } .k-doors-grid a { height: 118px; }
-  .k-lib { height: 340px; } .k-lib-stage { --r: 172px; } .k-lib-globe img { width: 48px; height: 48px; } .k-lib-globe span { margin: -24px 0 0 -24px; }
+  .k-lib { height: 340px; } .k-lib-stage { --r: 172px; } .k-lib-globe img { width: 39px; height: 52px; } .k-lib-globe span { margin: -26px 0 0 -20px; }
   .k-part-card { padding: 8px 0; } .k-part-card::before, .k-part-card::after { display: none; }
   .k-features { padding-top: 64px; }
   .k-stage { height: 459px; background-size: 32px 32px; padding: 12px; } .k-card { padding: 14px; }
@@ -622,8 +622,9 @@ a:hover > .k-shot img, a.k-shot:hover img { transform: scale(1.03); }
 
 /* Release gallery */
 .k-releases .k-lead { margin-top: 12px; }
+@media (max-width: 767px) { .k-lede-media video[src$="face-man.mp4"] { object-position: 36% 60% !important; } .k-lede-media video[src$="face-studio.mp4"] { object-position: 68% 25% !important; } }
 .k-release-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .k-release-grid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--panel); }
 .k-release-grid span { display: flex; justify-content: space-between; gap: 8px; padding: 12px 0; }
-.k-release-grid[data-waiting] img { filter: grayscale(1); opacity: .7; }
+.k-release-grid[data-waiting] img { filter: grayscale(1); }
 @media (max-width: 1023px) { .k-release-grid { grid-template-columns: repeat(2, 1fr); } }

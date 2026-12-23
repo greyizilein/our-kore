@@ -25,10 +25,10 @@ const TENETS = [
 
 // Stock portraits. Never caption them as KORE owners, makers or models.
 const FACES = [
-  { img: "face-01", alt: "Portrait of a woman with close-cropped hair in raking light" },
-  { img: "face-02", alt: "Portrait of a young man in a red striped shirt under a grey sky" },
-  { img: "face-03", alt: "Portrait of an older man laughing, in a patterned cap" },
-  { img: "face-04", alt: "Portrait of a woman with half her face in sunlight" },
+  { img: "face-01", alt: "Model in a layered beige and ivory outfit with heeled boots" },
+  { img: "face-02", alt: "Model in a pinstripe three-piece suit with the jacket over one shoulder" },
+  { img: "face-03", alt: "Model in a tailored dark suit and heels" },
+  { img: "face-04", alt: "Model in a dark suit, turtleneck and wide-brimmed hat" },
 ];
 
 const PLATES = [
