@@ -21,8 +21,8 @@ function NotFoundComponent() {
   return (
     <SiteShell>
       <section className="k-wrap k-message">
-        <h1 className="k-h1">This page isn't in the wardrobe</h1>
-        <p className="k-body">The address may have changed, or the page was never made.</p>
+        <h1 className="k-h1">Page not found</h1>
+        <p className="k-body">The page you're looking for doesn't exist or has been moved.</p>
         <Link to="/" className="k-btn k-btn-ink">Back to KORE <Arrow /></Link>
       </section>
     </SiteShell>

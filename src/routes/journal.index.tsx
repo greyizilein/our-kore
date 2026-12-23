@@ -39,7 +39,7 @@ function Page() {
           {posts === null && <p className="k-body k-muted" role="status">Loading the journal</p>}
           {posts !== null && posts.length === 0 && (
             <div className="grid gap-4 max-w-[560px]">
-              <h2 className="k-h1">The journal is being written</h2>
+              <h2 className="k-h1">The Journal is being written.</h2>
               <p className="k-body k-muted">First notes publish soon.</p>
             </div>
           )}
@@ -49,7 +49,7 @@ function Page() {
                 <span className="k-mono k-dim">{feature.category} · {fmtDate(feature.published_at)}</span>
                 <span className="k-h1">{feature.title}</span>
                 <span className="k-lead">{feature.excerpt}</span>
-                <span className="k-btn k-btn-soft">Read this entry <Arrow /></span>
+                <span className="k-btn k-btn-soft">Read essay <Arrow /></span>
               </span>
               <span className="k-shot aspect-[16/10]">{feature.cover_url && <img src={feature.cover_url} alt="" />}</span>
             </Link>

@@ -48,7 +48,7 @@ export const PAGES: PageDef[] = [
     blocks: [
       { id: "bar.text", label: "Announcement, text", wired: true, default: "Shipping worldwide" },
       { id: "bar.cta", label: "Announcement, link", wired: true, default: "Enter the collection" },
-      { id: "hero.eyebrow", label: "Hero eyebrow", wired: true, default: "SS / 26 — The Forme" },
+      { id: "hero.eyebrow", label: "Hero eyebrow", wired: true, default: "SS / 26" },
       { id: "hero.title", label: "Hero title", wired: true, default: "Intelligent casualwear." },
       { id: "hero.subhead", label: "Hero subhead", multiline: true, wired: true, default: "Intelligent wardrobe systems: engineered for the people who already know what they want, and for the ones learning to." },
       { id: "hero.cta.primary", label: "Primary CTA", wired: true, default: "Enter the collection" },

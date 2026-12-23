@@ -64,20 +64,23 @@ function Page() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={eyebrow} title="The Circle" subtitle={subtitle} media="/media/face-man.mp4" position="40% 20%">
+      <PageHero eyebrow={eyebrow} title="The Circle." subtitle={subtitle} media="/media/face-man.mp4" position="40% 20%">
         <Link to="/subscribe" search={{ tier: "circle" }} className="k-btn k-btn-solid">Apply for The Circle <Arrow /></Link>
       </PageHero>
       <section className="k-sec" data-tone="paper">
         <div className="k-wrap">
           <div className="k-half-wide">
             <div>
-              <h2 className="k-h1">Twenty-five seats, worldwide</h2>
-              <p className="k-lead mt-6 max-w-[440px]">A seat in The Circle is not bought. It is earned and held.</p>
+              <p className="k-mono k-dim mb-4">Exclusive membership</p>
+              <h2 className="k-h1">The Circle</h2>
+              <p className="k-lead mt-6 max-w-[440px]">Globally capped at 25 members. A seat in The Circle is not bought — it is earned and held.</p>
               <p className="k-h3 mt-8">€2,500 <span className="k-small k-muted">/ year</span></p>
+              <p className="k-mono k-dim mt-2">25 members · worldwide</p>
             </div>
             <ul className="k-cards" data-n="2">{CIRCLE.map((p) => <li key={p} className="!flex-row"><Check />{p}</li>)}</ul>
           </div>
-          <h2 className="k-h1 mt-24">Standard memberships</h2>
+          <p className="k-mono k-dim mt-24 mb-4">Standard memberships</p>
+          <h2 className="k-h1">Choose your tier.</h2>
           <div className="k-cards mt-12">
             {TIERS.map((t) => (
               <div key={t.slug}>

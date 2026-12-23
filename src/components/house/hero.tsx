@@ -38,7 +38,7 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
   const sub = usePageText("home", "hero.subhead", "Intelligent wardrobe systems: engineered for the people who already know what they want, and for the ones learning to.");
   const cta = usePageText("home", "hero.cta.primary", "Enter the collection");
 
-  const eyebrow = usePageText("home", "hero.eyebrow", "SS / 26 — The Forme");
+  const eyebrow = usePageText("home", "hero.eyebrow", "SS / 26");
   const speak = usePageText("home", "hero.cta.secondary", "Speak to KORE");
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -99,8 +99,10 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
         <p className="k-mono mb-4">{eyebrow}</p>
         <h1 className="k-h1">{title}</h1>
         <p className="k-body k-hero-sub">{sub}</p>
-        <Link to="/collection" className="k-btn k-btn-s k-btn-solid k-hero-cta">{cta} <Arrow /></Link>
-        <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="k-btn k-btn-s k-btn-soft k-hero-cta ml-2">{speak}</a>
+        <div className="k-hero-cta">
+          <Link to="/collection" className="k-btn k-btn-s k-btn-solid">{cta} <Arrow /></Link>
+          <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="k-btn k-btn-s k-btn-soft">{speak}</a>
+        </div>
 
         <div className="k-ask" id="ask" onPointerDown={take} onKeyDown={take}>
           <div className="k-ask-tabs" role="group" aria-label="Look in">

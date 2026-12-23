@@ -73,6 +73,7 @@ function Page() {
     <SiteShell>
       <section className="k-wrap k-login">
         <div className="k-login-form">
+          <p className="k-mono k-dim mb-4">Member Access</p>
           <h1 className="k-h1">{mode === "signin" ? "Sign in" : "Create an account"}</h1>
           <p className="k-body k-muted mt-4 mb-10">
             {mode === "signin" ? "New to KORE? " : "Already a member? "}
@@ -147,6 +148,7 @@ function Page() {
         </div>
         <div className="k-login-film">
           <LazyVideo src="/media/tailor.mp4" className="absolute inset-0 h-full w-full" position="50% 40%" />
+          <p className="k-lead absolute bottom-10 left-10 right-10 text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)]">"Built for the body that moves with purpose."</p>
         </div>
       </section>
     </SiteShell>

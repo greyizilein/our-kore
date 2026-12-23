@@ -21,10 +21,8 @@ export const Route = createFileRoute("/system")({
 });
 
 const STATS = [
-  { v: "7", label: "Sizes, XS to 3XL" },
-  { v: "2", label: "Fibres, cotton and lyocell, in one twill" },
-  { v: "6", label: "Colour combinations in the first release" },
-  { v: "0", label: "Restocks, ever" },
+  { v: "∞", label: "Modular Combinations" },
+  { v: "0×", label: "Restocks — Ever" },
 ];
 
 const FOUNDATIONS = [
@@ -47,21 +45,23 @@ function SystemPage() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={heroEyebrow} title={<>One wardrobe,<br />one logic</>} subtitle={heroSubtitle} media="/media/pattern.mp4" position="50% 30%">
-        <Link to="/collection" className="k-btn k-btn-solid">See the pieces <Arrow /></Link>
+      <PageHero eyebrow={heroEyebrow} title={<>Our<br />Kore</>} subtitle={heroSubtitle} media="/media/pattern.mp4" position="50% 30%">
+        <Link to="/collection" className="k-btn k-btn-solid">See the Pieces <Arrow /></Link>
       </PageHero>
 
       <section className="k-sec" data-tone="paper">
         <div className="k-wrap">
-          <dl className="k-cards" data-n="4">
+          <dl className="k-cards" data-n="2">
             {STATS.map((s) => <div key={s.label}><dt className="k-h1">{s.v}</dt><dd className="k-small k-muted">{s.label}</dd></div>)}
           </dl>
           <div className="k-half-wide mt-24">
             <div>
+              <p className="k-mono k-dim mb-4">Material Intelligence</p>
               <h2 className="k-h1">What it's made of</h2>
-              <p className="k-lead mt-6 max-w-[440px]">Every textile is chosen for how it performs, how it feels and how long it lasts. The fabric is engineered to work with the cut.</p>
+              <p className="k-lead mt-6 max-w-[440px]">Every textile is selected for structural performance, tactile quality, and longevity. Fabrics are engineered to work with the cut. Dense weave. Precise cuts.</p>
             </div>
             <div className="k-cards" data-n="1" style={{ gridTemplateColumns: "1fr" }}>
+              <div><p className="k-mono k-dim">Three Foundations</p><h2 className="k-h3">The Fabric System</h2><p className="k-body k-muted">Each material choice is deliberate. Nothing is default. The textiles are as considered as the cut.</p></div>
               {FOUNDATIONS.map((m) => (
                 <div key={m.n}><span className="k-mono k-dim">[{m.n}]</span><h3 className="k-lead !mt-0">{m.t}</h3><p className="k-body k-muted">{m.d}</p></div>
               ))}
@@ -80,7 +80,7 @@ function SystemPage() {
 
       <section className="k-sec k-faq" data-tone="paper">
         <div className="k-wrap k-half-wide">
-          <h2 className="k-h3">Architectural construction</h2>
+          <div><h2 className="k-h3">Architectural Construction</h2><p className="k-mono k-dim mt-4">IV Principles</p></div>
           <div className="k-faq-list">
             {PRINCIPLES.map((p, i) => (
               <div key={p.n} data-open={open === i || undefined}>
@@ -88,6 +88,16 @@ function SystemPage() {
                 <div className="k-fold"><div inert={open !== i}><p>{p.d}</p></div></div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+      <section className="k-sec" data-tone="panel" style={{ background: "var(--panel)" }}>
+        <div className="k-wrap">
+          <h2 className="k-h1">Explore The Collection</h2>
+          <p className="k-lead mt-6">All collections. One wardrobe logic. Zero restocks.</p>
+          <div className="k-row mt-8">
+            <Link to="/collection" className="k-btn k-btn-ink">View Collection <Arrow /></Link>
+            <Link to="/manifesto" className="k-btn k-btn-soft">Read Manifesto</Link>
           </div>
         </div>
       </section>

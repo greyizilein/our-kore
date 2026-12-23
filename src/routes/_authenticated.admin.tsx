@@ -373,6 +373,7 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
         sort_order: Number(p.sort_order), description: p.description, material: p.material,
         origin: p.origin, sizes: p.sizes || [], colorways: p.colorways || [], images: p.images || [],
         hero: p.images?.[0], featured: !!p.featured, is_new: !!p.is_new,
+        show_days: Number(p.show_days) || 7,
       }}});
       flash("Product saved and published to the catalogue.");
       setEditing(null);
@@ -553,6 +554,11 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
                   <option value="live">Live</option>
                   <option value="archived">Archived</option>
                 </select>
+              </div>
+              <div>
+                <label className="k-mono block k-dim mb-1">Days on show once live</label>
+                <input type="number" min={1} value={editing.show_days ?? 7} onChange={(e) => setEditing({ ...editing, show_days: e.target.value })} className="w-full px-3 py-2 bg-foreground/[0.07] text-sm" />
+                <p className="k-note mt-1">The piece leaves the site after this. To show it again, save it as Draft, then Live.</p>
               </div>
               <label className="flex items-center gap-2 text-sm pt-6"><input type="checkbox" checked={!!editing.is_new} onChange={(e) => setEditing({ ...editing, is_new: e.target.checked })} /> New Release badge</label>
               <label className="flex items-center gap-2 text-sm pt-6"><input type="checkbox" checked={!!editing.featured} onChange={(e) => setEditing({ ...editing, featured: e.target.checked })} /> Featured product</label>

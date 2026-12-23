@@ -44,7 +44,7 @@ function Page() {
           {state === "ok" && (
             <>
               <p className="k-mono k-dim mb-3">Received</p>
-              <h1 className="k-h3 mb-4">Thank you, truly</h1>
+              <h1 className="k-h3 mb-4">Thank you. Truly.</h1>
               <p className="text-sm text-muted-foreground mb-8">Your order is recorded. The atelier will be in touch with shipping details shortly.</p>
               <div className="flex gap-3 justify-center">
                 <Link to="/dashboard" className="k-btn k-btn-ink">My space</Link>

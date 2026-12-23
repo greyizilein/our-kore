@@ -47,7 +47,7 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
     name: "FORMME",
     tagline: "First release, coming",
     status: "next",
-    cover: "/posters/hero.jpg",
+    cover: "/posters/cloth.jpg",
     paletteHex: ["#173FAE", "#D9A51A", "#111111", "#F5F5F3", "#741C2B"],
     defaultEditorial: {
       intro:
@@ -64,7 +64,7 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
         numeral: "I",
         name: "FORMME I",
         status: "next",
-        cover: "/posters/hero.jpg",
+        cover: "/posters/cloth.jpg",
         story:
           "The first KORE collection, not yet released.",
         materials: "Announced with the release.",

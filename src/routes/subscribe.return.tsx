@@ -44,7 +44,7 @@ function Page() {
           {state === "ok" && (
             <>
               <p className="k-mono k-dim mb-3">Welcome</p>
-              <h1 className="k-h3 mb-4">You're in</h1>
+              <h1 className="k-h3 mb-4">You're in. Finally.</h1>
               <p className="text-sm text-muted-foreground mb-8">
                 Your membership is confirmed. Head to your space to see your benefits.
               </p>

@@ -47,3 +47,9 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 ## Next
 1. Replace the stock films and photographs with KORE's own shoot. `docs/MEDIA.md` lists every one.
 2. Real owner stories in the film carousel, with permission.
+
+## 2026-12-23: Xeros's rules that override earlier notes
+- Use Xeros's original wording (from the old site). Do not write new marketing copy.
+- Nothing about the clothing before release: no piece or collection names, colours, designs, fabrics, parts or sizes.
+- A released piece is on show for a short while only (`show_days`, default 7, set per piece in Admin > Products). The clock starts when it is saved as Live; to show it again, save as Draft then Live.
+- Films fit the current design; "full" did not mean enlarging every film.

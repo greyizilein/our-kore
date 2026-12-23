@@ -319,7 +319,7 @@ export function Motion() {
       <div className="k-wrap">
         <h2 className="k-h1">{title}</h2>
         <div className="k-motion" ref={ref}>
-          {film ? <LazyVideo src="/media/walk.mp4" className="k-motion-film" /> : <canvas ref={canvasRef} role="img" aria-label="A walking figure repeated across the panel, drawn in small points" />}
+          {film ? <LazyVideo src="/media/face-man.mp4" className="k-motion-film" /> : <canvas ref={canvasRef} role="img" aria-label="A walking figure repeated across the panel, drawn in small points" />}
           {!film && (
             <div className="k-motion-top">
               <p><span className="k-num" ref={pointsRef}>0</span><span>Points drawn</span></p>

@@ -18,12 +18,12 @@ export const Route = createFileRoute("/contact")({
 
 function Page() {
   const eyebrow  = usePageText("contact", "eyebrow",  "In conversation");
-  const title    = usePageText("contact", "title",    "Write to us.");
+  const title    = usePageText("contact", "title",    "Reach the atelier.");
   const response = usePageText("contact", "response", "We answer within a day.");
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={eyebrow} title={title} subtitle={`${response} No bots, no tickets. A person at the atelier.`} media="/media/face-studio.mp4" position="50% 35%">
+      <PageHero eyebrow={eyebrow} title={title} subtitle={`${response} No bots, no tickets — a person at the atelier.`} media="/media/face-studio.mp4" position="50% 35%">
         <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="k-btn k-btn-solid">Message us on WhatsApp <Arrow /></a>
       </PageHero>
       <section className="k-sec" data-tone="paper">
@@ -32,12 +32,10 @@ function Page() {
             <div>
               <p className="k-mono k-dim">WhatsApp</p>
               <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="k-h3">+234 813 929 3216</a>
-              <p className="k-small k-muted">The quickest way to reach us, for orders, repairs and sizing.</p>
             </div>
             <div>
               <p className="k-mono k-dim">Email</p>
               <a href="mailto:xeros.opinion@gmail.com" className="k-h3 break-all">xeros.opinion@gmail.com</a>
-              <p className="k-small k-muted">For press, partnerships and anything that needs an attachment.</p>
             </div>
           </div>
         </div>

@@ -160,7 +160,7 @@ export function SiteHeader({ initialTone = "paper" }: { initialTone?: "paper" | 
           {cart > 0
             ? <Link to="/cart" className="k-btn k-btn-s k-btn-tint">Bag ({cart})</Link>
             : <Link to="/contact" className="k-btn k-btn-s k-btn-tint k-hide-s">Contact</Link>}
-          <Link to="/collection" className="k-btn k-btn-s k-btn-solid k-hide-s">View collection <Arrow /></Link>
+          <Link to="/collection" className="k-btn k-btn-s k-btn-solid k-hide-s">Enter the collection <Arrow /></Link>
           <button type="button" className="k-burger" aria-expanded={drawer} aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer((v) => !v)}>
             <svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" aria-hidden>
               {drawer ? <path d="m4 4 12 12M16 4 4 16" /> : <path d="M2 5h16M2 10h16M2 15h16" />}
@@ -188,7 +188,7 @@ export function SiteHeader({ initialTone = "paper" }: { initialTone?: "paper" | 
             <ThemePanelBody />
             <div className="k-row k-drawer-cta">
               <Link to={(user ? "/dashboard" : "/login") as any} className="k-btn k-btn-soft">{user ? "My space" : "Sign in"}</Link>
-              <Link to="/collection" className="k-btn k-btn-ink">View collection <Arrow /></Link>
+              <Link to="/collection" className="k-btn k-btn-ink">Enter the collection <Arrow /></Link>
             </div>
           </div>
         </div>
