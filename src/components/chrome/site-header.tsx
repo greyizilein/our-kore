@@ -30,6 +30,7 @@ const MENUS: { label: string; items: Item[] }[] = [
     items: [
       { label: "Membership", note: "The Circle & memberships", to: "/membership" },
       { label: "My space", note: "Pieces, orders, measurements", to: "/dashboard" },
+      { label: "Check a piece", note: "Is it genuine, and theirs to sell", to: "/verify" },
       { label: "Bag", note: "What you have chosen", to: "/cart" },
     ],
   },

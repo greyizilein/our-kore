@@ -2,15 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/chrome/site-header";
+import { DeskCustomers, DeskHome, DeskLog, DeskMessages, DeskPacking } from "@/components/registry/desk";
+import { Act, Field, fmtDay } from "@/components/registry/parts";
 import { PieceBarcode, PieceQR } from "@/components/registry/codes";
 import { useAuth } from "@/lib/auth/auth-context";
 import { adminWhoAmI } from "@/lib/admin.functions";
 import {
+  adminAnswerQuality,
   adminDecideTransfer,
   adminListEditions,
   adminListRegistry,
   adminListRequests,
   adminOpenEdition,
+  adminPrintCodes,
   adminSetPieceStatus,
   adminUpdateRebuild,
   STATUS_LABEL,
@@ -22,14 +26,15 @@ export const Route = createFileRoute("/_authenticated/registry-desk")({
   head: () => ({ meta: [{ title: "Registry desk | KORE" }, { name: "robots", content: "noindex" }] }),
 });
 
-type Tab = "editions" | "pieces" | "requests";
+type Tab = "home" | "customers" | "pieces" | "packing" | "requests" | "editions" | "messages" | "log";
+const TABS: [Tab, string][] = [["home", "Today"], ["customers", "Customers"], ["pieces", "Pieces"], ["packing", "Packing"], ["requests", "Transfers and care"], ["editions", "Editions"], ["messages", "Messages"], ["log", "Log"]];
 
 function RegistryDesk() {
   const { session } = useAuth();
   const token = session?.access_token ?? "";
   const who = useServerFn(adminWhoAmI);
   const [admin, setAdmin] = useState<boolean | null>(null);
-  const [tab, setTab] = useState<Tab>("pieces");
+  const [tab, setTab] = useState<Tab>("home");
   const [editionFilter, setEditionFilter] = useState<string>("");
 
   useEffect(() => {
@@ -48,7 +53,7 @@ function RegistryDesk() {
             <p className="kicker">Admin</p>
             <h1 style={{ fontSize: "clamp(2.2rem,4vw,3.4rem)", marginTop: 6 }}>Registry desk</h1>
             <p className="lede" style={{ marginTop: 8 }}>
-              Open editions, print the codes, move pieces through the atelier, approve transfers and rebuilds.
+              Who bought what, what needs you, and every piece from its first number to its next owner.
             </p>
           </div>
           <Link to="/admin" className="btn ghost">
@@ -65,19 +70,16 @@ function RegistryDesk() {
         {admin && (
           <>
             <div role="tablist" style={{ display: "flex", gap: 8, marginTop: 28, flexWrap: "wrap" }}>
-              {(["pieces", "editions", "requests"] as Tab[]).map((t) => (
-                <button
-                  key={t}
-                  role="tab"
-                  aria-selected={tab === t}
-                  className={tab === t ? "btn" : "btn ghost"}
-                  onClick={() => setTab(t)}
-                >
-                  {t === "pieces" ? "Pieces" : t === "editions" ? "Editions" : "Transfers and rebuilds"}
-                </button>
+              {TABS.map(([t, label]) => (
+                <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "btn" : "btn ghost"} onClick={() => setTab(t)}>{label}</button>
               ))}
             </div>
             <div style={{ marginTop: 28 }}>
+              {tab === "home" && <DeskHome token={token} />}
+              {tab === "customers" && <DeskCustomers token={token} />}
+              {tab === "packing" && <DeskPacking token={token} />}
+              {tab === "messages" && <DeskMessages token={token} />}
+              {tab === "log" && <DeskLog token={token} />}
               {tab === "editions" && (
                 <Editions token={token} onOpen={(id) => (setEditionFilter(id), setTab("pieces"))} />
               )}
@@ -222,7 +224,8 @@ function Pieces({
   const [q, setQ] = useState("");
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [msg, setMsg] = useState<string | null>(null);
-  const [printing, setPrinting] = useState(false);
+  const print = useServerFn(adminPrintCodes);
+  const [codes, setCodes] = useState<Record<string, string> | null>(null);
 
   const refresh = useCallback(() => {
     list({ data: { token, editionId: editionFilter || undefined, status: status || undefined, q: q || undefined } })
@@ -243,13 +246,13 @@ function Pieces({
     });
 
   useEffect(() => {
-    if (!printing) return;
+    if (!codes) return;
     const t = setTimeout(() => {
       window.print();
-      setPrinting(false);
+      setCodes(null);
     }, 600);
     return () => clearTimeout(t);
-  }, [printing]);
+  }, [codes]);
 
   return (
     <div style={{ display: "grid", gap: 16 }}>
@@ -277,7 +280,7 @@ function Pieces({
           </select>
         </div>
         <div className="field">
-          <label htmlFor="f-q">Serial, code or buyer email</label>
+          <label htmlFor="f-q">Serial, size or buyer email</label>
           <input id="f-q" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <button className="btn ghost" onClick={() => setSel(new Set(rows.map((r) => r.id)))}>
@@ -287,7 +290,7 @@ function Pieces({
 
       <div className="card" style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <strong className="num">{sel.size} selected</strong>
-        <button className="btn ghost" disabled={!sel.size} onClick={() => setPrinting(true)}>
+        <button className="btn ghost" disabled={!sel.size} onClick={() => print({ data: { token, pieceIds: [...sel] } }).then((r) => setCodes(r.codes)).catch((e) => setMsg(e.message))}>
           Print labels
         </button>
         {MOVES.map((m) => (
@@ -326,7 +329,7 @@ function Pieces({
               <th style={{ padding: 10 }}>Owner</th>
               <th style={{ padding: 10 }}>Build</th>
               <th style={{ padding: 10 }}>Scans</th>
-              <th style={{ padding: 10 }}>Passport</th>
+              <th style={{ padding: 10 }}>Record</th>
             </tr>
           </thead>
           <tbody>
@@ -373,12 +376,12 @@ function Pieces({
         </table>
       </div>
 
-      {printing && <LabelSheet pieces={chosen} />}
+      {codes && <LabelSheet pieces={chosen.map((p) => ({ ...p, code: codes[p.id] }))} />}
     </div>
   );
 }
 
-/** Print sheet: one label per piece. QR opens the passport; barcode carries the serial; the private code goes on the card inside the box. */
+/** Print sheet: one label per piece. QR opens its record; barcode carries the serial; the private code goes on the card inside the box. */
 function LabelSheet({ pieces }: { pieces: any[] }) {
   return (
     <div className="print-only">
@@ -426,85 +429,75 @@ function LabelSheet({ pieces }: { pieces: any[] }) {
   );
 }
 
-// --- Requests -------------------------------------------------------------------
+// --- Transfers and care ---------------------------------------------------------
+
+const KIND: Record<string, string> = { sale: "Sale", gift: "Gift", inheritance: "Inheritance" };
+const T_STATUS: Record<string, string> = { offered: "Waiting for the new owner", accepted: "Both agreed. Waiting for you", approved: "Approved", rejected: "Not approved", declined: "The new owner said no", cancelled: "Cancelled by the owner", expired: "Ran out after 14 days" };
 
 function Requests({ token }: { token: string }) {
   const list = useServerFn(adminListRequests);
   const decide = useServerFn(adminDecideTransfer);
   const rebuild = useServerFn(adminUpdateRebuild);
-  const [data, setData] = useState<{ transfers: any[]; rebuilds: any[] } | null>(null);
-  const [msg, setMsg] = useState<string | null>(null);
+  const quality = useServerFn(adminAnswerQuality);
+  const [data, setData] = useState<Awaited<ReturnType<typeof adminListRequests>> | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const refresh = useCallback(() => {
-    list({ data: { token } }).then(setData).catch((e) => setMsg(e.message));
+    list({ data: { token } }).then(setData).catch((e) => setErr(e.message));
   }, [token]);
   useEffect(refresh, [refresh]);
-  const act = async (fn: () => Promise<unknown>, done: string) => {
-    try {
-      await fn();
-      setMsg(done);
-      refresh();
-    } catch (e: any) {
-      setMsg(e.message);
-    }
-  };
+  const then = (go: () => Promise<unknown>) => async () => { await go(); refresh(); };
+  const step = (id: string, status: "received" | "rebuilding" | "returned" | "declined") => then(() => rebuild({ data: { token, id, status } }));
 
+  if (err) return <p role="alert" className="card">{err}</p>;
+  if (!data) return <p aria-busy="true">Loading…</p>;
   return (
-    <div className="split" style={{ alignItems: "start" }}>
-      <div style={{ display: "grid", gap: 12 }}>
-        <h2 style={{ fontSize: "1.8rem" }}>Transfers</h2>
-        {msg && <p style={{ color: "var(--reg-muted)" }}>{msg}</p>}
-        {data?.transfers.length === 0 && <p className="card">No transfer requests.</p>}
-        {data?.transfers.map((t) => (
-          <div key={t.id} className="card" style={{ display: "grid", gap: 8 }}>
-            <strong className="mono">{t.member_pieces?.serial}</strong>
-            <p>
-              To {t.to_email}
-              {t.price_ngn ? `, for ₦${Number(t.price_ngn).toLocaleString("en-NG")}` : ""}. {t.note}
-            </p>
-            <p style={{ color: "var(--reg-muted)" }}>
-              {t.status === "pending" ? "Waiting for KORE" : `${t.status} by ${t.decided_by ?? "owner"}`}
-            </p>
-            {t.status === "pending" && (
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <button className="btn" onClick={() => act(() => decide({ data: { token, id: t.id, approve: true } }), "Transfer approved. The piece has moved.")}>
-                  Approve transfer
-                </button>
-                <button className="btn ghost" onClick={() => act(() => decide({ data: { token, id: t.id, approve: false } }), "Transfer declined.")}>
-                  Decline
-                </button>
+    <div className="split">
+      <div className="stack">
+        <h2>Transfers</h2>
+        {data.transfers.length === 0 && <p className="card">No transfers.</p>}
+        {data.transfers.map((t) => (
+          <div key={t.id} className="card" data-act={t.status === "accepted" || undefined}>
+            <h3 className="mono">{t.member_pieces?.serial}</h3>
+            <p>{KIND[t.kind]} to {t.to_email}{t.price_ngn ? `, for ₦${Number(t.price_ngn).toLocaleString("en-NG")}` : ""}. {t.note}</p>
+            <p className="soft">{T_STATUS[t.status] ?? t.status}{t.decided_by && t.status !== "cancelled" ? `, by ${t.decided_by}` : ""}. Started {fmtDay(t.created_at)}{t.started_by !== "owner" ? " by the house" : ""}.</p>
+            {(t.status === "accepted" || t.status === "offered") && (
+              <div className="row-btns">
+                {t.status === "accepted" && <Act label="Approve transfer" onSubmit={then(() => decide({ data: { token, id: t.id, approve: true } }))} />}
+                <Act ghost label="Do not approve" onSubmit={then(() => decide({ data: { token, id: t.id, approve: false } }))} />
               </div>
             )}
           </div>
         ))}
+        <h2>Lost and stolen</h2>
+        {data.lost.length === 0 && <p className="card">No reports.</p>}
+        {data.lost.map((l) => <div key={l.id} className="card"><h3 className="mono">{l.member_pieces?.serial}</h3><p>Reported {l.kind} on {fmtDay(l.created_at)}. {l.detail}</p><p className="soft">{l.status === "open" ? "Still missing" : "Closed"}</p></div>)}
       </div>
-      <div style={{ display: "grid", gap: 12 }}>
-        <h2 style={{ fontSize: "1.8rem" }}>Rebuilds</h2>
-        {data?.rebuilds.length === 0 && <p className="card">No rebuild requests.</p>}
-        {data?.rebuilds.map((r) => (
-          <div key={r.id} className="card" style={{ display: "grid", gap: 8 }}>
-            <strong className="mono">
-              {r.member_pieces?.serial} · build {r.member_pieces?.build_count}
-            </strong>
-            <p>{r.description}</p>
-            <p style={{ color: "var(--reg-muted)" }}>Status: {r.status}</p>
+      <div className="stack">
+        <h2>Problems reported</h2>
+        {data.quality.length === 0 && <p className="card">No reports.</p>}
+        {data.quality.map((r) => (
+          <div key={r.id} className="card" data-act={r.status !== "answered" || undefined}>
+            <h3 className="mono">{r.member_pieces?.serial}</h3><p>{r.description}</p><Photos links={r.links} />
+            {r.answer && <p><b>KORE:</b> {r.answer}</p>}
+            {r.status === "open" && <Act ghost label="Looking into it" onSubmit={then(() => quality({ data: { token, id: r.id, status: "looking" } }))} />}
+            {r.status !== "answered" && <Act label="Send answer" onSubmit={then(() => quality({ data: { token, id: r.id, status: "answered", answer: answers[r.id] } }))}>
+              <Field label="Answer the customer will read">{(id) => <textarea id={id} rows={2} required value={answers[r.id] ?? ""} onChange={(e) => setAnswers({ ...answers, [r.id]: e.target.value })} />}</Field></Act>}
+          </div>
+        ))}
+        <h2>Rebuilds</h2>
+        {data.rebuilds.length === 0 && <p className="card">No rebuild requests.</p>}
+        {data.rebuilds.map((r) => (
+          <div key={r.id} className="card" data-act={r.status === "requested" || undefined}>
+            <h3 className="mono">{r.member_pieces?.serial}, build {r.member_pieces?.build_count}</h3>
+            <p>{r.description}</p><Photos links={r.links} />
+            <p className="soft">{r.status}</p>
             {["requested", "received", "rebuilding"].includes(r.status) && (
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                {r.status === "requested" && (
-                  <button className="btn ghost" onClick={() => act(() => rebuild({ data: { token, id: r.id, status: "received" } }), "Marked received.")}>
-                    Piece received
-                  </button>
-                )}
-                {r.status !== "rebuilding" && (
-                  <button className="btn ghost" onClick={() => act(() => rebuild({ data: { token, id: r.id, status: "rebuilding" } }), "Rebuild started.")}>
-                    Start rebuild
-                  </button>
-                )}
-                <button className="btn" onClick={() => act(() => rebuild({ data: { token, id: r.id, status: "returned" } }), "Returned to its owner. Build count raised.")}>
-                  Rebuilt and returned
-                </button>
-                <button className="btn ghost" onClick={() => act(() => rebuild({ data: { token, id: r.id, status: "declined" } }), "Request declined.")}>
-                  Decline
-                </button>
+              <div className="row-btns">
+                {r.status === "requested" && <Act ghost label="Piece received" onSubmit={step(r.id, "received")} />}
+                {r.status !== "rebuilding" && <Act ghost label="Start rebuild" onSubmit={step(r.id, "rebuilding")} />}
+                {r.status === "rebuilding" && <Act label="Rebuilt and returned" onSubmit={step(r.id, "returned")} />}
+                <Act ghost label="Decline" onSubmit={step(r.id, "declined")} />
               </div>
             )}
           </div>
@@ -513,3 +506,5 @@ function Requests({ token }: { token: string }) {
     </div>
   );
 }
+
+const Photos = ({ links }: { links: string[] }) => links.length ? <div className="photos">{links.map((l) => <a key={l} href={l} target="_blank" rel="noreferrer"><img src={l} alt="Sent by the customer" /></a>)}</div> : null;

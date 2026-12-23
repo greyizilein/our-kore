@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiteShell } from "@/components/chrome/site-shell";
-import { findProduct, formatPrice } from "@/lib/products";
+import { findProduct, formatPrice, type Product } from "@/lib/products";
+import { useAuth } from "@/lib/auth/auth-context";
+import { InviteOnly, useInviteMode } from "@/components/registry/invite";
 import { getPublicCatalogueProduct } from "@/lib/catalog.functions";
 import { findCollection } from "@/lib/collections";
 import { useCart, cart } from "@/lib/cart-store";
@@ -12,17 +14,20 @@ import { FadeUp, Stagger, StaggerChild } from "@/lib/animation";
 export const Route = createFileRoute("/product/$slug")({
   loader: async ({ params }) => {
     let product = findProduct(params.slug) ?? null;
+    let early = false;
     try {
       const remote = await getPublicCatalogueProduct({ data: { slug: params.slug } });
       if (remote.product) product = remote.product;
+      early = remote.early;
     } catch { /* static catalogue remains available */ }
+    if (!product && early) return { product: null, col: undefined, variant: null };
     if (!product) throw notFound();
     const col = findCollection(product.collection);
     const variant =
       col?.variants.find((v) => v.slug === product?.variant || v.pieceSlugs.includes(params.slug)) ?? null;
     return { product, col, variant };
   },
-  component: Page,
+  component: Gate,
   notFoundComponent: () => (
     <SiteShell>
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
@@ -33,7 +38,7 @@ export const Route = createFileRoute("/product/$slug")({
     </SiteShell>
   ),
   head: ({ loaderData }) => ({
-    meta: loaderData
+    meta: loaderData?.product
       ? [
           { title: `${loaderData.product.name} | KORE` },
           { name: "description", content: loaderData.product.story },
@@ -43,8 +48,38 @@ export const Route = createFileRoute("/product/$slug")({
   }),
 });
 
-function Page() {
-  const { product, col, variant } = Route.useLoaderData();
+type Loaded = ReturnType<typeof Route.useLoaderData>;
+
+/** An early release opens only for the members it is meant for. */
+function Gate() {
+  const loaded = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const { session, loading } = useAuth();
+  const [mine, setMine] = useState<Product | null | undefined>(undefined);
+  useEffect(() => {
+    if (loaded.product || loading) return;
+    if (!session) { setMine(null); return; }
+    getPublicCatalogueProduct({ data: { slug, token: session.access_token } }).then((r) => setMine(r.product)).catch(() => setMine(null));
+  }, [loaded.product, slug, session?.user?.id, loading]);
+  const product = loaded.product ?? mine;
+  if (product) return <Page product={product} col={loaded.col} variant={loaded.variant} />;
+  return (
+    <SiteShell>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center px-6">
+        {mine === undefined ? <p aria-busy="true">One moment</p> : (
+          <>
+            <h1 className="k-h3">Members see this one first</h1>
+            <p className="k-body max-w-md">{session ? "Your membership does not include this early release." : "Sign in with your membership to open it."}</p>
+            {session ? <Link to="/membership" className="k-btn k-btn-ink">Memberships</Link> : <Link to="/login" search={{ redirect: `/product/${slug}`, mode: "signin" }} className="k-btn k-btn-ink">Sign in</Link>}
+          </>
+        )}
+      </div>
+    </SiteShell>
+  );
+}
+
+function Page({ product, col, variant }: { product: Product; col: Loaded["col"]; variant: Loaded["variant"] }) {
+  const invite = useInviteMode(product.slug);
   const lines = useCart();
   const savedItems = useSaved();
   const [size, setSize] = useState(product.sizes[Math.floor(product.sizes.length / 2)]);
@@ -206,6 +241,7 @@ function Page() {
 
             {/* Add / qty control */}
             <StaggerChild>
+              {invite && !invite.open(color) ? <InviteOnly mode={invite} slug={product.slug} colorway={color} /> :
               <AnimatePresence mode="wait">
                 {qty === 0 ? (
                   <motion.button
@@ -246,7 +282,7 @@ function Page() {
                     </button>
                   </motion.div>
                 )}
-              </AnimatePresence>
+              </AnimatePresence>}
             </StaggerChild>
 
             {/* Book / save */}

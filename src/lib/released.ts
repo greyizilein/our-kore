@@ -2,16 +2,23 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getPublicCatalogueProducts } from "./catalog.functions";
 import { PRODUCTS, type Product } from "./products";
+import { useAuth } from "./auth/auth-context";
 import { cart } from "./cart-store";
 
 let request: Promise<Product[]> | null = null;
+let requestedBy: string | undefined;
 
 /** Released pieces, fetched once per visit. `null` while loading. */
 export function useReleased() {
   const fetcher = useServerFn(getPublicCatalogueProducts);
   const [items, setItems] = useState<Product[] | null>(null);
+  // Members may see early releases, so the list is asked for again after signing in or out.
+  const { session, loading } = useAuth();
+  const who = session?.user?.id;
   useEffect(() => {
-    request ??= fetcher({ data: {} })
+    if (loading) return;
+    if (requestedBy !== who) { request = null; requestedBy = who; }
+    request ??= fetcher({ data: { token: session?.access_token ?? null } })
       .then(({ products }) => {
         PRODUCTS.splice(0, PRODUCTS.length, ...products);
         cart.refresh();
@@ -26,7 +33,7 @@ export function useReleased() {
     return () => {
       live = false;
     };
-  }, [fetcher]);
+  }, [fetcher, who, loading]);
   return items;
 }
 

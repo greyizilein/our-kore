@@ -30,6 +30,7 @@ const COLUMNS: { title: string; links: L[] }[] = [
     links: [
       { label: "Membership", to: "/membership" },
       { label: "My space", to: "/dashboard" },
+      { label: "Check a piece", to: "/verify" },
       { label: "Bag", to: "/cart" },
       { label: "Sign in", to: "/login" },
     ],

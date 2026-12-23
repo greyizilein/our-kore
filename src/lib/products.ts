@@ -17,6 +17,7 @@ export type Product = {
   colorways: { name: string; hex: string }[];
   images: string[];
   hero?: string;
+  /** On early release to members. */
   members_only?: boolean;
   featured?: boolean;
   is_new?: boolean;
