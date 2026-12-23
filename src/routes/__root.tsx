@@ -58,8 +58,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "KORE — Intelligent Casualwear" },
       { name: "twitter:description", content: "KORE designs intelligent casualwear: a small, considered wardrobe that thinks with you." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/7081a335-e22d-407d-8473-3017299dff68/id-preview-2b8be98d--9963dd25-c3c7-4f8a-9da4-08ab6bbf3630.lovable.app-1778606263369.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/7081a335-e22d-407d-8473-3017299dff68/id-preview-2b8be98d--9963dd25-c3c7-4f8a-9da4-08ab6bbf3630.lovable.app-1778606263369.png" },
+      { property: "og:image", content: "https://kore-umber-eta.vercel.app/og.jpg" },
+      { name: "twitter:image", content: "https://kore-umber-eta.vercel.app/og.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
