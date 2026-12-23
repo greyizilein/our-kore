@@ -33,7 +33,8 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 - Never open a full-screen menu under the announcement bar; the close button must stay reachable.
 
 ## Stock media
-- `public/photos/` and six films come from Pexels. Sources and rules: `docs/MEDIA.md`.
+- `public/photos/` and the films listed in `docs/MEDIA.md` come from Pexels.
+- No KORE product outside the front page's product gallery, where each piece appears when it is released (Xeros, 2026-12-23). Use people's faces elsewhere.
 - Never show stock clothes as KORE pieces, or stock people as KORE makers or owners.
 
 ## Known issues
