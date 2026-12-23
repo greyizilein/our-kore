@@ -23,6 +23,14 @@ const TENETS = [
   { n: "V", t: "Repair, don't replace", b: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home." },
 ];
 
+// Stock portraits. Never caption them as KORE owners, makers or models.
+const FACES = [
+  { img: "face-01", alt: "Portrait of a woman with close-cropped hair in raking light" },
+  { img: "face-02", alt: "Portrait of a young man in a red striped shirt under a grey sky" },
+  { img: "face-03", alt: "Portrait of an older man laughing, in a patterned cap" },
+  { img: "face-04", alt: "Portrait of a woman with half her face in sunlight" },
+];
+
 const PLATES = [
   { img: "pattern-table", alt: "Paper pattern pieces and shears laid on black cloth", title: "The pattern", note: "Every cut is precise and made to order." },
   { img: "cloth-rolls", alt: "Rolls of black, white and undyed cloth beside a pair of shears", title: "The cloth", note: "Long-staple fibres and mineral dyes." },
@@ -91,6 +99,7 @@ function Page() {
       <section className="k-sec" data-tone="paper">
         <div className="k-wrap">
           <p className="k-h3 max-w-[980px] whitespace-pre-line">{intro}</p>
+          <div className="mt-24"><Plates items={FACES} /></div>
           <ol className="k-rows mt-24">
             {TENETS.map((t) => (
               <li key={t.n}>

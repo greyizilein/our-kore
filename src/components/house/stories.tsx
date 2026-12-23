@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePageText } from "@/lib/cms/page-content";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { LazyVideo } from "@/components/chrome/lazy-video";
-import { Arrow, motionAllowed } from "./bits";
+import { Arrow, motionAllowed, useOnScreen } from "./bits";
 import { FAQ } from "./faq-data";
 import * as I from "./icons";
 
@@ -15,40 +15,45 @@ const STORIES: Story[] = [
   { quote: "Your body is the standard. Every cut is precise and made to order.", who: "The manifesto", role: "Principle II", film: "tailor", name: "At the table", at: "50% 40%", to: "/atelier", cta: "Visit the atelier" },
   { quote: "We don't intend to be popular. We want to sell perfectly good clothes that'll last a really long time.", who: "Grey, Izilein", role: "Founder, KORE", film: "walk", name: "On foot", at: "50% 60%", to: "/manifesto", cta: "Read the manifesto" },
   { quote: "All are engineered to last, stubbornly.", who: "The manifesto", role: "Principle I", film: "reel1", name: "Weather", at: "50% 22%", to: "/system", cta: "See the system" },
-  { quote: "The customer is the brand. The name is our business.", who: "The manifesto", role: "Principle III", film: "cloth", name: "Under the needle", at: "50% 50%", to: "/system", cta: "See the system" },
-  { quote: "Full traceability from fibre to finish.", who: "The manifesto", role: "Principle IV", film: "shears", name: "First cut", at: "50% 45%", to: "/atelier", cta: "Visit the atelier" },
+  { quote: "The customer is the brand. The name is our business.", who: "The manifesto", role: "Principle III", film: "face-studio", name: "In person", at: "50% 40%", to: "/system", cta: "See the system" },
+  { quote: "It fits. It's balanced. It feels so... so... very cool.", who: "The manifesto", role: "Principle II", film: "face-yellow", name: "In yellow", at: "50% 38%", to: "/atelier", cta: "Visit the atelier" },
   { quote: "Repair, don't replace. We don't restock, we re-create.", who: "The manifesto", role: "Principle V", film: "reel2", name: "Crossing", at: "50% 20%", to: "/manifesto", cta: "Read the manifesto" },
   { quote: "A KORE damaged product returns home.", who: "The manifesto", role: "Principle V", film: "handstitch", name: "By hand", at: "50% 50%", to: "/manifesto", cta: "Read the manifesto" },
 ];
 
-function Film({ s, onClose }: { s: Story; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { const d = ref.current!; if (!d.open) d.showModal(); }, []);
-  return (
-    <dialog ref={ref} className="k-film" aria-label={`Film: ${s.name}`} onClose={onClose} onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}>
-      <video src={`/media/${s.film}.mp4`} poster={`/posters/${s.film}.jpg`} autoPlay controls loop muted playsInline />
-      <button type="button" className="k-btn k-btn-solid" onClick={() => ref.current?.close()}><I.Close />Close</button>
-    </dialog>
-  );
-}
-
 export function Stories() {
   const title = usePageText("home", "stories.title", "Made for people who play favourites");
   const [i, setI] = useState(0);
-  const [film, setFilm] = useState<Story | null>(null);
+  const [ref, onScreen] = useOnScreen<HTMLElement>("-20% 0px");
+  // The reel moves on by itself. It waits while someone is pointing at it or tabbing through it.
+  const [held, setHeld] = useState(false);
   const drag = useRef<number | null>(null);
   const n = STORIES.length;
   const go = (d: number) => setI((v) => (v + d + n) % n);
   const s = STORIES[i];
 
+  useEffect(() => {
+    if (!onScreen || held || !motionAllowed()) return;
+    const t = setTimeout(() => setI((v) => (v + 1) % n), 7000);
+    return () => clearTimeout(t);
+  }, [i, onScreen, held, n]);
+
   return (
-    <section className="k-sec k-stories" data-tone="paper" aria-roledescription="carousel" aria-label="KORE films">
+    <section
+      ref={ref}
+      className="k-sec k-stories"
+      data-tone="paper"
+      aria-roledescription="carousel"
+      aria-label="KORE films"
+      onFocus={(e) => { if (e.target.matches(":focus-visible")) setHeld(true); }}
+      onBlur={() => setHeld(false)}
+    >
       <div className="k-wrap">
         <h2 className="k-h1">{title}</h2>
         <Link to="/journal" className="k-btn k-btn-soft">Read the journal <Arrow /></Link>
-        <div className="k-story-grid">
+        <div className="k-story-grid" onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }} onPointerLeave={() => setHeld(false)}>
           <div className="k-story-text">
-            <div key={i} className="k-story-in" aria-live="polite">
+            <div key={i} className="k-story-in" aria-live={held ? "polite" : "off"}>
               <blockquote className="k-lead">“{s.quote}”</blockquote>
               <p className="k-by"><img src={`/posters/${s.film}.jpg`} alt="" loading="lazy" /><span>{s.who}<small>{s.role}</small></span></p>
               <Link to={s.to} className="k-btn k-btn-soft">{s.cta} <Arrow /></Link>
@@ -73,16 +78,12 @@ export function Stories() {
                     ? <LazyVideo src={`/media/${x.film}.mp4`} className="k-slide-media" position={x.at} />
                     : <img src={`/posters/${x.film}.jpg`} alt="" loading="lazy" className="k-slide-media" style={{ objectPosition: x.at }} />}
                   <span className="k-slide-name">{x.name}</span>
-                  <button type="button" tabIndex={k === i ? 0 : -1} className="k-btn k-btn-solid" onClick={(e) => { e.stopPropagation(); setI(k); setFilm(x); }}>
-                    <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden><path d="M2 1v10l9-5z" /></svg>Watch film
-                  </button>
                 </div>
               ))}
             </div>
           </div>
         </div>
       </div>
-      {film && <Film s={film} onClose={() => setFilm(null)} />}
     </section>
   );
 }
