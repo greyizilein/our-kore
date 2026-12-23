@@ -15,7 +15,10 @@ const STORIES: Story[] = [
   { quote: "Your body is the standard. Every cut is precise and made to order.", who: "The manifesto", role: "Principle II", film: "tailor", name: "At the table", at: "50% 40%", to: "/atelier", cta: "Visit the atelier" },
   { quote: "We don't intend to be popular. We want to sell perfectly good clothes that'll last a really long time.", who: "Grey, Izilein", role: "Founder, KORE", film: "walk", name: "On foot", at: "50% 60%", to: "/manifesto", cta: "Read the manifesto" },
   { quote: "All are engineered to last, stubbornly.", who: "The manifesto", role: "Principle I", film: "reel1", name: "Weather", at: "50% 22%", to: "/system", cta: "See the system" },
+  { quote: "The customer is the brand. The name is our business.", who: "The manifesto", role: "Principle III", film: "cloth", name: "Under the needle", at: "50% 50%", to: "/system", cta: "See the system" },
+  { quote: "Full traceability from fibre to finish.", who: "The manifesto", role: "Principle IV", film: "shears", name: "First cut", at: "50% 45%", to: "/atelier", cta: "Visit the atelier" },
   { quote: "Repair, don't replace. We don't restock, we re-create.", who: "The manifesto", role: "Principle V", film: "reel2", name: "Crossing", at: "50% 20%", to: "/manifesto", cta: "Read the manifesto" },
+  { quote: "A KORE damaged product returns home.", who: "The manifesto", role: "Principle V", film: "handstitch", name: "By hand", at: "50% 50%", to: "/manifesto", cta: "Read the manifesto" },
 ];
 
 function Film({ s, onClose }: { s: Story; onClose: () => void }) {

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { PageHero } from "@/components/chrome/page-hero";
 import { Arrow } from "@/components/house/bits";
+import { LazyVideo } from "@/components/chrome/lazy-video";
 import { Plus } from "@/components/house/icons";
 import { Closing } from "@/components/house/stories";
 import { usePageText } from "@/lib/cms/page-content";
@@ -59,6 +60,7 @@ function SystemPage() {
             <div>
               <h2 className="k-h1">What it's made of</h2>
               <p className="k-lead mt-6 max-w-[440px]">Every textile is chosen for how it performs, how it feels and how long it lasts. The fabric is engineered to work with the cut.</p>
+              <LazyVideo src="/media/needle.mp4" className="mt-10 aspect-[4/3] w-full max-w-[440px] overflow-hidden" position="60% 50%" />
             </div>
             <div className="k-cards" data-n="1" style={{ gridTemplateColumns: "1fr" }}>
               {FOUNDATIONS.map((m) => (

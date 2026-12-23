@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { PageHero } from "@/components/chrome/page-hero";
+import { Plates } from "@/components/house/plates";
 import { Arrow } from "@/components/house/bits";
 import { usePageText } from "@/lib/cms/page-content";
 
@@ -15,10 +16,17 @@ export const Route = createFileRoute("/atelier")({
 });
 
 const HOUSES = [
-  { city: "Porto", craft: "Shirting", years: "Est. 1962", img: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1400&q=80" },
-  { city: "Biella", craft: "Tailoring", years: "Est. 1947", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=1400&q=80" },
-  { city: "Kyoto", craft: "Outerwear", years: "Est. 1981", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1400&q=80" },
-  { city: "Florence", craft: "Leather & repair", years: "Est. 1934", img: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=1400&q=80" },
+  { city: "Porto", craft: "Shirting", years: "Est. 1962", img: "/photos/needle-cloth.webp" },
+  { city: "Biella", craft: "Tailoring", years: "Est. 1947", img: "/photos/shears-pattern.webp" },
+  { city: "Kyoto", craft: "Outerwear", years: "Est. 1981", img: "/photos/dark-cloth.webp" },
+  { city: "Florence", craft: "Leather & repair", years: "Est. 1934", img: "/photos/leather-cut.webp" },
+];
+
+// Working tailors in Nigeria, photographed by others. Say where each picture was taken; never call them KORE staff.
+const TRADE = [
+  { img: "abuja-hands", alt: "Hands guiding white cloth under the needle of a black and gold sewing machine", title: "Hands and machine", note: "A tailor at work in Abuja. Photograph: Muhammad-Taha Ibrahim." },
+  { img: "abuja-tailor", alt: "A tailor bent over his sewing machine, in black and white", title: "Head down", note: "A tailor at work in Abuja. Photograph: Muhammad-Taha Ibrahim." },
+  { img: "kano-tailor", alt: "An older tailor sewing in warm window light", title: "A life at the bench", note: "A tailor at work in Kano. Photograph: Nasiru Othman." },
 ];
 
 function Page() {
@@ -42,13 +50,19 @@ function Page() {
           <div className="k-cards mt-24" data-n="4">
             {HOUSES.map((h) => (
               <article key={h.city}>
-                <div className="k-shot w-full aspect-[4/5]"><img src={h.img} alt="" loading="lazy" /></div>
+                <div className="k-shot w-full aspect-[4/5]"><img src={h.img} alt="" loading="lazy" style={{ objectPosition: "50% 50%" }} /></div>
                 <h3 className="k-lead">{h.city}</h3>
                 <p className="k-small k-muted">{h.craft}</p>
                 <span className="k-tag">{h.years}</span>
               </article>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="k-sec" data-tone="paper">
+        <div className="k-wrap">
+          <h2 className="k-h1">The trade, up close</h2>
+          <div className="mt-14"><Plates items={TRADE} /></div>
         </div>
       </section>
       <section className="k-sec" data-tone="panel" style={{ background: "var(--panel)" }}>

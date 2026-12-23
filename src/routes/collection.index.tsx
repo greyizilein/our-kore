@@ -40,7 +40,7 @@ function GalleryPage() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={cEyebrow} title={cTitle} subtitle={cSubtitle} />
+      <PageHero eyebrow={cEyebrow} title={cTitle} subtitle={cSubtitle} media="/media/light.mp4" position="50% 62%" />
       {collections.map((c, i) => <CollectionBlock key={c.slug} collection={c} eager={i === 0} flip={i % 2 === 1} />)}
       <Closing />
     </SiteShell>

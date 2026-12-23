@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { PageHero } from "@/components/chrome/page-hero";
+import { Plates } from "@/components/house/plates";
 import { usePageText } from "@/lib/cms/page-content";
 
 export const Route = createFileRoute("/manifesto")({
@@ -20,6 +21,12 @@ const TENETS = [
   { n: "III", t: "Real Material Intelligence", b: "Long-staple fibres, mineral dyes, parts that patinas. The customer is the brand. The name is our business." },
   { n: "IV", t: "Transparent Processes", b: "We favour new artists, a few named ateliers, and provide you full traceability from fibre to finish." },
   { n: "V", t: "Repair, don't replace", b: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home." },
+];
+
+const PLATES = [
+  { img: "pattern-table", alt: "Paper pattern pieces and shears laid on black cloth", title: "The pattern", note: "Every cut is precise and made to order." },
+  { img: "cloth-rolls", alt: "Rolls of black, white and undyed cloth beside a pair of shears", title: "The cloth", note: "Long-staple fibres and mineral dyes." },
+  { img: "machine-light", alt: "A sewing machine needle lit by its own lamp", title: "The seam", note: "Engineered to last, stubbornly." },
 ];
 
 const SIGN_KEY = "kore.manifesto.signed";
@@ -93,6 +100,7 @@ function Page() {
               </li>
             ))}
           </ol>
+          <div className="mt-24"><Plates items={PLATES} /></div>
         </div>
       </section>
       <SignBook />

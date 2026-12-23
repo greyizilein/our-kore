@@ -32,11 +32,15 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 - Round computed inline percentages, or hydration reports a mismatch.
 - Never open a full-screen menu under the announcement bar; the close button must stay reachable.
 
+## Stock media
+- `public/photos/` and six films come from Pexels. Sources and rules: `docs/MEDIA.md`.
+- Never show stock clothes as KORE pieces, or stock people as KORE makers or owners.
+
 ## Known issues
-- Four Atelier photographs load from Unsplash and could not be checked from the build machine. The workshops they illustrate need confirming.
+- The workshops named on the Atelier page (Porto, Biella, Kyoto, Florence) need confirming. Their photographs are stock close-ups of the craft, not those workshops.
 - The database is unreachable from the build machine, so journal entries, stock and signed-in pages were not checked with live data.
 - `tsc` reports older errors from the Supabase types. The build does not depend on them.
 
 ## Next
-1. More film and photography once stock hosts are allowed, or from KORE's next shoot.
+1. Replace the stock films and photographs with KORE's own shoot. `docs/MEDIA.md` lists every one.
 2. Real owner stories in the film carousel, with permission.
