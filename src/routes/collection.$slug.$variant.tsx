@@ -1,3 +1,4 @@
+import { useAuth } from "@/lib/auth/auth-context";
 import { useReleased } from "@/lib/released";
 import { createFileRoute, Link, notFound, Navigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -54,6 +55,7 @@ export const Route = createFileRoute("/collection/$slug/$variant")({
 
 function VariantPage() {
   const released = useReleased();
+  const { session } = useAuth();
   const { slug, variant } = Route.useParams();
   const fetchContent = useServerFn(getSiteContent);
   const fetchProducts = useServerFn(getPublicCatalogueProducts);
@@ -70,10 +72,10 @@ function VariantPage() {
   }, [fetchContent]);
 
   useEffect(() => {
-    fetchProducts({ data: { collection: slug, variant } })
+    fetchProducts({ data: { collection: slug, variant, token: session?.access_token ?? null } })
       .then((result) => setCatalogue(result.products))
       .catch(() => setCatalogue([]));
-  }, [fetchProducts, slug, variant]);
+  }, [fetchProducts, slug, variant, session?.user?.id]);
 
   const c = findCollection(slug, collections) ?? findCollection(slug)!;
   const v = findVariant(slug, variant, collections) ?? findVariant(slug, variant)!;

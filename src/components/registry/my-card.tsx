@@ -1,0 +1,132 @@
+import { useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useCallback, useEffect, useState } from "react";
+import { ColourPicker, cover } from "@/components/registry/colour";
+import { textSeal } from "@/components/registry/engraving";
+import { savePicture, saveBlob } from "@/components/registry/keepsake";
+import { absolute, Act, Engraving, Face, Field, fmtDay, fmtTime, problem, StampQR, useFresh } from "@/components/registry/parts";
+import { supabase } from "@/integrations/kore-supabase/client";
+import {
+  closeAccount, confirmPhone, exportMe, getMyCard, replaceCard, setPin, setUsername, setVisibility, signOutEverywhere, signOutPhone, startPhone,
+} from "@/lib/members.functions";
+
+type Card = Awaited<ReturnType<typeof getMyCard>>;
+
+/** The KORE card: who you are to the house, and the key to your space. */
+export function MyCardPanel({ token }: { token: string }) {
+  const navigate = useNavigate();
+  const load = useServerFn(getMyCard);
+  const saveName = useServerFn(setUsername), show = useServerFn(setVisibility), start = useServerFn(startPhone), confirm = useServerFn(confirmPhone);
+  const pinFn = useServerFn(setPin), replace = useServerFn(replaceCard), outOne = useServerFn(signOutPhone), outAll = useServerFn(signOutEverywhere);
+  const download = useServerFn(exportMe), close = useServerFn(closeAccount);
+  const { run, dialog } = useFresh();
+  const [c, setC] = useState<Card | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [ask, setAsk] = useState<Awaited<ReturnType<typeof startPhone>> | null>(null);
+  const [code, setCode] = useState("");
+  const [pin, setPinText] = useState("");
+  const [bye, setBye] = useState("");
+  const [codes, setCodes] = useState<{ serial: string; code: string }[] | null>(null);
+
+  const refresh = useCallback(() => {
+    if (!token) return;
+    load({ data: { token } }).then((d) => { setC(d); setName(d.username ?? ""); setPhone(d.phone ?? ""); setErr(null); }).catch((e) => setErr(problem(e)));
+  }, [token]);
+  useEffect(refresh, [refresh]);
+  const leave = async () => { await supabase.auth.signOut({ scope: "local" }); navigate({ to: "/" }); };
+
+  if (codes) {
+    return (
+      <div className="reg"><h2>Your account is closed</h2>
+        {codes.length > 0 && <><p className="lede">Your name is gone from your pieces. Each has a new private code: whoever holds the piece can use it to register it again. Write these down now, they are not shown twice.</p>
+          <ul className="owners">{codes.map((x) => <li key={x.serial}><b className="mono">{x.serial}</b><span className="mono">{x.code}</span></li>)}</ul></>}
+        <div className="row-btns"><button className="btn" onClick={leave}>Finish</button></div></div>
+    );
+  }
+  if (err) return <div className="reg"><p role="alert" className="card">{err}</p></div>;
+  if (!c) return <div className="reg"><p aria-busy="true">Opening your card…</p></div>;
+  const shown = c.username ? `@${c.username}` : c.name ?? "Your name";
+  const seal = textSeal(c.koreId);
+
+  return (
+    <div className="reg">
+      {dialog}
+      <header className="panel-head"><div><h2>My card</h2><p className="lede">Scan the stamp to open your space. A new phone asks for your PIN once.</p></div></header>
+
+      <article className="kcard print-page" style={cover(c.colour)} aria-label="Your KORE card">
+        <Engraving seal={seal} />
+        <div className="kcard-id">
+          <span className="kcard-brand">KORE</span>
+          <div className="kcard-who"><Face src={c.avatar} name={shown} size={72} /><div><p className="kcard-name">{shown}</p><p>Since {fmtDay(c.since)}{c.tier ? `, ${c.tier}` : ""}</p></div></div>
+          <p className="mono kcard-no">{c.koreId}</p>
+        </div>
+        {c.cardPath && c.hasPin
+          ? <StampQR value={absolute(c.cardPath)} ring={`KORE ID ${c.koreId} · KORE ID ${c.koreId} · `} label="Your card's QR code. It opens your space." />
+          : <p className="kcard-wait">{c.cardPath ? "Set a PIN below to switch on your card." : "Cards are being set up."}</p>}
+      </article>
+      {c.cardPath && c.hasPin && (
+        <div className="row-btns no-print">
+          <Act label="Save to this phone" onSubmit={() => savePicture({ kicker: "Member card", big: shown, small: c.name ?? undefined, avatar: c.avatar, lines: [["KORE ID", c.koreId], ["Since", fmtDay(c.since)]], foot: [], qr: absolute(c.cardPath!), seal, round: true, fileName: "KORE-card", vars: cover(c.colour) })} />
+          <button className="btn ghost" onClick={() => window.print()}>Print</button>
+        </div>
+      )}
+
+      <ColourPicker token={token} value={c.colour} onChange={(colour) => setC({ ...c, colour })} />
+
+      <div className="rows">
+        <Row title="Username" now={c.username ? `@${c.username}` : "Not chosen"}>
+          {c.renameAfter ? <p className="soft">You can change it again on {fmtDay(c.renameAfter)}.</p> : (
+            <Act label="Save" onSubmit={async () => { await saveName({ data: { token, username: name } }); refresh(); return "Saved."; }}>
+              <Field label="Username" hint="Only one person can have it. It can change once every 30 days.">{(id) => <input id={id} required value={name} autoComplete="off" onChange={(e) => setName(e.target.value)} />}</Field>
+            </Act>
+          )}
+        </Row>
+        <Row title="What strangers see" now={c.showPublic ? "Your picture and username" : "Nothing about you"}>
+          <p className="soft">When someone scans your piece they always see that it is genuine, its number and its status. You choose if they also see your picture and username. Your name, contacts, sizes and prices are never shown.</p>
+          <Act label={c.showPublic ? "Hide me" : "Show my picture and username"} onSubmit={async () => { await show({ data: { token, show: !c.showPublic } }); refresh(); }} />
+          {!c.username && <p className="soft">Choose a username first, or nothing is shown.</p>}
+        </Row>
+        <Row title="Email" now={c.emailConfirmed ? "Confirmed" : "Not confirmed"}>
+          <p className="soft">{c.email}</p>
+          {!c.emailConfirmed && <Act label="Send the link again" onSubmit={async () => { const { error } = await supabase.auth.resend({ type: "signup", email: c.email! }); if (error) throw error; return "Sent. Check your inbox."; }} />}
+        </Row>
+        <Row title="Phone" now={c.phoneConfirmed ? `${c.phone}, confirmed` : "Not confirmed"} open={!c.phoneConfirmed}>
+          <p className="soft">Needed before you can pass on or receive a piece.</p>
+          <Act label={c.phoneConfirmed ? "Change number" : "Confirm this number"} ghost={!!ask} onSubmit={async () => { setAsk(await run((t) => start({ data: { token: t, phone } }))); }}>
+            <Field label="Phone number">{(id) => <input id={id} type="tel" required value={phone} autoComplete="tel" placeholder="+234 801 234 5678" onChange={(e) => setPhone(e.target.value)} />}</Field>
+          </Act>
+          {ask?.mode === "sent" && <Act label="Confirm" onSubmit={async () => { await confirm({ data: { token, code } }); setAsk(null); refresh(); }}>
+            <Field label={`Code sent to ${ask.phone} on WhatsApp`}>{(id) => <input id={id} className="mono" inputMode="numeric" maxLength={6} required autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} />}</Field></Act>}
+          {ask?.mode === "desk" && <div role="status"><p>Send this from {ask.phone} on WhatsApp. KORE sees that it came from your number and confirms it, usually the same day.</p><p className="mono live-digits">{ask.code}</p><a className="btn" href={ask.link} target="_blank" rel="noreferrer">Open WhatsApp</a></div>}
+        </Row>
+        <Row title="Card PIN" now={c.hasPin ? "Set" : "Not set"} open={!c.hasPin}>
+          <p className="soft">Asked once on each new phone that scans your card. A new PIN signs out phones the card opened.</p>
+          <Act label={c.hasPin ? "Change PIN" : "Set PIN"} onSubmit={async () => { await run((t) => pinFn({ data: { token: t, pin } })); setPinText(""); refresh(); return "Saved."; }}>
+            <Field label="6 digits">{(id) => <input id={id} className="mono" type="password" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required autoComplete="off" value={pin} onChange={(e) => setPinText(e.target.value.replace(/\D/g, ""))} />}</Field>
+          </Act>
+        </Row>
+        <Row title="Lost card" now={`Card ${c.cardVersion}`}>
+          <p className="soft">The old card stops at once, everywhere. Your KORE ID stays the same.</p>
+          <Act label="Cancel it and make a new one" onSubmit={async () => { await run((t) => replace({ data: { token: t } })); refresh(); return "Your new card is above."; }} />
+        </Row>
+        <Row title="Phones your card opened" now={c.devices.length ? String(c.devices.length) : "None"}>
+          <ul className="owners">{c.devices.map((d) => <li key={d.id}><b>{d.label}</b><span className="soft">Last used {fmtTime(d.last_seen_at)}</span><Act ghost label="Sign out" onSubmit={async () => { await outOne({ data: { token, deviceId: d.id } }); refresh(); }} /></li>)}</ul>
+          <Act label="Sign out everywhere" onSubmit={async () => { await outAll({ data: { token } }); await leave(); }} />
+        </Row>
+        <Row title="Your data" now="Download or delete">
+          <Act ghost label="Download everything KORE holds about you" onSubmit={async () => { const r = await run((t) => download({ data: { token: t } })); saveBlob(new Blob([r.file], { type: "application/json" }), "KORE-my-data.json"); return "Downloaded."; }} />
+          <p className="soft">Closing your account deletes your details for good. Your pieces keep their number and history, with no name on them, and KORE keeps payment records without your name.</p>
+          <Act ghost label="Close my account" onSubmit={async () => { const r = await run((t) => close({ data: { token: t, koreId: bye } })); setCodes(r.codes); }}>
+            <Field label="Type your KORE ID to close your account">{(id) => <input id={id} className="mono" required autoComplete="off" value={bye} onChange={(e) => setBye(e.target.value)} />}</Field>
+          </Act>
+        </Row>
+      </div>
+    </div>
+  );
+}
+
+function Row({ title, now, open, children }: { title: string; now: string; open?: boolean; children: React.ReactNode }) {
+  return <details className="row-item" open={open}><summary><b>{title}</b><span>{now}</span></summary><div>{children}</div></details>;
+}

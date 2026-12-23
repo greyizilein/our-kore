@@ -3,6 +3,9 @@ import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/kore-supabase/admin.server";
 import { KORE_SUPABASE_URL, KORE_SUPABASE_ANON_KEY } from "@/integrations/kore-supabase/client";
 import { SHOW_DAYS, type Product } from "@/lib/products";
+import { logEvent } from "@/lib/registry.server";
+import { allow, audit, flag, readImage, requireMember, visitor } from "@/lib/members.server";
+import { codeHashes, randomToken } from "@/lib/passport.server";
 
 // --- Admin gate -----------------------------------------------------------
 async function getAuthedUser(token: string) {
@@ -63,8 +66,8 @@ export const adminStats = createServerFn({ method: "POST" })
       supabaseAdmin.from("products").select("*", { count: "exact", head: true }),
       supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1 }),
     ]);
-    const revRes = await supabaseAdmin.from("orders").select("total_amount, total, amount").limit(1000);
-    const revenue = (revRes.data ?? []).reduce<number>((s, r: any) => s + Number(r.total_amount ?? r.total ?? r.amount ?? 0), 0);
+    const revRes = await supabaseAdmin.from("orders").select("total_amount").neq("status", "review").limit(1000);
+    const revenue = (revRes.data ?? []).reduce<number>((s, r: any) => s + Number(r.total_amount ?? 0), 0);
     return {
       orders: orders.count ?? 0,
       products: products.count ?? 0,
@@ -122,6 +125,8 @@ type AdminProductInput = {
   hero?: string;
   featured?: boolean;
   is_new?: boolean;
+  /** The lowest membership that sees it first. Empty: everyone. */
+  early_tier?: string | null;
   released_at?: string | null;
   show_days?: number;
 };
@@ -242,6 +247,7 @@ export const adminUpsertProduct = createServerFn({ method: "POST" })
       // The clock starts when a piece goes live. Editing it does not restart it.
       released_at: isLive(input.status) ? (isLive(before?.status) && before?.released_at) || new Date().toISOString() : null,
       show_days: Number(input.show_days) > 0 ? Number(input.show_days) : SHOW_DAYS,
+      early_tier: ["access", "reserve", "atelier", "circle"].includes(input.early_tier ?? "") ? input.early_tier : null,
       id: saved.id,
       price_ngn: Number(input.price_ngn || 0),
       sort_order: Number(input.sort_order || 0),
@@ -381,11 +387,10 @@ export const uploadAvatar = createServerFn({ method: "POST" })
     const user = await getAuthedUser(data.token);
     // Ensure avatars bucket exists (idempotent)
     try { await supabaseAdmin.storage.createBucket("avatars", { public: true }); } catch { /* already exists */ }
-    const buf = Buffer.from(data.data_base64, "base64");
-    const ext = data.filename.split(".").pop()?.toLowerCase() || "jpg";
-    const path = `${user.id}/avatar.${ext}`;
-    const { error } = await supabaseAdmin.storage.from("avatars").upload(path, buf, {
-      contentType: data.content_type, upsert: true,
+    const img = readImage(data.data_base64);
+    const path = `${user.id}/avatar.${img.ext}`;
+    const { error } = await supabaseAdmin.storage.from("avatars").upload(path, img.buf, {
+      contentType: img.type, upsert: true,
     });
     if (error) throw new Error(error.message);
     const { data: pub } = supabaseAdmin.storage.from("avatars").getPublicUrl(path);
@@ -474,123 +479,51 @@ export const adminDeleteInventoryItem = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-// --- Orders ---------------------------------------------------------------
-
-export const createOrder = createServerFn({ method: "POST" })
-  .inputValidator((d: {
-    token: string;
-    items: Array<{ slug: string; size: string; color: string; qty: number; price: number }>;
-    total_amount: number;
-    currency: string;
-    shipping_method: string;
-    payment_ref: string;
-    address_json: Record<string, string>;
-  }) => d)
-  .handler(async ({ data }) => {
-    const user = await getAuthedUser(data.token);
-    const { error } = await supabaseAdmin.from("orders").insert({
-      user_id: user.id,
-      items: data.items,
-      total_amount: data.total_amount,
-      currency: data.currency,
-      shipping_method: data.shipping_method,
-      payment_ref: data.payment_ref,
-      address_json: data.address_json,
-      status: "paid",
-    });
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
-
 // --- Member Pieces --------------------------------------------------------
-// Requires this table in Supabase (run once in SQL editor):
-//
-// create table if not exists member_pieces (
-//   id uuid primary key default gen_random_uuid(),
-//   code text not null unique,
-//   user_id uuid references auth.users(id),
-//   piece_name text not null default '',
-//   piece_number text not null default '',
-//   collection text not null default '',
-//   edition_number text,
-//   edition_total integer,
-//   colorway text,
-//   size text,
-//   material text,
-//   fabric_weight text,
-//   fabric_composition text,
-//   origin text,
-//   workshop text,
-//   artisan text,
-//   thread_color text,
-//   thread_count text,
-//   stitching_type text,
-//   stitching_density text,
-//   buttons_material text,
-//   buttons_origin text,
-//   lining text,
-//   hardware text,
-//   care_instructions text,
-//   production_date text,
-//   quality_notes text,
-//   admin_notes text,
-//   unlocked_at timestamptz,
-//   created_at timestamptz default now(),
-//   updated_at timestamptz default now()
-// );
-// alter table member_pieces enable row level security;
-// create policy "Owner or service role" on member_pieces for select
-//   using (auth.uid() = user_id OR auth.role() = 'service_role');
-// create policy "Service role write" on member_pieces for all
-//   using (auth.role() = 'service_role');
-//
-// Set KORE_ADMIN_MEMBER_CODE env var for the universal admin code.
 
+const OWNER_FIELDS =
+  "id, serial, public_token, piece_name, piece_number, collection, edition_number, edition_total, colorway, size, material, fabric_weight, fabric_composition, origin, workshop, artisan, thread_color, thread_count, stitching_type, stitching_density, buttons_material, buttons_origin, lining, hardware, care_instructions, production_date, quality_notes, unlocked_at, user_id, status, buyer_email, frozen_at";
+
+/** Links a piece to the person holding its printed code. Works once, for a piece nobody has claimed. */
 export const verifyMemberCode = createServerFn({ method: "POST" })
   .inputValidator((d: { token: string; code: string }) => d)
   .handler(async ({ data }) => {
-    const user = await getAuthedUser(data.token);
-    const normalizedCode = data.code.trim().toUpperCase();
-    const adminCode = (process.env.KORE_ADMIN_MEMBER_CODE ?? "").trim().toUpperCase();
-
-    if (adminCode && normalizedCode === adminCode) {
-      const { data: pieces } = await supabaseAdmin
-        .from("member_pieces")
-        .select("*")
-        .order("created_at", { ascending: false });
-      return { type: "admin" as const, piece: null, pieces: pieces ?? [] };
+    const { user, member } = await requireMember(data.token);
+    if (!user.email_confirmed_at) throw new Error("Confirm your email first. The link is in your inbox.");
+    const { ip } = visitor();
+    if (!(await allow(`code:user:${user.id}`, 5, 3600)) || !(await allow(`code:ip:${ip}`, 20, 3600))) {
+      await flag({ kind: "guessing", severity: "act", title: "Someone is guessing owner codes", detail: `KORE ID ${member.kore_id}.`, member: user.id, dedupe: `guess:${user.id}` });
+      throw new Error("Too many tries. Wait an hour, or message KORE.");
     }
 
-    const { data: piece, error } = await supabaseAdmin
-      .from("member_pieces")
-      .select("*")
-      .eq("code", normalizedCode)
-      .maybeSingle();
-
-    if (error || !piece) {
-      throw new Error("Code not recognised. Check the code on your receipt or garment label and try again.");
+    const { data: found } = await supabaseAdmin.from("member_pieces").select(OWNER_FIELDS).in("code_hash", codeHashes(data.code)).limit(1).maybeSingle();
+    const piece = found as any;
+    if (!piece || piece.status === "available") {
+      throw new Error("Code not recognised. Check the code on your owner card and try again.");
     }
-
+    if (piece.frozen_at) {
+      await flag({ kind: "frozen", severity: "act", title: "A code was used for a lost or stolen piece", detail: `${piece.serial}, by KORE ID ${member.kore_id}.`, member: user.id, piece: piece.id, dedupe: `frozen-code:${piece.id}:${user.id}` });
+      throw new Error("This piece is on hold. Message KORE.");
+    }
+    if (piece.user_id && piece.user_id !== user.id) throw new Error("This code has already been registered to another account.");
     if (!piece.user_id) {
-      // A piece that has not been sold yet cannot be claimed with its code.
-      if ((piece as any).status === "available") {
-        throw new Error("This piece has not left KORE yet. Its code works once it has been bought.");
+      const now = new Date().toISOString();
+      const { data: won } = await (supabaseAdmin as any).from("member_pieces")
+        .update({ user_id: user.id, unlocked_at: now, claimed_at: now, buyer_email: user.email?.toLowerCase() })
+        .eq("id", piece.id).is("user_id", null).select("id");
+      if (!won?.length) throw new Error("This code has already been registered to another account.");
+      const line = { user_id: user.id, email: user.email?.toLowerCase(), kore_id: member.kore_id };
+      const { data: open } = await (supabaseAdmin as any).from("ownership_history").update(line).eq("piece_id", piece.id).is("to_at", null).select("id");
+      if (!open?.length) await (supabaseAdmin as any).from("ownership_history").insert({ piece_id: piece.id, via: "claim", ...line });
+      await logEvent(piece.id, "claimed", "Linked to its owner's KORE space.", "owner");
+      await audit(user.id, "piece.claimed", piece.id);
+      if (piece.buyer_email && piece.buyer_email !== user.email?.toLowerCase()) {
+        await flag({ kind: "claim", title: "A piece was claimed by someone other than its buyer", detail: `${piece.serial}. Often a gift; check if the buyer did not expect it.`, piece: piece.id, member: user.id, dedupe: `claim:${piece.id}` });
       }
-      await supabaseAdmin
-        .from("member_pieces")
-        .update({ user_id: user.id, unlocked_at: new Date().toISOString(), claimed_at: new Date().toISOString() } as any)
-        .eq("id", piece.id);
-      // Keep the registry's owner line in step (ignored if the registry migration has not run).
-      await supabaseAdmin.from("ownership_history").update({ user_id: user.id } as any).eq("piece_id", piece.id).is("to_at", null);
-      piece.user_id = user.id;
-      piece.unlocked_at = new Date().toISOString();
-    } else if (piece.user_id !== user.id) {
-      if (!(await isAdmin(user.id, user.email))) {
-        throw new Error("This code has already been registered to another account.");
-      }
+      piece.unlocked_at = now;
     }
-
-    return { type: "piece" as const, piece, pieces: [] };
+    const { buyer_email: _b, user_id: _u, ...mine } = piece;
+    return { type: "piece" as const, piece: mine, pieces: [] };
   });
 
 export const adminListMemberPieces = createServerFn({ method: "POST" })
@@ -610,8 +543,16 @@ export const adminUpsertMemberPiece = createServerFn({ method: "POST" })
   .inputValidator((d: { token: string; piece: any }) => d)
   .handler(async ({ data }) => {
     await requireAdmin(data.token);
-    const payload: any = { ...data.piece, updated_at: new Date().toISOString() };
-    if (!payload.id) delete payload.id;
+    // Who owns a piece, its number and its public code are not editable here.
+    const { user_id: _u, ownership_epoch: _e, code_hash: _h, public_token: _t, serial: _s, edition_id: _d, ...rest } = data.piece ?? {};
+    const payload: any = { ...rest, updated_at: new Date().toISOString() };
+    if (!payload.id) {
+      payload.id = crypto.randomUUID();
+      payload.public_token = randomToken(16);
+      payload.serial = `KORE-M-${payload.id.slice(0, 8).toUpperCase()}`;
+    }
+    if (payload.code && !String(payload.code).startsWith("sealed:")) payload.code_hash = codeHashes(String(payload.code))[0];
+    payload.code = `sealed:${payload.id}`;
     const { error } = await supabaseAdmin.from("member_pieces").upsert(payload);
     if (error) throw new Error(error.message);
     return { ok: true };

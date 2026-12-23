@@ -127,9 +127,7 @@ function Page() {
       const { authorization_url } = await initCheckout({
         data: {
           token: session.access_token,
-          email: session.user.email!,
           tier,
-          callback_path: `/subscribe/return?tier=${tier}`,
         },
       });
       window.location.href = authorization_url;

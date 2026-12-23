@@ -1,5 +1,6 @@
 // Server-only helpers for the KORE piece registry. Never import from client code.
 import { createClient } from "@supabase/supabase-js";
+import { passportReady, readRecord, signRecord } from "@/lib/passport.server";
 import { supabaseAdmin } from "@/integrations/kore-supabase/admin.server";
 
 // The generated Supabase types do not know the registry tables yet.
@@ -14,7 +15,7 @@ export async function userFromToken(token?: string | null) {
   const anon =
     process.env.KORE_SUPABASE_ANON_KEY || process.env.KORE_SUPABASE_PUBLISHABLE_KEY || KORE_SUPABASE_ANON_KEY;
   const c = createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } } });
-  const { data, error } = await c.auth.getUser();
+  const { data, error } = await c.auth.getUser(token);
   if (error || !data.user) return null;
   return data.user;
 }
@@ -26,7 +27,55 @@ export async function requireUser(token?: string | null) {
 }
 
 export async function logEvent(pieceId: string, kind: string, note: string, actor = "system", isPublic = true) {
-  await db().from("piece_events").insert({ piece_id: pieceId, kind, note, actor, public: isPublic } as any);
+  const { error } = await db().from("piece_events").insert({ piece_id: pieceId, kind, note, actor, public: isPublic } as any);
+  if (error) throw new Error(error.message);
+  await sealHistory(pieceId);
+}
+
+/** Signs the latest entry of a piece's history. Call it after anything is added. */
+export async function sealHistory(pieceId: string) {
+  if (!passportReady()) return;
+  const { data } = await db().from("piece_events").select("seq, hash").eq("piece_id", pieceId).order("seq", { ascending: false }).limit(1).maybeSingle();
+  if (!data?.hash) return;
+  await db().from("piece_seals").upsert(
+    { piece_id: pieceId, seq: data.seq, hash: data.hash, signature: signRecord({ t: "seal", p: pieceId, s: data.seq, h: data.hash }) },
+    { onConflict: "piece_id,seq", ignoreDuplicates: true },
+  );
+}
+
+/** Signs pieces that have never been signed: a new edition, or numbers made before the secret was set. */
+export async function sealNew(editionId?: string) {
+  if (!passportReady()) return 0;
+  let n = 0;
+  for (let from = 0; ; from += 500) {
+    let q = db().from("member_pieces").select("id, piece_events(seq, hash), piece_seals(seq)").order("id").range(from, from + 499);
+    if (editionId) q = q.eq("edition_id", editionId);
+    const { data, error } = await q;
+    if (error) throw new Error(error.message);
+    const rows = [];
+    for (const p of data ?? []) {
+      if (p.piece_seals.length || !p.piece_events.length) continue;
+      const last = p.piece_events.reduce((a: any, b: any) => (b.seq > a.seq ? b : a));
+      rows.push({ piece_id: p.id, seq: last.seq, hash: last.hash, signature: signRecord({ t: "seal", p: p.id, s: last.seq, h: last.hash }) });
+    }
+    if (rows.length) {
+      const r = await db().from("piece_seals").upsert(rows, { onConflict: "piece_id,seq", ignoreDuplicates: true });
+      if (r.error) throw new Error(r.error.message);
+      n += rows.length;
+    }
+    if ((data ?? []).length < 500) return n;
+  }
+}
+
+/** Checks every entry locks the one before it, and that the last one carries KORE's signature. */
+export async function checkHistory(pieceId: string) {
+  const [{ data: chain }, { data: seal }] = await Promise.all([
+    db().rpc("kore_verify_chain", { p_piece: pieceId }).maybeSingle(),
+    db().from("piece_seals").select("seq, hash, signature").eq("piece_id", pieceId).order("seq", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  const signed = seal && passportReady() ? readRecord(seal.signature) : null;
+  const sealed = !!signed && signed.p === pieceId && signed.s === chain?.head_seq && signed.h === chain?.head;
+  return { ok: !!chain?.ok && sealed, entries: (chain?.entries ?? 0) as number, head: (chain?.head ?? "") as string };
 }
 
 /**
@@ -55,6 +104,8 @@ export async function registerOrderPieces(reference: string, customerEmail?: str
         .eq("id", o.id);
       return 0;
     }
+    const { data: mine } = await db().from("member_pieces").select("id").eq("order_id", o.id);
+    for (const p of mine ?? []) await sealHistory(p.id);
     return (data as number) ?? 0;
   } catch (e) {
     console.error("[registry] registerOrderPieces failed", e);
@@ -67,13 +118,15 @@ export async function registerOrderPieces(reference: string, customerEmail?: str
  * account. Called when the owner opens their space, so a guest checkout or a
  * transfer to a new person lands in their space the first time they sign in.
  */
-export async function attachPiecesByEmail(userId: string, email?: string | null) {
-  if (!email) return 0;
+export async function attachPiecesByEmail(userId: string, email?: string | null, confirmed = false) {
+  // An address nobody has confirmed proves nothing about who bought what.
+  if (!email || !confirmed) return 0;
   const lower = email.toLowerCase();
   const { data: rows } = await db()
     .from("member_pieces")
     .select("id")
     .is("user_id", null)
+    .is("frozen_at", null)
     .eq("buyer_email", lower);
   const ids = ((rows ?? []) as Array<{ id: string }>).map((r) => r.id);
   if (ids.length === 0) return 0;
@@ -81,7 +134,9 @@ export async function attachPiecesByEmail(userId: string, email?: string | null)
   await db()
     .from("member_pieces")
     .update({ user_id: userId, claimed_at: now, unlocked_at: now } as any)
-    .in("id", ids);
+    .in("id", ids)
+    .is("user_id", null);
+  await db().from("orders").update({ user_id: userId } as any).is("user_id", null).eq("customer_email", lower);
   await db()
     .from("ownership_history")
     .update({ user_id: userId } as any)

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { SiteShell } from "@/components/chrome/site-shell";
@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { useServerFn } from "@tanstack/react-start";
 import { initPaystackCheckout } from "@/lib/paystack.functions";
 import { WhatsAppHandoffButton } from "@/components/chrome/whatsapp-handoff-button";
+import { SHIPPING_OPTIONS } from "@/lib/shipping";
 import { FadeUp } from "@/lib/animation";
 
 export const Route = createFileRoute("/checkout")({
@@ -20,12 +21,6 @@ export const Route = createFileRoute("/checkout")({
   }),
 });
 
-const SHIPPING_OPTIONS = [
-  { id: "std", label: "Standard", note: "5–7 working days", price: 0 },
-  { id: "exp", label: "Express", note: "2–3 working days", price: 1500 },
-  { id: "atl", label: "Atelier hand-delivery", note: "Lagos · London — booked", price: 4500 },
-];
-
 function Page() {
   const { user, session } = useAuth();
   const lines = useCart();
@@ -36,7 +31,7 @@ function Page() {
   const [agreed, setAgreed] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const initFn = useServerFn(initPaystackCheckout);
-  const navigate = useNavigate();
+  const [held, setHeld] = useState<{ numbers: string[]; until: string; url: string } | null>(null);
 
   const ship = SHIPPING_OPTIONS.find((s) => s.id === shipping)!;
   const total = subtotal + ship.price;
@@ -66,26 +61,24 @@ function Page() {
       formData.forEach((v, k) => { address[k] = String(v); });
 
       const items = enriched.map((l) => ({
-        slug: l.slug, size: l.size, color: l.color, qty: l.qty, price: l.product.price,
+        slug: l.slug, size: l.size, color: l.color, qty: l.qty,
       }));
 
-      const { authorization_url } = await initFn({
+      const { authorization_url, held: numbers, heldUntil } = await initFn({
         data: {
           token: session?.access_token,
           email: user?.email ?? address.email ?? "",
-          amount: total,
           items,
           shipping_method: shipping,
           address_json: address,
-          callback_path: "/checkout/return",
         },
       });
 
-      if (typeof window !== "undefined") {
-        window.location.href = authorization_url;
-      } else {
-        navigate({ to: authorization_url });
-      }
+      if (numbers.length && heldUntil) {
+        // Say which number is theirs before they leave to pay.
+        setHeld({ numbers, until: new Date(heldUntil).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), url: authorization_url });
+        setTimeout(() => { window.location.href = authorization_url; }, 4000);
+      } else window.location.href = authorization_url;
     } catch (e: any) {
       setErr(e?.message ?? "Could not start payment. Please try again.");
       setPlacing(false);
@@ -103,6 +96,13 @@ function Page() {
         {err && (
           <div className="mb-8 px-4 py-3 border border-destructive/30 bg-destructive/10 text-sm text-destructive">
             {err}
+          </div>
+        )}
+
+        {held && (
+          <div role="status" className="mb-8 px-4 py-4 bg-foreground/[0.06]">
+            <p className="k-lead">{held.numbers.length === 1 ? `Number ${held.numbers[0]} is held for you` : `Numbers ${held.numbers.join(", ")} are held for you`} until {held.until}.</p>
+            <p className="text-sm text-muted-foreground mt-1">Taking you to Paystack. <a href={held.url} className="text-accent underline">Go now</a></p>
           </div>
         )}
 
