@@ -95,7 +95,7 @@ function Page() {
   );
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={eyebrow} title={<>Five principles.<br />One garment at a time.</>} media="/media/couture.mp4" />
+      <PageHero eyebrow={eyebrow} title={<>Five principles.<br />One garment at a time.</>} media="/media/couture.mp4" position="50% 33%" />
       <section className="k-sec" data-tone="paper">
         <div className="k-wrap">
           <p className="k-h3 max-w-[980px] whitespace-pre-line">{intro}</p>

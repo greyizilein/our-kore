@@ -60,7 +60,6 @@ function SystemPage() {
             <div>
               <h2 className="k-h1">What it's made of</h2>
               <p className="k-lead mt-6 max-w-[440px]">Every textile is chosen for how it performs, how it feels and how long it lasts. The fabric is engineered to work with the cut.</p>
-              <LazyVideo src="/media/needle.mp4" className="mt-10 aspect-[4/3] w-full max-w-[440px] overflow-hidden" position="60% 50%" />
             </div>
             <div className="k-cards" data-n="1" style={{ gridTemplateColumns: "1fr" }}>
               {FOUNDATIONS.map((m) => (
@@ -69,6 +68,10 @@ function SystemPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="k-band" data-tone="film" aria-label="A sewing machine needle at work">
+        <LazyVideo src="/media/needle.mp4" position="60% 50%" />
       </section>
 
       <section className="k-sec" data-tone="brand" style={{ background: "var(--brand)", color: "var(--on-brand)" }}>

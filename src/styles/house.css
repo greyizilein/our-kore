@@ -11,6 +11,7 @@
 .k-site main { overflow-x: clip; }
 .k-site :where(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
 [data-tone="brand"] :where(a, button, input):focus-visible, .k-bar :focus-visible, .k-header[data-t="brand"] :focus-visible { outline-color: var(--on-brand) !important; }
+[data-tone="film"] :where(a, button):focus-visible, .k-header[data-t="film"] :focus-visible { outline-color: #fff !important; }
 .k-site button { cursor: pointer; }
 .k-skip { position: absolute; left: 24px; top: -60px; z-index: 100; background: var(--ink-fg); color: var(--paper-bg); padding: 10px 16px; font-size: 14px; }
 .k-skip:focus { top: 8px; }
@@ -89,6 +90,7 @@
 
 .k-header { position: sticky; top: 0; z-index: 60; height: 61px; color: var(--ink-fg); background: var(--paper-bg); border-bottom: 1px solid var(--line); transition: background-color .25s, color .25s, border-color .25s; }
 .k-header[data-t="brand"] { background: var(--brand); color: var(--on-brand); border-color: color-mix(in srgb, var(--on-brand) 16%, transparent); }
+.k-header[data-t="film"] { background: #000; color: #fff; border-color: rgb(255 255 255 / .16); }
 .k-header[data-t="panel"] { background: var(--panel); }
 .k-header[data-clear] { background: transparent; border-color: transparent; }
 .k-header[data-open] { position: fixed; inset: 0 0 auto; }
@@ -108,8 +110,8 @@
 .k-header-end { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .k-header-icon { width: 32px; height: 32px; display: grid; place-items: center; }
 .k-signin { font-size: .875rem; font-weight: 500; padding: 0 8px; white-space: nowrap; line-height: 32px; }
-.k-header:not([data-t="brand"]) .k-btn-tint { background: color-mix(in srgb, var(--ink-fg) 6%, transparent); }
-.k-header:not([data-t="brand"]) .k-btn-solid { background: var(--ink-fg); color: var(--paper-bg); }
+.k-header:not([data-t="brand"], [data-t="film"]) .k-btn-tint { background: color-mix(in srgb, var(--ink-fg) 6%, transparent); }
+.k-header:not([data-t="brand"], [data-t="film"]) .k-btn-solid { background: var(--ink-fg); color: var(--paper-bg); }
 .k-burger { display: none; width: 40px; height: 40px; place-items: center; margin-right: -10px; }
 .k-drawer { position: fixed; inset: 61px 0 0; background: var(--paper-bg); color: var(--ink-fg); overflow-y: auto; padding: 8px 0 48px; animation: k-fade .2s; }
 .k-drawer section { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; }
@@ -566,8 +568,14 @@
 .k-lede-text { grid-column: span 6; align-self: center; display: grid; gap: 24px; justify-items: start; }
 .k-lede-text > .k-mono { opacity: .8; }
 .k-lede-text .k-body { max-width: 480px; opacity: .92; }
-.k-lede-media { grid-column: 7 / -1; aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: var(--brand-deep); }
+/* Openings with a film: the film is the whole opening, always with white type. */
+.k-lede[data-tone="film"] { background: #000; color: #fff; min-height: 88vh; min-height: 88svh; display: flex; align-items: flex-end; }
+.k-lede[data-tone="film"] > .k-wrap { width: 100%; padding-bottom: 64px; }
+.k-lede-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .k-lede-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.k-lede-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .45), transparent 24% 42%, rgb(0 0 0 / .72)); pointer-events: none; }
+.k-band { position: relative; height: 80vh; height: 80svh; background: #000; }
+.k-band > * { position: absolute; inset: 0; }
 .k-lede[data-solo] > .k-wrap { padding-bottom: 72px; }
 .k-lede[data-solo] .k-lede-text { grid-column: span 9; }
 .k-lede .k-btn-soft { background: color-mix(in srgb, var(--on-brand) 14%, transparent); color: inherit; }
@@ -599,7 +607,7 @@ a:hover > .k-shot img, a.k-shot:hover img { transform: scale(1.03); }
 .k-login-form { align-self: center; width: 100%; max-width: 440px; margin-inline: auto; padding-block: 48px; }
 .k-login-film { position: relative; overflow: hidden; background: var(--panel); }
 @media (max-width: 1023px) {
-  .k-lede > .k-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .k-lede-text, .k-lede[data-solo] .k-lede-text, .k-lede-media { grid-column: auto; }
+  .k-lede > .k-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .k-lede-text, .k-lede[data-solo] .k-lede-text { grid-column: auto; }
   .k-cards[data-n="4"] { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 699px) {

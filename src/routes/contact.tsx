@@ -23,7 +23,7 @@ function Page() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={eyebrow} title={title} subtitle={`${response} No bots, no tickets. A person at the atelier.`} media="/media/face-blue.mp4" position="50% 42%">
+      <PageHero eyebrow={eyebrow} title={title} subtitle={`${response} No bots, no tickets. A person at the atelier.`} media="/media/face-studio.mp4" position="50% 35%">
         <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="k-btn k-btn-solid">Message us on WhatsApp <Arrow /></a>
       </PageHero>
       <section className="k-sec" data-tone="paper">

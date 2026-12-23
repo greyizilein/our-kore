@@ -27,10 +27,9 @@ Each source page is `https://www.pexels.com/photo/<id>/` or `https://www.pexels.
 | `photos/face-09.webp` | photo 34592823 | Front page |
 | `photos/face-10.webp` | photo 7623203 | Front page |
 | `photos/face-11.webp` | photo 19355372 | Front page |
-| `media/face-studio.mp4` | video 5336775 | Front page |
+| `media/face-studio.mp4` | video 5336775 | Front page, Contact |
 | `media/face-yellow.mp4` | video 6974185 | Front page |
-| `media/face-blue.mp4` | video 7805088 | Contact |
-| `media/face-dark.mp4` | video 8508647 | Collections |
+| `media/face-grey.mp4` | video 6665217 | Collections |
 | `media/handstitch.mp4` | video 5815274 | Front page |
 | `media/needle.mp4` | video 8170061 | System |
 
