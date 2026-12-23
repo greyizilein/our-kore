@@ -1,7 +1,18 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ComponentPropsWithoutRef } from "react";
+import { useEffect, useState, type ComponentPropsWithoutRef } from "react";
 
 export { useReducedMotion };
+
+/**
+ * True once mounted for visitors who asked for less motion. The first render
+ * must match the server's, or React leaves the server's opacity: 0 in place.
+ */
+function useStill() {
+  const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted && !!reduced;
+}
 
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 18 },
@@ -33,8 +44,8 @@ const viewportOpts = { once: true, amount: 0.15 } as const;
 type DivProps = ComponentPropsWithoutRef<"div">;
 
 export function FadeUp({ children, className, delay = 0 }: DivProps & { delay?: number }) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
+  const still = useStill();
+  if (still) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -50,8 +61,8 @@ export function FadeUp({ children, className, delay = 0 }: DivProps & { delay?: 
 }
 
 export function FadeIn({ children, className, delay = 0 }: DivProps & { delay?: number }) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
+  const still = useStill();
+  if (still) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -67,8 +78,8 @@ export function FadeIn({ children, className, delay = 0 }: DivProps & { delay?: 
 }
 
 export function SlideLeft({ children, className, delay = 0 }: DivProps & { delay?: number }) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
+  const still = useStill();
+  if (still) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -84,8 +95,8 @@ export function SlideLeft({ children, className, delay = 0 }: DivProps & { delay
 }
 
 export function Stagger({ children, className }: DivProps) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
+  const still = useStill();
+  if (still) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
@@ -100,6 +111,8 @@ export function Stagger({ children, className }: DivProps) {
 }
 
 export function StaggerChild({ children, className }: DivProps) {
+  const still = useStill();
+  if (still) return <div className={className}>{children}</div>;
   return (
     <motion.div className={className} variants={staggerItem}>
       {children}

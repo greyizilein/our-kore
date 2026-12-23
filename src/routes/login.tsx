@@ -1,4 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { SiteShell } from "@/components/chrome/site-shell";
 import { LazyVideo } from "@/components/chrome/lazy-video";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/kore-supabase/client";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/login")({
   }),
   head: () => ({
     meta: [
-      { title: "Sign in — KORE" },
+      { title: "Sign in | KORE" },
       { name: "description", content: "Members enter here." },
     ],
   }),
@@ -69,56 +70,24 @@ function Page() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
-      {/* Mobile: full-screen video background */}
-      <div className="md:hidden absolute inset-0">
-        <LazyVideo src="/media/silhouette.mp4" className="absolute inset-0 h-full w-full" preload="auto" />
-        <div className="absolute inset-0 bg-black/65" />
-      </div>
-
-      <div className="relative z-10 grid md:grid-cols-2 min-h-screen">
-        {/* Desktop left panel: video */}
-        <div className="relative hidden md:block bg-black overflow-hidden">
-          <LazyVideo src="/media/silhouette.mp4" className="absolute inset-0 h-full w-full" preload="auto" />
-          <div className="absolute inset-0 bg-gradient-to-br from-background/40 via-transparent to-background/40" />
-          <div className="absolute top-12 left-12 font-display text-7xl text-foreground/15">{mode === "signup" ? "II" : "I"}</div>
-          <div className="absolute bottom-12 left-12 right-12">
-            <p className="font-display italic text-2xl text-foreground/85 leading-snug mb-3">
-              "Built for the body that moves with purpose."
-            </p>
-            <p className="text-xs tracking-[0.2em] uppercase text-accent">Forme · Collection I — 2026</p>
-          </div>
-        </div>
-
-        {/* Form panel */}
-        <div className="flex flex-col justify-center px-6 md:px-16 py-16">
-          <p className="text-xs tracking-[0.2em] uppercase text-accent mb-4">Member Access</p>
-          <h1 className="font-display text-4xl md:text-5xl font-light mb-2">
-            {mode === "signin" ? <>Sign <em>In</em></> : <>Create <em>Account</em></>}
-          </h1>
-          <p className="text-sm text-muted-foreground mb-10">
-            {mode === "signin" ? (
-              <>New to KORE?{" "}
-                <button onClick={() => setMode("signup")} className="text-accent">
-                  Create an account →
-                </button>
-              </>
-            ) : (
-              <>Already a member?{" "}
-                <button onClick={() => setMode("signin")} className="text-accent">
-                  Sign in →
-                </button>
-              </>
-            )}
+    <SiteShell>
+      <section className="k-wrap k-login">
+        <div className="k-login-form">
+          <h1 className="k-h1">{mode === "signin" ? "Sign in" : "Create an account"}</h1>
+          <p className="k-body k-muted mt-4 mb-10">
+            {mode === "signin" ? "New to KORE? " : "Already a member? "}
+            <button type="button" onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="k-link !text-base">
+              {mode === "signin" ? "Create an account" : "Sign in"}
+            </button>
           </p>
 
           {error && (
-            <div className="mb-4 px-4 py-3 border border-destructive/30 bg-destructive/10 text-sm text-destructive">
+            <div role="alert" className="mb-4 px-4 py-3 border border-destructive/30 bg-destructive/10 text-sm text-destructive">
               {error}
             </div>
           )}
           {info && (
-            <div className="mb-4 px-4 py-3 border border-accent/30 bg-accent/10 text-sm text-accent">
+            <div role="status" className="mb-4 px-4 py-3 border border-accent/30 bg-accent/10 text-sm text-accent">
               {info}
             </div>
           )}
@@ -126,36 +95,39 @@ function Page() {
           <form onSubmit={onSubmit} className="space-y-5">
             {mode === "signup" && (
               <div className="space-y-2">
-                <label className="text-xs tracking-[0.15em] uppercase text-muted-foreground">Full name</label>
+                <label className="k-mono k-dim" htmlFor="login-full">Full name</label>
                 <input
+                  id="login-full"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
+                  className="k-field w-full"
                   placeholder="Your name"
                   autoComplete="name"
                 />
               </div>
             )}
             <div className="space-y-2">
-              <label className="text-xs tracking-[0.15em] uppercase text-muted-foreground">Email</label>
-              <input
+              <label className="k-mono k-dim" htmlFor="login-email">Email</label>
+                <input
+                  id="login-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
+                className="k-field w-full"
                 placeholder="you@email.com"
                 autoComplete="email"
                 required
               />
             </div>
             <div className="space-y-2">
-              <label className="text-xs tracking-[0.15em] uppercase text-muted-foreground">Password</label>
-              <input
+              <label className="k-mono k-dim" htmlFor="login-password">Password</label>
+                <input
+                  id="login-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors"
+                className="k-field w-full"
                 placeholder="••••••••"
                 autoComplete={mode === "signin" ? "current-password" : "new-password"}
                 required
@@ -166,13 +138,17 @@ function Page() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-accent text-paper text-sm tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+              className="k-btn k-btn-ink w-full disabled:opacity-50"
             >
-              {loading ? "..." : mode === "signin" ? "Sign In →" : "Create Account →"}
+              {loading ? "One moment" : mode === "signin" ? "Sign in" : "Create account"}
             </button>
           </form>
+          {mode === "signin" && <p className="mt-6"><Link to="/forgot-password" className="k-link">Forgot your password?</Link></p>}
         </div>
-      </div>
-    </div>
+        <div className="k-login-film">
+          <LazyVideo src="/media/tailor.mp4" className="absolute inset-0 h-full w-full" position="50% 40%" />
+        </div>
+      </section>
+    </SiteShell>
   );
 }

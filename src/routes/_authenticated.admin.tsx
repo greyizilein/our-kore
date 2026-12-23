@@ -27,7 +27,7 @@ import { PagesAdmin } from "@/components/admin/pages-panel";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminPage,
-  head: () => ({ meta: [{ title: "Admin — KORE" }] }),
+  head: () => ({ meta: [{ title: "Admin | KORE" }] }),
 });
 
 type Panel = "overview" | "orders" | "members" | "products" | "inventory" | "pieces" | "collections" | "pages" | "site" | "announcements" | "pricing" | "revenue" | "settings" | "journal";
@@ -77,7 +77,7 @@ function AdminPage() {
   const onSignOut = async () => { await signOut(); navigate({ to: "/" }); };
 
   if (allowed === null) {
-    return <SiteShell><div className="min-h-[60vh] grid place-items-center text-xs tracking-[0.2em] uppercase text-muted-foreground">Verifying…</div></SiteShell>;
+    return <SiteShell><div className="k-mono min-h-[60vh] grid place-items-center k-dim">Verifying…</div></SiteShell>;
   }
 
   if (!allowed) {
@@ -85,15 +85,15 @@ function AdminPage() {
       <SiteShell>
         <div className="min-h-[60vh] grid place-items-center px-6 text-center">
           <div className="max-w-md">
-            <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">Restricted</p>
-            <h1 className="font-display text-3xl font-light mb-4">Admin access required</h1>
+            <p className="k-mono k-dim mb-3">Restricted</p>
+            <h1 className="k-lead mb-4">Admin access required</h1>
             <p className="text-sm text-muted-foreground mb-2">{reason ?? "Your account is not on the admin list."}</p>
             <p className="text-xs text-muted-foreground mb-6">
               The first registered user becomes admin automatically; others are added via the <code className="text-foreground">KORE_ADMIN_EMAILS</code> secret (comma-separated).
             </p>
             <div className="flex gap-3 justify-center">
-              <Link to="/dashboard" className="inline-block px-6 py-3 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">← My space</Link>
-              <button onClick={onSignOut} className="inline-block px-6 py-3 bg-foreground/[0.07] text-[11px] tracking-[0.2em] uppercase">Sign out</button>
+              <Link to="/dashboard" className="k-btn k-btn-ink">← My space</Link>
+              <button onClick={onSignOut} className="k-btn k-btn-soft">Sign out</button>
             </div>
           </div>
         </div>
@@ -106,18 +106,18 @@ function AdminPage() {
       <div className="grid md:grid-cols-[260px_minmax(0,1fr)] min-h-[100svh] pt-14 overflow-x-hidden">
         <aside className="hidden md:flex flex-col border-r border-border bg-muted/20 sticky top-14 h-[calc(100svh-3.5rem)] overflow-y-auto">
           <div className="px-7 py-7 ">
-            <div className="font-display text-xl tracking-[0.1em]">KORE</div>
-            <div className="text-[10px] tracking-[0.2em] uppercase text-accent mt-1">Atelier Console</div>
+            <div className="font-display text-xl">KORE</div>
+            <div className="k-mono k-dim mt-1">Atelier Console</div>
           </div>
           <nav className="flex-1 py-4">
             {NAV.map((item, i) => {
               const showGroup = i === 0 || NAV[i - 1].group !== item.group;
               return (
                 <div key={item.id}>
-                  {showGroup && <p className="px-7 pt-3 pb-1 text-[10px] tracking-[0.25em] uppercase text-muted-foreground/70">{item.group}</p>}
+                  {showGroup && <p className="k-mono px-7 pt-3 pb-1 text-muted-foreground/70">{item.group}</p>}
                   <button onClick={() => setPanel(item.id)}
                     className={cn(
-                      "w-full flex items-center gap-3 px-7 py-2.5 text-xs tracking-[0.12em] uppercase transition-colors text-left",
+                      "k-mono w-full flex items-center gap-3 px-7 py-2.5 transition-colors text-left",
                       panel === item.id
                         ? "text-accent border-l-2 border-accent bg-muted/40"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/30",
@@ -129,19 +129,19 @@ function AdminPage() {
             })}
           </nav>
           <div className="px-7 py-5  space-y-2">
-            <Link to="/registry-desk" className="block text-[11px] tracking-[0.15em] uppercase text-accent hover:text-foreground">Registry desk</Link>
-            <Link to="/dashboard" className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground">← My space</Link>
-            <Link to="/" className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground">← Site</Link>
-            <button onClick={onSignOut} className="block text-[11px] tracking-[0.15em] uppercase text-muted-foreground hover:text-accent">Sign out</button>
+            <Link to="/registry-desk" className="k-mono block text-accent hover:text-foreground">Registry desk</Link>
+            <Link to="/dashboard" className="k-mono block text-muted-foreground hover:text-foreground">← My space</Link>
+            <Link to="/" className="k-mono block text-muted-foreground hover:text-foreground">← Site</Link>
+            <button onClick={onSignOut} className="k-mono block text-muted-foreground hover:text-accent">Sign out</button>
           </div>
         </aside>
 
         <main className="flex flex-col min-w-0 overflow-x-hidden">
           <div className="hidden md:flex sticky top-14 z-10 bg-background/80 backdrop-blur  h-12 items-center justify-between px-6 md:px-10">
-            <p className="text-xs tracking-[0.18em] uppercase text-muted-foreground">{NAV.find((n) => n.id === panel)?.label}</p>
+            <p className="k-mono k-dim">{NAV.find((n) => n.id === panel)?.label}</p>
             <div className="flex items-center gap-4">
               <ThemeSwitch />
-              <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] uppercase text-emerald-400">
+              <span className="k-mono flex items-center gap-2 text-emerald-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live
               </span>
             </div>
@@ -150,7 +150,7 @@ function AdminPage() {
           <div className="md:hidden flex gap-2 overflow-x-auto px-4 py-3  scrollbar-none max-w-[100vw]">
             {NAV.map((n) => (
               <button key={n.id} onClick={() => setPanel(n.id)}
-                className={cn("px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase whitespace-nowrap border",
+                className={cn("k-mono px-3 py-1.5 whitespace-nowrap border",
                   panel === n.id ? "border-accent text-accent" : "border-border text-muted-foreground")}>
                 {n.label}
               </button>
@@ -177,7 +177,7 @@ function AdminPage() {
       </div>
 
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 bg-foreground text-background text-xs tracking-[0.15em] uppercase shadow-lg">
+        <div className="k-btn k-btn-ink">
           {toast}
         </div>
       )}
@@ -190,8 +190,8 @@ function AdminPage() {
 function Header({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub?: string }) {
   return (
     <div className="pb-4 mb-5 md:mb-8 ">
-      <p className="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-accent mb-1.5 sm:mb-2">{eyebrow}</p>
-      <h2 className="font-display text-xl sm:text-3xl md:text-4xl font-light leading-tight">{title}</h2>
+      <p className="k-mono k-dim mb-1.5 sm:mb-2">{eyebrow}</p>
+      <h2 className="k-h3 text-xl">{title}</h2>
       {sub && <p className="text-xs sm:text-sm text-muted-foreground mt-2 break-words">{sub}</p>}
     </div>
   );
@@ -229,7 +229,7 @@ function Overview({ token, setPanel }: { token: string; setPanel: (p: Panel) => 
         <Stat label="Revenue" value={s ? fmt(s.revenue) : "—"} />
       </div>
 
-      <p className="text-[11px] tracking-[0.2em] uppercase text-accent mb-3">Quick Actions</p>
+      <p className="k-mono k-dim mb-3">Quick Actions</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 mb-10">
         {quickActions.map((a) => (
           <button
@@ -238,20 +238,20 @@ function Overview({ token, setPanel }: { token: string; setPanel: (p: Panel) => 
             className="group bg-foreground/[0.07] bg-muted/10 hover:border-accent hover:bg-muted/30 p-3 sm:p-4 text-left transition-colors min-h-[88px] flex flex-col"
           >
             <span className="text-accent text-base sm:text-lg mb-2">{a.icon}</span>
-            <span className="text-[11px] sm:text-xs tracking-[0.12em] uppercase font-medium leading-tight">{a.label}</span>
+            <span className="k-mono leading-tight">{a.label}</span>
             <span className="text-[10px] text-muted-foreground mt-auto pt-1">{a.sub}</span>
           </button>
         ))}
       </div>
 
       <div className="flex items-end justify-between  pb-3 mb-4">
-        <p className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Recent Orders</p>
-        <button onClick={() => setPanel("orders")} className="text-[11px] tracking-[0.2em] uppercase text-accent hover:underline">View all →</button>
+        <p className="k-mono k-dim">Recent Orders</p>
+        <button onClick={() => setPanel("orders")} className="k-mono text-accent hover:underline">View all →</button>
       </div>
       {recent.length === 0 ? <p className="text-sm text-muted-foreground py-6">No orders yet.</p>
         : <div className="bg-foreground/[0.07] overflow-x-auto">
             <table className="w-full text-sm min-w-[560px]">
-              <thead className="bg-muted/30 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+              <thead className="k-mono bg-muted/30 k-dim">
                 <tr><th className="text-left p-3">Date</th><th className="text-left p-3">User</th><th className="text-left p-3">Status</th><th className="text-right p-3">Total</th></tr>
               </thead>
               <tbody>
@@ -259,7 +259,7 @@ function Overview({ token, setPanel }: { token: string; setPanel: (p: Panel) => 
                   <tr key={o.id} className="">
                     <td className="p-3 text-muted-foreground">{o.created_at?.slice(0, 10)}</td>
                     <td className="p-3 font-mono text-xs truncate max-w-[200px]">{o.user_id ?? "—"}</td>
-                    <td className="p-3"><span className="text-[10px] tracking-[0.18em] uppercase text-accent">{o.status ?? "—"}</span></td>
+                    <td className="p-3"><span className="k-mono k-dim">{o.status ?? "—"}</span></td>
                     <td className="p-3 text-right">{o.total_amount ?? o.total ?? o.amount ?? "—"}</td>
                   </tr>
                 ))}
@@ -273,8 +273,8 @@ function Overview({ token, setPanel }: { token: string; setPanel: (p: Panel) => 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-background p-6">
-      <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-2">{label}</p>
-      <div className="font-display text-3xl font-light text-accent italic">{value}</div>
+      <p className="k-mono k-dim mb-2">{label}</p>
+      <div className="k-lead text-accent">{value}</div>
     </div>
   );
 }
@@ -291,7 +291,7 @@ function Orders({ token }: { token: string }) {
         : rows.length === 0 ? <p className="text-sm text-muted-foreground">No orders yet.</p>
         : <div className="bg-foreground/[0.07] overflow-x-auto">
             <table className="w-full text-sm min-w-[640px]">
-              <thead className="bg-muted/30 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+              <thead className="k-mono bg-muted/30 k-dim">
                 <tr><th className="text-left p-3">Date</th><th className="text-left p-3">User</th><th className="text-left p-3">Status</th><th className="text-right p-3">Total</th></tr>
               </thead>
               <tbody>
@@ -299,7 +299,7 @@ function Orders({ token }: { token: string }) {
                   <tr key={o.id} className="">
                     <td className="p-3 text-muted-foreground">{o.created_at?.slice(0, 10)}</td>
                     <td className="p-3 font-mono text-xs truncate max-w-[200px]">{o.user_id}</td>
-                    <td className="p-3"><span className="text-[10px] tracking-[0.18em] uppercase text-accent">{o.status ?? "—"}</span></td>
+                    <td className="p-3"><span className="k-mono k-dim">{o.status ?? "—"}</span></td>
                     <td className="p-3 text-right">{o.total_amount ?? o.total ?? o.amount ?? "—"}</td>
                   </tr>
                 ))}
@@ -321,7 +321,7 @@ function Members({ token }: { token: string }) {
       {loading ? <p className="text-sm text-muted-foreground">Loading…</p>
         : <div className="bg-foreground/[0.07] overflow-x-auto">
             <table className="w-full text-sm min-w-[640px]">
-              <thead className="bg-muted/30 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+              <thead className="k-mono bg-muted/30 k-dim">
                 <tr><th className="text-left p-3">Email</th><th className="text-left p-3">Name</th><th className="text-left p-3">Joined</th><th className="text-left p-3">Last seen</th></tr>
               </thead>
               <tbody>
@@ -435,12 +435,12 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
       />
       <div className="flex justify-end mb-4">
         <button onClick={() => setEditing(blank())}
-          className="px-4 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">+ New product</button>
+          className="k-mono px-4 py-2 bg-foreground text-background">+ New product</button>
       </div>
 
       <div className="bg-foreground/[0.07] overflow-x-auto">
         <table className="w-full text-sm min-w-[720px]">
-          <thead className="bg-muted/30 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+          <thead className="k-mono bg-muted/30 k-dim">
             <tr><th className="text-left p-3">Image</th><th className="text-left p-3">Series</th><th className="text-left p-3">Name</th><th className="text-right p-3">Price</th><th className="text-left p-3">Status</th><th className="p-3"></th></tr>
           </thead>
           <tbody>
@@ -450,7 +450,7 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
                 <td className="p-3">{p.series}</td>
                 <td className="p-3"><p>{p.name}</p><p className="text-[10px] text-muted-foreground">/{p.slug || "no-slug"}</p></td>
                 <td className="p-3 text-right">₦{Number(p.price_ngn).toLocaleString("en-NG")}</td>
-                <td className="p-3"><span className="text-[10px] tracking-[0.18em] uppercase text-accent">{p.status}</span></td>
+                <td className="p-3"><span className="k-mono k-dim">{p.status}</span></td>
                 <td className="p-3 text-right space-x-3">
                   <button onClick={() => setEditing({ ...blank(), ...p })} className="text-xs text-muted-foreground hover:text-foreground">Edit</button>
                   <button onClick={() => remove(p)} className="text-xs text-muted-foreground hover:text-destructive">Delete</button>
@@ -466,8 +466,8 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
           <div className="bg-background bg-foreground/[0.07] max-w-5xl mx-auto p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4 mb-7">
               <div>
-                <p className="text-[10px] tracking-[0.2em] uppercase text-accent mb-2">Catalogue product</p>
-                <h3 className="font-display text-3xl font-light">{editing.id ? "Edit product" : "New product"}</h3>
+                <p className="k-mono k-dim mb-2">Catalogue product</p>
+                <h3 className="k-lead">{editing.id ? "Edit product" : "New product"}</h3>
               </div>
               <button onClick={() => setEditing(null)} className="text-sm text-muted-foreground hover:text-foreground">✕</button>
             </div>
@@ -480,7 +480,7 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
               <Field label="Collection slug" value={editing.collection_slug ?? "forme"} onChange={(v) => setEditing({ ...editing, collection_slug: v })} />
               <Field label="Variant slug" value={editing.variant_slug ?? "forme-i"} onChange={(v) => setEditing({ ...editing, variant_slug: v })} />
               <div>
-                <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Category</label>
+                <label className="k-mono block k-dim mb-1">Category</label>
                 <select value={editing.category || "set"} onChange={(e) => setEditing({ ...editing, category: e.target.value })} className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm">
                   {["set", "outer", "shirt", "trouser", "knit", "object"].map((category) => <option key={category} value={category}>{category}</option>)}
                 </select>
@@ -493,17 +493,17 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
             </div>
 
             <div className="mt-4">
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Description</label>
+              <label className="k-mono block k-dim mb-1">Description</label>
               <textarea value={editing.description ?? ""} onChange={(e) => setEditing({ ...editing, description: e.target.value })} rows={4} className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm resize-y" />
             </div>
 
             <div className="mt-7  pt-6">
               <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
                 <div>
-                  <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Product images</p>
+                  <p className="k-mono k-dim">Product images</p>
                   <p className="text-xs text-muted-foreground mt-1">The first image is the cover. Dragging is not required: use the arrows to change the order.</p>
                 </div>
-                <label className="cursor-pointer px-4 py-2 border border-foreground text-[10px] tracking-[0.18em] uppercase hover:bg-foreground hover:text-background transition-colors">
+                <label className="k-mono cursor-pointer px-4 py-2 border border-foreground hover:bg-foreground hover:text-background transition-colors">
                   {uploading ? "Uploading…" : "+ Upload images"}
                   <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploading} onChange={(e) => { if (e.target.files) uploadFiles(e.target.files); e.currentTarget.value = ""; }} className="sr-only" />
                 </label>
@@ -516,7 +516,7 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
                     <div key={`${src}-${index}`} className="bg-foreground/[0.07] bg-muted/20 p-2">
                       <div className="relative aspect-[3/4] overflow-hidden bg-muted">
                         <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                        {index === 0 && <span className="absolute top-2 left-2 bg-accent text-accent-foreground px-2 py-1 text-[9px] tracking-[0.15em] uppercase">Cover</span>}
+                        {index === 0 && <span className="k-mono absolute top-2 left-2 bg-accent text-accent-foreground px-2 py-1">Cover</span>}
                       </div>
                       <div className="grid grid-cols-3 gap-1 mt-2">
                         <button disabled={index === 0} onClick={() => moveImage(index, -1)} className="bg-foreground/[0.07] py-1 text-xs disabled:opacity-25">←</button>
@@ -531,8 +531,8 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
 
             <div className="mt-7  pt-6">
               <div className="flex items-center justify-between mb-3">
-                <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Colourways</p>
-                <button onClick={() => setEditing({ ...editing, colorways: [...(editing.colorways || []), { name: "", hex: "#777777" }] })} className="text-[10px] tracking-[0.18em] uppercase text-accent">+ Add colour</button>
+                <p className="k-mono k-dim">Colourways</p>
+                <button onClick={() => setEditing({ ...editing, colorways: [...(editing.colorways || []), { name: "", hex: "#777777" }] })} className="k-mono k-dim">+ Add colour</button>
               </div>
               <div className="space-y-2">
                 {(editing.colorways || []).map((colour: any, index: number) => (
@@ -547,7 +547,7 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
 
             <div className="mt-7 grid sm:grid-cols-3 gap-3  pt-6">
               <div>
-                <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Status</label>
+                <label className="k-mono block k-dim mb-1">Status</label>
                 <select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })} className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm">
                   <option value="draft">Draft</option>
                   <option value="live">Live</option>
@@ -559,8 +559,8 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
             </div>
 
             <div className="flex gap-3 justify-end mt-8  pt-5">
-              <button onClick={() => setEditing(null)} className="px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Cancel</button>
-              <button onClick={() => save(editing)} disabled={busy || uploading} className="px-5 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase disabled:opacity-50">{busy ? "Saving…" : "Save product"}</button>
+              <button onClick={() => setEditing(null)} className="k-mono px-4 py-2 k-dim">Cancel</button>
+              <button onClick={() => save(editing)} disabled={busy || uploading} className="k-mono px-5 py-2 bg-foreground text-background disabled:opacity-50">{busy ? "Saving…" : "Save product"}</button>
             </div>
           </div>
         </div>
@@ -572,7 +572,7 @@ function Products({ token, flash }: { token: string; flash: (m: string) => void 
 function Field({ label, value, onChange, type = "text" }: { label: string; value: string; onChange: (v: string) => void; type?: string }) {
   return (
     <div>
-      <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">{label}</label>
+      <label className="k-mono block k-dim mb-1">{label}</label>
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)}
         className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm" />
     </div>
@@ -665,7 +665,7 @@ function Inventory({ token, flash }: { token: string; flash: (m: string) => void
       <div className="flex justify-end mb-4">
         <button
           onClick={() => setEditing({ ...BLANK_ITEM, sort_order: rows.length + 1 })}
-          className="px-4 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase"
+          className="k-mono px-4 py-2 bg-foreground text-background"
         >
           + Add piece
         </button>
@@ -673,7 +673,7 @@ function Inventory({ token, flash }: { token: string; flash: (m: string) => void
 
       <div className="bg-foreground/[0.07] overflow-x-auto">
         <table className="w-full text-sm min-w-[700px]">
-          <thead className="bg-muted/30 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+          <thead className="k-mono bg-muted/30 k-dim">
             <tr>
               <th className="text-left p-3">N°</th>
               <th className="text-left p-3">Piece</th>
@@ -697,7 +697,7 @@ function Inventory({ token, flash }: { token: string; flash: (m: string) => void
                   {toRoman(r.available_units)}
                 </td>
                 <td className="p-3">
-                  <span className="text-[10px] tracking-[0.18em] uppercase text-accent">{r.status}</span>
+                  <span className="k-mono k-dim">{r.status}</span>
                 </td>
                 <td className="p-3 text-right space-x-3">
                   <button onClick={() => setEditing(r)} className="text-xs text-muted-foreground hover:text-foreground">Edit</button>
@@ -715,7 +715,7 @@ function Inventory({ token, flash }: { token: string; flash: (m: string) => void
       {editing && (
         <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur grid place-items-center p-4 overflow-y-auto">
           <div className="bg-background bg-foreground/[0.07] max-w-lg w-full p-6 my-auto">
-            <h3 className="font-display text-2xl font-light mb-6">{editing.id ? "Edit piece" : "Add piece"}</h3>
+            <h3 className="k-lead mb-6">{editing.id ? "Edit piece" : "Add piece"}</h3>
             <div className="space-y-3">
               <Field label="Collection name" value={editing.collection_name} onChange={(v) => setEditing({ ...editing, collection_name: v })} />
               <Field label="Collection slug" value={editing.collection_slug} onChange={(v) => setEditing({ ...editing, collection_slug: v })} />
@@ -729,7 +729,7 @@ function Inventory({ token, flash }: { token: string; flash: (m: string) => void
               </div>
               <Field label="Sort order" type="number" value={String(editing.sort_order)} onChange={(v) => setEditing({ ...editing, sort_order: v })} />
               <div>
-                <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Status</label>
+                <label className="k-mono block k-dim mb-1">Status</label>
                 <select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}
                   className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm">
                   <option value="active">active</option>
@@ -740,8 +740,8 @@ function Inventory({ token, flash }: { token: string; flash: (m: string) => void
               </div>
             </div>
             <div className="flex gap-3 justify-end mt-6">
-              <button onClick={() => setEditing(null)} className="px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Cancel</button>
-              <button onClick={() => save(editing)} className="px-5 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">Save</button>
+              <button onClick={() => setEditing(null)} className="k-mono px-4 py-2 k-dim">Cancel</button>
+              <button onClick={() => save(editing)} className="k-mono px-5 py-2 bg-foreground text-background">Save</button>
             </div>
           </div>
         </div>
@@ -829,7 +829,7 @@ function Pieces({ token, flash }: { token: string; flash: (m: string) => void })
         />
         <button
           onClick={() => setEditing({ ...BLANK_PIECE })}
-          className="px-4 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase whitespace-nowrap"
+          className="k-mono px-4 py-2 bg-foreground text-background whitespace-nowrap"
         >
           + New record
         </button>
@@ -837,7 +837,7 @@ function Pieces({ token, flash }: { token: string; flash: (m: string) => void })
 
       <div className="bg-foreground/[0.07] overflow-x-auto">
         <table className="w-full text-sm min-w-[640px]">
-          <thead className="bg-muted/30 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+          <thead className="k-mono bg-muted/30 k-dim">
             <tr>
               <th className="text-left p-3">Code</th>
               <th className="text-left p-3">Piece</th>
@@ -856,7 +856,7 @@ function Pieces({ token, flash }: { token: string; flash: (m: string) => void })
                 <td className="p-3 text-muted-foreground">{p.edition_number || "—"}</td>
                 <td className="p-3">
                   <span className={cn(
-                    "text-[10px] tracking-[0.18em] uppercase",
+                    "k-mono",
                     p.user_id ? "text-emerald-400" : "text-muted-foreground",
                   )}>
                     {p.user_id ? "Claimed" : "Unclaimed"}
@@ -880,7 +880,7 @@ function Pieces({ token, flash }: { token: string; flash: (m: string) => void })
       {editing && (
         <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur grid place-items-center p-4 overflow-y-auto">
           <div className="bg-background bg-foreground/[0.07] max-w-2xl w-full p-6 my-6">
-            <h3 className="font-display text-2xl font-light mb-6">
+            <h3 className="k-lead mb-6">
               {editing.id ? `Edit — ${editing.code || "piece"}` : "New member piece record"}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1">
@@ -893,8 +893,8 @@ function Pieces({ token, flash }: { token: string; flash: (m: string) => void })
               ))}
             </div>
             <div className="flex gap-3 justify-end mt-6 pt-4 ">
-              <button onClick={() => setEditing(null)} className="px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Cancel</button>
-              <button onClick={() => save(editing)} className="px-5 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">Save record</button>
+              <button onClick={() => setEditing(null)} className="k-mono px-4 py-2 k-dim">Cancel</button>
+              <button onClick={() => save(editing)} className="k-mono px-5 py-2 bg-foreground text-background">Save record</button>
             </div>
           </div>
         </div>
@@ -923,7 +923,7 @@ function Revenue({ token }: { token: string }) {
         <Stat label="Confirmed Paid" value={fmt(paidTotal)} />
         <Stat label="Orders" value={s ? String(s.orders) : "—"} />
       </div>
-      <p className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-4">Note</p>
+      <p className="k-mono k-dim mb-4">Note</p>
       <p className="text-sm text-muted-foreground max-w-2xl">Revenue is summed from <code className="text-foreground">orders.total_amount</code> when present, falling back to <code className="text-foreground">total</code> or <code className="text-foreground">amount</code>. Wire to a payments provider to graduate this from indicative to authoritative.</p>
     </div>
   );
@@ -954,13 +954,13 @@ function Settings({ token, flash, onSignOut }: { token: string; flash: (m: strin
       <Header eyebrow="Admin" title={<>House <em>settings</em></>} />
       <div className="space-y-px bg-border">
         <div className="bg-background p-6">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-3">Session</p>
-          <button onClick={onSignOut} className="px-4 py-2 bg-foreground/[0.07] text-[11px] tracking-[0.2em] uppercase hover:border-accent hover:text-accent">Sign out</button>
+          <p className="k-mono k-dim mb-3">Session</p>
+          <button onClick={onSignOut} className="k-mono px-4 py-2 bg-foreground/[0.07] hover:border-accent hover:text-accent">Sign out</button>
         </div>
         <div className="bg-background p-6">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-accent mb-3">Danger Zone</p>
+          <p className="k-mono k-dim mb-3">Danger Zone</p>
           <p className="text-sm text-muted-foreground mb-4 max-w-xl">Export every order, product, and member record as a single JSON file. RLS is bypassed via the service role — handle the file accordingly.</p>
-          <button disabled={busy} onClick={doExport} className="px-5 py-2.5 border border-destructive text-destructive text-[11px] tracking-[0.2em] uppercase hover:bg-destructive hover:text-destructive-foreground transition-colors disabled:opacity-50">
+          <button disabled={busy} onClick={doExport} className="k-btn k-btn-soft disabled:opacity-50">
             {busy ? "Exporting…" : "Export all database data →"}
           </button>
         </div>
@@ -1019,7 +1019,7 @@ function SiteContent({ token, flash }: { token: string; flash: (m: string) => vo
 
       <div className="grid lg:grid-cols-[220px_1fr] gap-6">
         <aside className="space-y-1">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-muted-foreground mb-2 px-2">Collections</p>
+          <p className="k-mono k-dim mb-2 px-2">Collections</p>
           {COLLECTIONS.map((c) => {
             const key = `collection.${c.slug}`;
             const overridden = !!content[key];
@@ -1041,7 +1041,7 @@ function SiteContent({ token, flash }: { token: string; flash: (m: string) => vo
 
         <div className="space-y-4">
           <div>
-            <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Dates / season</label>
+            <label className="k-mono block k-dim mb-1">Dates / season</label>
             <input
               value={draft.dates}
               onChange={(e) => setDraft({ ...draft, dates: e.target.value })}
@@ -1050,7 +1050,7 @@ function SiteContent({ token, flash }: { token: string; flash: (m: string) => vo
             />
           </div>
           <div>
-            <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Intro (Why {activeKey.split(".")[1]})</label>
+            <label className="k-mono block k-dim mb-1">Intro (Why {activeKey.split(".")[1]})</label>
             <textarea
               value={draft.intro}
               onChange={(e) => setDraft({ ...draft, intro: e.target.value })}
@@ -1059,7 +1059,7 @@ function SiteContent({ token, flash }: { token: string; flash: (m: string) => vo
             />
           </div>
           <div>
-            <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Materials</label>
+            <label className="k-mono block k-dim mb-1">Materials</label>
             <textarea
               value={draft.materials}
               onChange={(e) => setDraft({ ...draft, materials: e.target.value })}
@@ -1068,7 +1068,7 @@ function SiteContent({ token, flash }: { token: string; flash: (m: string) => vo
             />
           </div>
           <div>
-            <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Construction</label>
+            <label className="k-mono block k-dim mb-1">Construction</label>
             <textarea
               value={draft.construction}
               onChange={(e) => setDraft({ ...draft, construction: e.target.value })}
@@ -1079,12 +1079,12 @@ function SiteContent({ token, flash }: { token: string; flash: (m: string) => vo
           <div className="flex justify-end gap-3 pt-2">
             <button
               onClick={() => setDraft({ ...DEFAULT_EDITORIAL })}
-              className="px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-muted-foreground"
+              className="k-mono px-4 py-2 k-dim"
             >Clear</button>
             <button
               onClick={save}
               disabled={busy}
-              className="px-5 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase disabled:opacity-50"
+              className="k-mono px-5 py-2 bg-foreground text-background disabled:opacity-50"
             >{busy ? "Saving…" : "Save & publish"}</button>
           </div>
         </div>
@@ -1133,12 +1133,12 @@ function Announcements({ token, flash }: { token: string; flash: (m: string) => 
     <div>
       <Header eyebrow="Notices" title={<>Member <em>announcements</em></>} sub="Each published notice triggers a notification dot on the member dashboard. Use sparingly." />
       <div className="flex justify-end mb-4">
-        <button onClick={() => setEditing({ ...BLANK_ANN })} className="px-4 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">+ New notice</button>
+        <button onClick={() => setEditing({ ...BLANK_ANN })} className="k-mono px-4 py-2 bg-foreground text-background">+ New notice</button>
       </div>
 
       <div className="bg-foreground/[0.07] overflow-x-auto">
         <table className="w-full text-sm min-w-[640px]">
-          <thead className="bg-muted/30 text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+          <thead className="k-mono bg-muted/30 k-dim">
             <tr>
               <th className="text-left p-3">Title</th>
               <th className="text-left p-3">Audience</th>
@@ -1151,7 +1151,7 @@ function Announcements({ token, flash }: { token: string; flash: (m: string) => 
             {rows.map((a) => (
               <tr key={a.id} className="">
                 <td className="p-3">{a.title}</td>
-                <td className="p-3"><span className="text-[10px] tracking-[0.18em] uppercase text-accent">{a.audience}</span></td>
+                <td className="p-3"><span className="k-mono k-dim">{a.audience}</span></td>
                 <td className="p-3 text-muted-foreground">{a.published_at?.slice(0, 10) ?? "—"}</td>
                 <td className="p-3 text-muted-foreground">{a.expires_at?.slice(0, 10) ?? "—"}</td>
                 <td className="p-3 text-right space-x-3">
@@ -1170,11 +1170,11 @@ function Announcements({ token, flash }: { token: string; flash: (m: string) => 
       {editing && (
         <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur grid place-items-center p-4 overflow-y-auto">
           <div className="bg-background bg-foreground/[0.07] max-w-lg w-full p-6 my-6">
-            <h3 className="font-display text-2xl font-light mb-6">{editing.id ? "Edit notice" : "New notice"}</h3>
+            <h3 className="k-lead mb-6">{editing.id ? "Edit notice" : "New notice"}</h3>
             <div className="space-y-3">
               <Field label="Title" value={editing.title} onChange={(v) => setEditing({ ...editing, title: v })} />
               <div>
-                <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Body</label>
+                <label className="k-mono block k-dim mb-1">Body</label>
                 <textarea
                   value={editing.body}
                   onChange={(e) => setEditing({ ...editing, body: e.target.value })}
@@ -1183,7 +1183,7 @@ function Announcements({ token, flash }: { token: string; flash: (m: string) => 
                 />
               </div>
               <div>
-                <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Audience</label>
+                <label className="k-mono block k-dim mb-1">Audience</label>
                 <select
                   value={editing.audience}
                   onChange={(e) => setEditing({ ...editing, audience: e.target.value })}
@@ -1196,7 +1196,7 @@ function Announcements({ token, flash }: { token: string; flash: (m: string) => 
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Publish at (blank = now)</label>
+                  <label className="k-mono block k-dim mb-1">Publish at (blank = now)</label>
                   <input
                     type="datetime-local"
                     value={editing.published_at?.slice(0, 16) ?? ""}
@@ -1205,7 +1205,7 @@ function Announcements({ token, flash }: { token: string; flash: (m: string) => 
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Expires (optional)</label>
+                  <label className="k-mono block k-dim mb-1">Expires (optional)</label>
                   <input
                     type="datetime-local"
                     value={editing.expires_at?.slice(0, 16) ?? ""}
@@ -1216,8 +1216,8 @@ function Announcements({ token, flash }: { token: string; flash: (m: string) => 
               </div>
             </div>
             <div className="flex gap-3 justify-end mt-6">
-              <button onClick={() => setEditing(null)} className="px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Cancel</button>
-              <button onClick={save} className="px-5 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">Publish</button>
+              <button onClick={() => setEditing(null)} className="k-mono px-4 py-2 k-dim">Cancel</button>
+              <button onClick={save} className="k-mono px-5 py-2 bg-foreground text-background">Publish</button>
             </div>
           </div>
         </div>
@@ -1273,7 +1273,7 @@ function Pricing({ token, flash }: { token: string; flash: (m: string) => void }
         {PRICING_KEYS.map((p) => (
           <div key={p.key} className="bg-background p-5 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 items-end">
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">{p.label}</label>
+              <label className="k-mono block k-dim mb-1">{p.label}</label>
               <input
                 type={p.type === "number" ? "number" : "text"}
                 value={values[p.key] ?? ""}
@@ -1286,7 +1286,7 @@ function Pricing({ token, flash }: { token: string; flash: (m: string) => void }
             <button
               onClick={() => save(p.key, p.type)}
               disabled={busy === p.key}
-              className="px-4 py-2 bg-foreground/[0.07] text-[11px] tracking-[0.2em] uppercase hover:border-accent hover:text-accent disabled:opacity-50"
+              className="k-mono px-4 py-2 bg-foreground/[0.07] hover:border-accent hover:text-accent disabled:opacity-50"
             >{busy === p.key ? "…" : "Save"}</button>
           </div>
         ))}
@@ -1374,7 +1374,7 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
       <div className="flex justify-end mb-4">
         <button
           onClick={() => setEditing({ ...BLANK_COLLECTION, paletteHex: BLANK_COLLECTION.paletteHex.join(", ") })}
-          className="px-4 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase"
+          className="k-mono px-4 py-2 bg-foreground text-background"
         >+ New collection</button>
       </div>
 
@@ -1383,7 +1383,7 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
           <div key={c.slug} className="bg-foreground/[0.07] bg-muted/10 p-4 flex flex-col">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[10px] tracking-[0.25em] uppercase text-accent">N° {c.numeral} — {c.status}</p>
+                <p className="k-mono k-dim">N° {c.numeral} — {c.status}</p>
                 <h3 className="font-display text-xl truncate">{c.name}</h3>
                 <p className="text-[11px] text-muted-foreground mt-1 font-mono">/{c.slug}</p>
               </div>
@@ -1397,11 +1397,11 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
             <div className="flex gap-3 mt-4 pt-3 ">
               <button
                 onClick={() => setEditing({ ...c, paletteHex: c.paletteHex.join(", ") })}
-                className="text-[11px] tracking-[0.18em] uppercase text-muted-foreground hover:text-foreground"
+                className="k-mono text-muted-foreground hover:text-foreground"
               >Edit</button>
               <button
                 onClick={() => remove(c.slug)}
-                className="text-[11px] tracking-[0.18em] uppercase text-muted-foreground hover:text-destructive ml-auto"
+                className="k-mono text-muted-foreground hover:text-destructive ml-auto"
               >Remove</button>
             </div>
           </div>
@@ -1411,7 +1411,7 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
       {editing && (
         <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur grid place-items-center p-3 sm:p-4 overflow-y-auto">
           <div className="bg-background bg-foreground/[0.07] max-w-2xl w-full p-5 sm:p-6 my-4">
-            <h3 className="font-display text-xl sm:text-2xl font-light mb-5">{editing.id ? "Edit collection" : "New collection"}</h3>
+            <h3 className="k-lead text-xl mb-5">{editing.id ? "Edit collection" : "New collection"}</h3>
             <div className="space-y-3 max-h-[65vh] overflow-y-auto pr-1">
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Slug (e.g. forme)" value={editing.slug} onChange={(v) => setEditing({ ...editing, slug: v })} />
@@ -1422,7 +1422,7 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
               <Field label="Cover image URL (optional)" value={editing.cover} onChange={(v) => setEditing({ ...editing, cover: v })} />
               <Field label="Palette hex codes (comma separated, 4 swatches)" value={editing.paletteHex} onChange={(v) => setEditing({ ...editing, paletteHex: v })} />
               <div>
-                <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Status</label>
+                <label className="k-mono block k-dim mb-1">Status</label>
                 <select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}
                   className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm">
                   <option value="showing">Now showing</option>
@@ -1432,12 +1432,12 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
                 </select>
               </div>
               <div className=" pt-3 mt-3">
-                <p className="text-[11px] tracking-[0.2em] uppercase text-accent mb-3">Editorial</p>
+                <p className="k-mono k-dim mb-3">Editorial</p>
                 <Field label="Dates / season" value={editing.defaultEditorial.dates}
                   onChange={(v) => setEditing({ ...editing, defaultEditorial: { ...editing.defaultEditorial, dates: v } })} />
                 {(["intro", "materials", "construction"] as const).map((k) => (
                   <div key={k} className="mt-3">
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">{k}</label>
+                    <label className="k-mono block k-dim mb-1">{k}</label>
                     <textarea
                       value={editing.defaultEditorial[k] ?? ""}
                       onChange={(e) => setEditing({ ...editing, defaultEditorial: { ...editing.defaultEditorial, [k]: e.target.value } })}
@@ -1449,7 +1449,7 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
               </div>
               <div className=" pt-3 mt-3">
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-[11px] tracking-[0.2em] uppercase text-accent">Variants (sub-collections)</p>
+                  <p className="k-mono k-dim">Variants (sub-collections)</p>
                   <button
                     type="button"
                     onClick={() => {
@@ -1471,7 +1471,7 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
                         }],
                       });
                     }}
-                    className="text-[10px] tracking-[0.2em] uppercase bg-foreground/[0.07] px-2 py-1 hover:bg-muted/30"
+                    className="k-mono bg-foreground/[0.07] px-2 py-1 hover:bg-muted/30"
                   >+ Add variant</button>
                 </div>
                 <div className="space-y-3">
@@ -1488,14 +1488,14 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
                     return (
                       <div key={idx} className="bg-foreground/[0.07] bg-muted/10 p-3 space-y-2">
                         <div className="flex items-center justify-between">
-                          <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Variant {idx + 1}</p>
-                          <button type="button" onClick={remove} className="text-[10px] tracking-[0.18em] uppercase text-muted-foreground hover:text-destructive">Remove</button>
+                          <p className="k-mono k-dim">Variant {idx + 1}</p>
+                          <button type="button" onClick={remove} className="k-mono text-muted-foreground hover:text-destructive">Remove</button>
                         </div>
                         <div className="grid grid-cols-3 gap-2">
                           <Field label="Slug" value={v.slug ?? ""} onChange={(x) => update({ slug: x })} />
                           <Field label="Numeral" value={v.numeral ?? ""} onChange={(x) => update({ numeral: x })} />
                           <div>
-                            <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Status</label>
+                            <label className="k-mono block k-dim mb-1">Status</label>
                             <select value={v.status ?? "atelier"} onChange={(e) => update({ status: e.target.value })}
                               className="w-full px-2 py-2 bg-background bg-foreground/[0.07] text-xs">
                               <option value="showing">Showing</option>
@@ -1509,12 +1509,12 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
                         <Field label="Cover image URL" value={v.cover ?? ""} onChange={(x) => update({ cover: x })} />
                         <Field label="Dates / season" value={v.dates ?? ""} onChange={(x) => update({ dates: x })} />
                         <div>
-                          <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Story</label>
+                          <label className="k-mono block k-dim mb-1">Story</label>
                           <textarea value={v.story ?? ""} onChange={(e) => update({ story: e.target.value })} rows={3}
                             className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm leading-relaxed" />
                         </div>
                         <div>
-                          <label className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1">Materials</label>
+                          <label className="k-mono block k-dim mb-1">Materials</label>
                           <textarea value={v.materials ?? ""} onChange={(e) => update({ materials: e.target.value })} rows={2}
                             className="w-full px-3 py-2 bg-background bg-foreground/[0.07] text-sm leading-relaxed" />
                         </div>
@@ -1533,8 +1533,8 @@ function CollectionsAdmin({ token, flash }: { token: string; flash: (m: string) 
               </div>
             </div>
             <div className="flex gap-3 justify-end mt-5 pt-4 ">
-              <button onClick={() => setEditing(null)} className="px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Cancel</button>
-              <button onClick={() => save(editing)} disabled={busy} className="px-5 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase disabled:opacity-50">
+              <button onClick={() => setEditing(null)} className="k-mono px-4 py-2 k-dim">Cancel</button>
+              <button onClick={() => save(editing)} disabled={busy} className="k-mono px-5 py-2 bg-foreground text-background disabled:opacity-50">
                 {busy ? "Saving…" : "Save & publish"}
               </button>
             </div>
@@ -1588,7 +1588,7 @@ function JournalAdmin({ token, flash }: { token: string; flash: (m: string) => v
       <Header eyebrow="Editorial · Journal" title={<>The <em>Blog</em></>} sub="Write essays, drop notes, atelier dispatches. Markdown supported. This is the site's blog." />
       <div className="flex justify-between items-center mb-5">
         <p className="text-xs text-muted-foreground">{posts.length} post(s)</p>
-        <button onClick={() => setEditing(blank())} className="px-4 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">+ New post</button>
+        <button onClick={() => setEditing(blank())} className="k-mono px-4 py-2 bg-foreground text-background">+ New post</button>
       </div>
       <div className="bg-foreground/[0.07] space-y-2">
         {posts.length === 0 && <p className="p-6 text-sm text-muted-foreground">No posts yet.</p>}
@@ -1598,8 +1598,8 @@ function JournalAdmin({ token, flash }: { token: string; flash: (m: string) => v
               <p className="font-display text-base truncate">{p.title} <span className="text-xs text-muted-foreground">/{p.slug}</span></p>
               <p className="text-xs text-muted-foreground">{p.category} · {p.published ? "Published" : "Draft"}{p.published_at ? ` · ${p.published_at.slice(0,10)}` : ""}</p>
             </div>
-            <button onClick={() => setEditing(p)} className="text-[10px] tracking-[0.2em] uppercase text-accent">Edit</button>
-            <button onClick={async () => { if (confirm(`Delete "${p.title}"?`)) { await del({ data: { token, id: p.id } }); load(); } }} className="text-[10px] tracking-[0.2em] uppercase text-destructive">Delete</button>
+            <button onClick={() => setEditing(p)} className="k-mono k-dim">Edit</button>
+            <button onClick={async () => { if (confirm(`Delete "${p.title}"?`)) { await del({ data: { token, id: p.id } }); load(); } }} className="k-mono text-destructive">Delete</button>
           </div>
         ))}
       </div>
@@ -1608,7 +1608,7 @@ function JournalAdmin({ token, flash }: { token: string; flash: (m: string) => v
         <div className="fixed inset-0 z-50 bg-background/95 overflow-y-auto p-4 md:p-8">
           <div className="max-w-3xl mx-auto bg-background bg-foreground/[0.07] p-6 space-y-4">
             <div className="flex justify-between items-center">
-              <h3 className="font-display text-2xl">{editing.id ? "Edit post" : "New post"}</h3>
+              <h3 className="k-lead">{editing.id ? "Edit post" : "New post"}</h3>
               <button onClick={() => setEditing(null)} className="text-xs text-muted-foreground">✕</button>
             </div>
             <div className="grid md:grid-cols-2 gap-3">
@@ -1618,17 +1618,17 @@ function JournalAdmin({ token, flash }: { token: string; flash: (m: string) => v
               <Field label="Author" value={editing.author ?? "KORE"} onChange={(v) => setEditing({ ...editing, author: v })} />
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Excerpt</label>
+              <label className="k-mono k-dim">Excerpt</label>
               <textarea value={editing.excerpt ?? ""} onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })} rows={2} className="w-full bg-muted/40 bg-foreground/[0.07] px-3 py-2 text-sm" />
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Cover image</label>
+              <label className="k-mono k-dim">Cover image</label>
               {editing.cover_url && <img src={editing.cover_url} alt="" className="w-full max-h-48 object-cover mb-2" />}
               <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) onUploadCover(f); }} className="text-xs" />
               <input value={editing.cover_url ?? ""} onChange={(e) => setEditing({ ...editing, cover_url: e.target.value })} placeholder="…or paste a URL" className="w-full bg-muted/40 bg-foreground/[0.07] px-3 py-2 text-xs mt-1" />
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Body (Markdown)</label>
+              <label className="k-mono k-dim">Body (Markdown)</label>
               <MarkdownEditor value={editing.body_md ?? ""} onChange={(v) => setEditing({ ...editing, body_md: v })} rows={18} />
             </div>
             <label className="flex items-center gap-2 text-sm">
@@ -1636,8 +1636,8 @@ function JournalAdmin({ token, flash }: { token: string; flash: (m: string) => v
               Published (visible on /journal)
             </label>
             <div className="flex justify-end gap-3 pt-3 ">
-              <button onClick={() => setEditing(null)} className="px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">Cancel</button>
-              <button onClick={save} disabled={busy} className="px-5 py-2 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase disabled:opacity-50">{busy ? "Saving…" : "Save"}</button>
+              <button onClick={() => setEditing(null)} className="k-mono px-4 py-2 k-dim">Cancel</button>
+              <button onClick={save} disabled={busy} className="k-mono px-5 py-2 bg-foreground text-background disabled:opacity-50">{busy ? "Saving…" : "Save"}</button>
             </div>
           </div>
         </div>

@@ -1,204 +1,201 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useCartCount } from "@/lib/cart-store";
-import { supabase } from "@/integrations/kore-supabase/client";
-import { piecesForVariant } from "@/lib/collections";
-import { ThemeSwitch } from "./theme-switch";
+import { DEFAULT_COLLECTIONS } from "@/lib/collections";
+import { usePageText } from "@/lib/cms/page-content";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { Arrow, Logo } from "@/components/house/bits";
+import { ThemePanelBody, ThemeSwitch } from "./theme-switch";
 
-const NAV = [
-  { to: "/collection", label: "Collection" },
-  { to: "/inventory", label: "Inventory" },
-  { to: "/system", label: "System" },
-  { to: "/manifesto", label: "Manifesto" },
-  { to: "/journal", label: "Journal" },
-  { to: "/atelier", label: "Atelier" },
-  { to: "/membership", label: "Membership" },
+type Item = { label: string; note: string; to: string; params?: Record<string, string> };
+
+const STATUS_NOTE = { showing: "Now showing", next: "Next chapter", atelier: "In the atelier", archived: "Archive" } as const;
+
+const MENUS: { label: string; items: Item[] }[] = [
+  {
+    label: "Collections",
+    items: [
+      ...DEFAULT_COLLECTIONS.map((c) => ({ label: c.name, note: STATUS_NOTE[c.status], to: "/collection/$slug", params: { slug: c.slug } })),
+      { label: "All collections", note: "The full gallery", to: "/collection" },
+    ],
+  },
+  {
+    label: "The house",
+    items: [
+      { label: "Manifesto", note: "Five principles", to: "/manifesto" },
+      { label: "The system", note: "How the pieces work together", to: "/system" },
+      { label: "Atelier", note: "Where KORE is made", to: "/atelier" },
+      { label: "Contact", note: "Reach a person", to: "/contact" },
+    ],
+  },
+  {
+    label: "Members",
+    items: [
+      { label: "Membership", note: "The KORE circles", to: "/membership" },
+      { label: "My space", note: "Pieces, orders, measurements", to: "/dashboard" },
+      { label: "Bag", note: "What you have chosen", to: "/cart" },
+    ],
+  },
+];
+
+const LINKS = [
+  { label: "Journal", to: "/journal" },
+  { label: "Inventory", to: "/inventory" },
 ] as const;
 
-const FALLBACK_FORME_COUNT = piecesForVariant("forme", "forme-i").length;
-
-function toRoman(num: number): string {
-  if (num <= 0) return "—";
-  const vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
-  const syms = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"];
-  let result = "";
-  for (let i = 0; i < vals.length; i++) {
-    while (num >= vals[i]) { result += syms[i]; num -= vals[i]; }
-  }
-  return result;
+function Chevron() {
+  return <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" aria-hidden className="k-chev"><path d="m3 5 4 4 4-4" /></svg>;
 }
 
-function useInventoryCount() {
-  const [count, setCount] = useState<number>(FALLBACK_FORME_COUNT);
-  const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+export function Announcement() {
+  const text = usePageText("home", "bar.text", "FORMME I, the first KORE collection:");
+  const cta = usePageText("home", "bar.cta", "See the release");
+  const [shut, setShut] = useState(false);
+  useEffect(() => { try { setShut(sessionStorage.getItem("kore.bar") === "shut"); } catch { /* private mode */ } }, []);
+  if (shut) return null;
+  return (
+    <div className="k-bar k-mono">
+      <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }}>
+        <span>{text}</span> <b>{cta}</b>
+      </Link>
+      <button
+        type="button"
+        aria-label="Close announcement"
+        onClick={() => { setShut(true); try { sessionStorage.setItem("kore.bar", "shut"); } catch { /* private mode */ } }}
+      >
+        <svg viewBox="0 0 16 16" width="16" height="16" stroke="currentColor" aria-hidden><path d="m3 3 10 10M13 3 3 13" /></svg>
+      </button>
+    </div>
+  );
+}
 
-  const fetch = async () => {
-    const { data, error } = await supabase.from("inventory").select("total_units,sold_units,booked_units");
-    if (error) return;
-    if (!data) return;
-    if (data.length === 0) { setCount(FALLBACK_FORME_COUNT); return; }
-    const total = data.reduce(
-      (s: number, r: any) =>
-        s + Math.max(0, (r.total_units ?? 0) - (r.sold_units ?? 0) - (r.booked_units ?? 0)),
-      0,
-    );
-    setCount(total);
+/** The header takes the colour of whichever section is beneath it. */
+function useTone(path: string) {
+  const [tone, setTone] = useState<{ tone: string; top: boolean }>({ tone: "paper", top: true });
+  useEffect(() => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      let tone = "paper";
+      let top = false;
+      for (const s of document.querySelectorAll<HTMLElement>("[data-tone]")) {
+        const r = s.getBoundingClientRect();
+        if (r.top <= 62 && r.bottom > 30) { tone = s.dataset.tone!; top = s.hasAttribute("data-first") && r.top > -60; }
+      }
+      setTone((p) => (p.tone === tone && p.top === top ? p : { tone, top }));
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
+    read();
+    const late = setTimeout(read, 300);
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
+    return () => { clearTimeout(late); cancelAnimationFrame(raf); removeEventListener("scroll", ask); removeEventListener("resize", ask); };
+  }, [path]);
+  return tone;
+}
+
+export function SiteHeader({ initialTone = "paper" }: { initialTone?: "paper" | "brand" }) {
+  const { user } = useAuth();
+  const cart = useCartCount();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const live = useTone(path);
+  const [mounted, setMounted] = useState(false);
+  const [menu, setMenu] = useState<number | null>(null);
+  const [drawer, setDrawer] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => setMounted(true), []);
+  useEffect(() => { setMenu(null); setDrawer(false); }, [path]);
+  useEffect(() => {
+    document.documentElement.style.overflow = drawer ? "hidden" : "";
+    return () => { document.documentElement.style.overflow = ""; };
+  }, [drawer]);
+  useEffect(() => {
+    if (menu === null && !drawer) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setMenu(null); setDrawer(false); } };
+    const away = (e: PointerEvent) => { if (!navRef.current?.contains(e.target as Node)) setMenu(null); };
+    addEventListener("keydown", esc);
+    addEventListener("pointerdown", away);
+    return () => { removeEventListener("keydown", esc); removeEventListener("pointerdown", away); };
+  }, [menu, drawer]);
+
+  const tone = drawer ? "paper" : mounted ? live.tone : initialTone;
+  const clear = !drawer && (mounted ? live.top : true);
+
+  // Mouse opens on hover; touch and keyboard use the click.
+  const hover = (i: number | null) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(closeTimer.current);
+    if (i === null) closeTimer.current = setTimeout(() => setMenu(null), 160);
+    else setMenu(i);
   };
 
-  useEffect(() => {
-    fetch();
-    const ch = supabase
-      .channel("inventory-header")
-      .on("postgres_changes", { event: "*", schema: "public", table: "inventory" }, fetch)
-      .subscribe();
-    channelRef.current = ch;
-    return () => { ch.unsubscribe(); };
-  }, []);
-
-  return count;
-}
-
-export function SiteHeader() {
-  const { user } = useAuth();
-  const [open, setOpen] = useState(false);
-  const cartCount = useCartCount();
-  const inventoryCount = useInventoryCount();
-  const romanCount = toRoman(inventoryCount);
-
   return (
-    <header className="fixed inset-x-0 top-0 z-40 backdrop-blur-md bg-background/75">
-      <div className="mx-auto max-w-[1600px] px-3 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-2 sm:gap-6 min-w-0">
-        <Link to="/" className="font-display text-base sm:text-xl tracking-[0.18em] sm:tracking-[0.3em] uppercase shrink-0">
-          KORE
-        </Link>
+    <header className="k-header" data-open={drawer || undefined} data-t={tone} data-clear={clear || undefined}>
+      <div className="k-wrap k-header-in">
+        <Link to="/" aria-label="KORE home" className="k-logo-link"><Logo /></Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm">
-          {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className="relative text-foreground/70 hover:text-foreground transition-colors"
-              activeProps={{ className: "text-foreground" }}
-            >
-              {n.label}
-            </Link>
+        <nav ref={navRef} aria-label="Main" className="k-nav">
+          {MENUS.map((m, i) => (
+            <div key={m.label} className="k-nav-item" onPointerEnter={hover(i)} onPointerLeave={hover(null)}>
+              <button type="button" aria-expanded={menu === i} onClick={(e) => { if (e.detail === 0 || menu !== i) setMenu(menu === i ? null : i); }}>
+                {m.label}<Chevron />
+              </button>
+              {menu === i && (
+                <div className="k-menu">
+                  {m.items.map((it) => (
+                    <Link key={it.label} to={it.to as any} params={it.params as any} onClick={() => setMenu(null)}>
+                      <span>{it.label}</span><small>{it.note}</small>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
+          {LINKS.map((l) => <Link key={l.to} to={l.to} className="k-nav-link">{l.label}</Link>)}
         </nav>
 
-        <div className="flex items-center justify-end gap-2 sm:gap-3 min-w-0">
-          {/* Live inventory chip — desktop only. On mobile this lives inside the menu drawer. */}
-          <Link
-            to="/inventory"
-            aria-label={`${inventoryCount} pieces remaining in Forme`}
-            className="hidden md:inline-flex shrink-0 items-center gap-1 px-2 py-1 bg-accent/10 hover:bg-accent/15 transition-colors leading-none"
-          >
-            <span className="text-[8px] tracking-[0.16em] uppercase text-muted-foreground">Forme</span>
-            <span className="font-mono text-[10px] tracking-[0.08em] text-accent whitespace-nowrap">N° I · {romanCount}</span>
-          </Link>
-          <div className="hidden sm:block"><ThemeSwitch /></div>
-          <Link
-            to={user ? "/dashboard" : "/login"}
-            className="inline text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.18em] text-foreground/70 hover:text-foreground whitespace-nowrap"
-          >
-            {user ? "Space" : "Enter"}
-          </Link>
-          <Link
-            to="/cart"
-            className="text-xs uppercase tracking-[0.18em] text-foreground/70 hover:text-foreground tabular-nums"
-          >
-            Bag{cartCount > 0 ? ` (${cartCount})` : ""}
-          </Link>
-          <button
-            className="md:hidden text-xs uppercase tracking-[0.18em]"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
-          >
-            {open ? "Close" : "Menu"}
+        <div className="k-header-end">
+          <ThemeSwitch className="k-header-icon" />
+          <Link to={(user ? "/dashboard" : "/login") as any} className="k-signin">{user ? "My space" : "Sign in"}</Link>
+          {cart > 0
+            ? <Link to="/cart" className="k-btn k-btn-s k-btn-tint">Bag ({cart})</Link>
+            : <Link to="/contact" className="k-btn k-btn-s k-btn-tint k-hide-s">Contact</Link>}
+          <Link to="/collection" className="k-btn k-btn-s k-btn-solid k-hide-s">View collection <Arrow /></Link>
+          <button type="button" className="k-burger" aria-expanded={drawer} aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer((v) => !v)}>
+            <svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" aria-hidden>
+              {drawer ? <path d="m4 4 12 12M16 4 4 16" /> : <path d="M2 5h16M2 10h16M2 15h16" />}
+            </svg>
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="md:hidden bg-background overflow-hidden"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="px-6 py-6 flex flex-col gap-4">
-              {NAV.map((n, i) => (
-                <motion.div
-                  key={n.to}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.04 + 0.08, duration: 0.3 }}
-                >
-                  <Link
-                    to={n.to}
-                    onClick={() => setOpen(false)}
-                    className="text-lg font-display"
-                  >
-                    {n.label}
-                  </Link>
-                </motion.div>
-              ))}
-
-              <motion.div
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: NAV.length * 0.04 + 0.08, duration: 0.3 }}
-              >
-                <Link
-                  to="/subscription"
-                  onClick={() => setOpen(false)}
-                  className="text-lg font-display text-muted-foreground"
-                >
-                  Subscribe
-                </Link>
-              </motion.div>
-
-              {/* Live inventory line — opposite My Space, mobile only */}
-              <motion.div
-                className="flex items-center justify-between pt-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.35, duration: 0.3 }}
-              >
-                <Link
-                  to={user ? "/dashboard" : "/login"}
-                  onClick={() => setOpen(false)}
-                  className="text-lg font-display text-accent"
-                >
-                  {user ? "My Space →" : "Enter →"}
-                </Link>
-                <Link
-                  to="/inventory"
-                  onClick={() => setOpen(false)}
-                  aria-label={`${inventoryCount} pieces remaining in Forme`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-accent/10 leading-none"
-                >
-                  <span className="text-[9px] tracking-[0.18em] uppercase text-muted-foreground">Forme</span>
-                  <span className="font-mono text-[11px] tracking-[0.1em] text-accent whitespace-nowrap">N° I · {romanCount}</span>
-                </Link>
-              </motion.div>
-
-              <motion.div
-                className="pt-6 mt-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.3 }}
-              >
-                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">Theme</p>
-                <ThemeSwitch />
-              </motion.div>
+      {drawer && (
+        <div className="k-drawer">
+          <div className="k-wrap">
+            {MENUS.map((m) => (
+              <section key={m.label}>
+                <p className="k-mono k-dim">[{m.label}]</p>
+                {m.items.map((it) => (
+                  <Link key={it.label} to={it.to as any} params={it.params as any} onClick={() => setDrawer(false)}>{it.label}</Link>
+                ))}
+              </section>
+            ))}
+            <section>
+              <p className="k-mono k-dim">[More]</p>
+              {LINKS.map((l) => <Link key={l.to} to={l.to} onClick={() => setDrawer(false)}>{l.label}</Link>)}
+              <a href={whatsappUrl()} target="_blank" rel="noreferrer">WhatsApp</a>
+            </section>
+            <ThemePanelBody />
+            <div className="k-row k-drawer-cta">
+              <Link to={(user ? "/dashboard" : "/login") as any} className="k-btn k-btn-soft">{user ? "My space" : "Sign in"}</Link>
+              <Link to="/collection" className="k-btn k-btn-ink">View collection <Arrow /></Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

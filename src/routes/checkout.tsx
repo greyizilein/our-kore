@@ -14,7 +14,7 @@ export const Route = createFileRoute("/checkout")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Checkout — KORE" },
+      { title: "Checkout | KORE" },
       { name: "description", content: "Quiet, considered checkout." },
     ],
   }),
@@ -45,10 +45,10 @@ function Page() {
     return (
       <SiteShell>
         <section className="pt-32 max-w-2xl mx-auto px-6 text-center min-h-[60vh]">
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-4">Checkout</p>
-          <h1 className="font-display text-4xl mb-6">Your bag is empty</h1>
-          <Link to="/collection" className="inline-block px-8 py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase">
-            Browse collection →
+          <p className="k-mono k-dim mb-4">Checkout</p>
+          <h1 className="k-h3 mb-6">Your bag is empty</h1>
+          <Link to="/collection" className="k-btn k-btn-ink">
+            Browse collection
           </Link>
         </section>
       </SiteShell>
@@ -94,10 +94,10 @@ function Page() {
 
   return (
     <SiteShell>
-      <section className="pt-28 px-6 lg:px-10 max-w-[1400px] mx-auto pb-32 min-h-screen">
+      <section className="k-wrap k-top pb-32 min-h-[70vh]">
         <div className="mb-12">
-          <p className="text-xs tracking-[0.25em] uppercase text-accent mb-2">Checkout</p>
-          <h1 className="font-display text-5xl font-light">Almost <em>yours</em>.</h1>
+          <p className="k-mono k-dim mb-2">Checkout</p>
+          <h1 className="k-h3">Almost yours</h1>
         </div>
 
         {err && (
@@ -183,10 +183,10 @@ function Page() {
               <motion.button
                 type="submit"
                 disabled={placing || !agreed}
-                className="px-12 py-5 bg-accent text-paper text-sm tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
+                className="k-btn k-btn-ink disabled:opacity-50"
                 whileTap={{ scale: 0.97 }}
               >
-                {placing ? "Opening Paystack…" : `Pay ${formatPrice(total, currency)} →`}
+                {placing ? "Opening Paystack…" : `Pay ${formatPrice(total, currency)}`}
               </motion.button>
               <WhatsAppHandoffButton
                 context={`Checkout question — bag total ${formatPrice(total, currency)}, ${enriched.length} item(s)`}
@@ -196,7 +196,7 @@ function Page() {
           </form>
 
           <aside className="lg:sticky lg:top-28 self-start bg-foreground/[0.06] p-8 space-y-6">
-            <h2 className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Your bag</h2>
+            <h2 className="k-mono k-dim">Your bag</h2>
             <ul className="space-y-3">
               {enriched.map((l) => (
                 <li key={`${l.slug}-${l.size}-${l.color}`} className="flex gap-4 py-4">
@@ -220,8 +220,8 @@ function Page() {
               <span>Total</span>
               <span className="tabular-nums">{formatPrice(total, currency)}</span>
             </div>
-            <Link to="/cart" className="block text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground">
-              ← Edit bag
+            <Link to="/cart" className="k-mono block text-center text-muted-foreground hover:text-foreground">
+              Edit bag
             </Link>
           </aside>
         </div>
@@ -233,16 +233,16 @@ function Page() {
 function Legend({ n, title }: { n: string; title: string }) {
   return (
     <legend className="flex items-baseline gap-4 mb-2">
-      <span className="font-display text-3xl text-accent">{n}</span>
-      <span className="font-display text-2xl">{title}</span>
+      <span className="k-lead text-accent">{n}</span>
+      <span className="k-lead">{title}</span>
     </legend>
   );
 }
 function Field({ name, label, type = "text", required, defaultValue }: { name: string; label: string; type?: string; required?: boolean; defaultValue?: string }) {
   return (
     <div className="space-y-2">
-      <label className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{label}{required && " *"}</label>
-      <input name={name} type={type} required={required} defaultValue={defaultValue} className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:ring-1 focus:ring-accent outline-none transition-colors duration-200" />
+      <label className="k-mono k-dim">{label}{required && " *"}</label>
+      <input name={name} type={type} required={required} defaultValue={defaultValue} className="k-field w-full transition-colors duration-200" />
     </div>
   );
 }

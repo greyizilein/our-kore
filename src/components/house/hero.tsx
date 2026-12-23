@@ -1,0 +1,169 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { usePageText } from "@/lib/cms/page-content";
+import { listJournalPosts } from "@/lib/journal.functions";
+import { ThemeSwitch } from "@/components/chrome/theme-switch";
+import { Arrow, CopyButton, motionAllowed } from "./bits";
+import * as I from "./icons";
+import { BASE_INDEX, searchHouse, type Entry, type Kind } from "./search-index";
+import { Room } from "./room";
+
+const TABS: { id: Kind | "all"; label: string; Icon: typeof I.All }[] = [
+  { id: "all", label: "Everything", Icon: I.All },
+  { id: "piece", label: "Pieces", Icon: I.OuterShirt },
+  { id: "collection", label: "Collections", Icon: I.Rack },
+  { id: "journal", label: "Journal", Icon: I.Book },
+  { id: "house", label: "House", Icon: I.House },
+  { id: "help", label: "Help", Icon: I.Mark },
+];
+
+const KIND_ICON = { piece: I.OuterShirt, collection: I.Rack, journal: I.Book, house: I.House, help: I.Mark };
+
+const EXAMPLES = ["Something light to wear open", "Relaxed trouser that ends at the ankle", "FORMME I in blue", "How do repairs work", "Who makes KORE"];
+
+/** Digits roll like a counter when the number changes. */
+function Rolling({ value }: { value: number }) {
+  return (
+    <span className="k-roll" aria-hidden>
+      {String(value).split("").map((d, i, a) => (
+        <span key={a.length - i}><i style={{ transform: `translateY(-${Number(d) * 10}%)` }}>{"0123456789".split("").map((n) => <b key={n}>{n}</b>)}</i></span>
+      ))}
+    </span>
+  );
+}
+
+export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
+  const title = usePageText("home", "top.title", "The wardrobe that thinks with you");
+  const sub = usePageText("home", "top.sub", "Intelligent casualwear, made to order and limited by design.");
+  const cta = usePageText("home", "top.cta", "View the collection");
+
+  const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState(EXAMPLES[0]);
+  const [touched, setTouched] = useState(false);
+  const [tab, setTab] = useState<Kind | "all">("all");
+  const [mode, setMode] = useState<"search" | "passport">("search");
+  const [code, setCode] = useState("");
+  const [index, setIndex] = useState<Entry[]>(BASE_INDEX);
+  const example = useRef(0);
+  const fetchPosts = useServerFn(listJournalPosts);
+
+  useEffect(() => {
+    fetchPosts({ data: {} })
+      .then(({ posts }) => setIndex([
+        ...BASE_INDEX,
+        ...posts.map((p): Entry => ({ title: p.title, kind: "journal", text: `${p.excerpt} ${p.category} ${(p.tags ?? []).join(" ")}`, to: "/journal/$slug", params: { slug: p.slug }, image: p.cover_url ?? undefined })),
+      ]))
+      .catch(() => { /* the box still searches everything else */ });
+  }, [fetchPosts]);
+
+  // A search from the footer, or a shared link.
+  useEffect(() => {
+    if (!q) return;
+    setTouched(true); setMode("search"); setTab("all"); setQuery(q);
+    document.getElementById("ask")?.scrollIntoView({ block: "center" });
+  }, [q]);
+
+  // Examples rotate until someone takes over.
+  useEffect(() => {
+    if (touched || !motionAllowed()) return;
+    const t = setInterval(() => {
+      example.current = (example.current + 1) % EXAMPLES.length;
+      setQuery(EXAMPLES[example.current]);
+    }, 5200);
+    return () => clearInterval(t);
+  }, [touched]);
+
+  const results = useMemo(() => searchHouse(index, query, tab), [index, query, tab]);
+  const take = () => { if (!touched) setTouched(true); };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    take();
+    if (mode === "passport") {
+      if (code.trim()) navigate({ to: "/p/$token", params: { token: code.trim() } });
+      return;
+    }
+    const r = results[0];
+    if (r) navigate({ to: r.to as any, params: r.params as any, hash: r.hash });
+  };
+
+  return (
+    <section className="k-hero" data-tone="brand" data-first>
+      <Room />
+      <div className="k-wrap k-hero-in">
+        <h1 className="k-h1">{title}</h1>
+        <p className="k-body k-hero-sub">{sub}</p>
+        <Link to="/collection" className="k-btn k-btn-s k-btn-solid k-hero-cta">{cta} <Arrow /></Link>
+
+        <div className="k-ask" id="ask" onPointerDown={take} onKeyDown={take}>
+          <div className="k-ask-tabs" role="group" aria-label="Look in">
+            {TABS.map(({ id, label, Icon }) => (
+              <button key={id} type="button" aria-pressed={tab === id && mode === "search"} aria-label={label} onClick={() => { setMode("search"); setTab(id); }}>
+                <Icon size={14} /><span>{label}</span>
+              </button>
+            ))}
+          </div>
+          <form onSubmit={submit} role="search">
+            <div className="k-ask-row">
+              {mode === "search" ? (
+                <input ref={inputRef} key="s" aria-label="Search KORE" value={query} placeholder="Ask KORE anything" onFocus={take} onChange={(e) => { setQuery(e.target.value); if (q) onQuery(); }} maxLength={80} autoComplete="off" enterKeyHint="search" />
+              ) : (
+                <input ref={inputRef} key="p" aria-label="Piece code" value={code} placeholder="Type the code on your piece, such as KORE-…" onChange={(e) => setCode(e.target.value)} maxLength={64} autoComplete="off" autoCapitalize="characters" enterKeyHint="go" autoFocus />
+              )}
+              <button type="button" className="k-icon" aria-label="Clear" title="Clear" onClick={() => { setQuery(""); setCode(""); inputRef.current?.focus(); }}><I.Close /></button>
+              <button type="button" className="k-icon k-hide-s" aria-label="Try another search" title="Try another search" onClick={() => { example.current = (example.current + 1) % EXAMPLES.length; setMode("search"); setTab("all"); setQuery(EXAMPLES[example.current]); }}><I.Dice /></button>
+              <button type="submit" className="k-icon k-icon-brand" aria-label={mode === "search" ? "Open the first result" : "Open the passport"} title={mode === "search" ? "Open the first result" : "Open the passport"}><I.Search /></button>
+            </div>
+            <p className="k-mono k-dim">{mode === "search" ? "Pieces, collections, journal and help" : "Every registered piece has its own page"}</p>
+            <div className="k-ask-tools">
+              <div className="k-seg" role="group" aria-label="Mode">
+                <button type="button" aria-pressed={mode === "search"} onClick={() => setMode("search")}>Search</button>
+                <button type="button" aria-pressed={mode === "passport"} onClick={() => setMode("passport")}>Passport</button>
+              </div>
+              <ThemeSwitch className="k-chip" label />
+              {mode === "search" && (
+                <span className="k-mono k-count" aria-live="polite">
+                  <Rolling value={results.length} /><span className="sr-only">{results.length}</span> found
+                </span>
+              )}
+              <CopyButton className="k-icon k-hide-s" label="Copy a link to this search" text={typeof location === "undefined" ? "" : `${location.origin}/?q=${encodeURIComponent(query)}#ask`}><I.LinkIcon /></CopyButton>
+              <Link to="/collection" className="k-icon k-hide-s" aria-label="Open the collections" title="Open the collections"><I.Out /></Link>
+            </div>
+            <div className="k-ask-results">
+              {mode === "passport" ? (
+                <ol className="k-pass-steps">
+                  <li><span>1</span>Find the code on the label or the card that came with your piece.</li>
+                  <li><span>2</span>Type it above, or scan the QR code with your phone.</li>
+                  <li><span>3</span>See the piece's number, its record and who it is registered to.</li>
+                </ol>
+              ) : results.length ? (
+                <ul key={`${tab}-${query}`}>
+                  {results.slice(0, 12).map((r, i) => {
+                    const Icon = KIND_ICON[r.kind];
+                    return (
+                      <li key={r.kind + r.title} style={{ animationDelay: `${Math.min(i, 6) * 35}ms` }}>
+                        <Link to={r.to as any} params={r.params as any} hash={r.hash}>
+                          <span className="k-fav" style={r.color ? { background: r.color } : undefined}>
+                            {r.image ? <img src={r.image} alt="" loading="lazy" /> : r.color ? null : <Icon size={12} />}
+                          </span>
+                          <span className="k-ask-title">{r.title}</span>
+                          <span className="k-mono k-dim">{r.kind}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : tab === "journal" && !index.some((e) => e.kind === "journal") ? (
+                <p className="k-ask-none">No journal entries to show yet. <button type="button" onClick={() => setTab("all")}>Search everything</button></p>
+              ) : (
+                <p className="k-ask-none">Nothing matches that. Try a colour, a piece or a question, or <Link to="/contact">ask a person</Link>.</p>
+              )}
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

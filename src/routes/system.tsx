@@ -1,27 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LazyVideo } from "@/components/chrome/lazy-video";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { SiteShell } from "@/components/chrome/site-shell";
-import { cn } from "@/lib/utils";
+import { PageHero } from "@/components/chrome/page-hero";
+import { Arrow } from "@/components/house/bits";
+import { Plus } from "@/components/house/icons";
+import { Closing } from "@/components/house/stories";
 import { usePageText } from "@/lib/cms/page-content";
 
 export const Route = createFileRoute("/system")({
   component: SystemPage,
   head: () => ({
     meta: [
-      { title: "The System — KORE" },
+      { title: "The System | KORE" },
       { name: "description", content: "A modular wardrobe architecture. Six pieces, one logic, no restocks." },
-      { property: "og:title", content: "The System — KORE" },
+      { property: "og:title", content: "The System | KORE" },
       { property: "og:description", content: "Six pieces. One wardrobe logic. No restocks." },
     ],
   }),
 });
 
 const STATS = [
-  { v: "VI", em: false, label: "Pieces — Forme · Collection I" },
-  { v: "100", em: "%", label: "Cotton Construction" },
-  { v: "∞",  em: false, label: "Modular Combinations" },
-  { v: "0",  em: "×", label: "Restocks — Ever" },
+  { v: "3", label: "Pieces in the FORMME I full set" },
+  { v: "2", label: "Fibres, cotton and lyocell, in one twill" },
+  { v: "6", label: "Colour combinations in the first release" },
+  { v: "0", label: "Restocks, ever" },
 ];
 
 const FOUNDATIONS = [
@@ -38,126 +40,53 @@ const PRINCIPLES = [
 ];
 
 function SystemPage() {
-  const heroEyebrow = usePageText("system", "hero.eyebrow", "The System — Forme · Collection I");
+  const heroEyebrow = usePageText("system", "hero.eyebrow", "The System");
   const heroSubtitle = usePageText("system", "hero.subtitle", "A modular wardrobe architecture. Each piece resolves into the next. Built for longevity and permanence.");
   const [open, setOpen] = useState(0);
-  const reveals = useRef<HTMLDivElement[]>([]);
-
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("on")),
-      { threshold: 0.1 },
-    );
-    reveals.current.forEach((r) => r && io.observe(r));
-    return () => io.disconnect();
-  }, []);
-
-  const addRef = (el: HTMLDivElement | null) => { if (el && !reveals.current.includes(el)) reveals.current.push(el); };
 
   return (
     <SiteShell padTop={false}>
-      {/* HERO */}
-      <section className="relative h-[100svh] overflow-hidden flex flex-col justify-end px-6 md:px-12 pb-20 bg-void text-paper">
-        <LazyVideo src="/media/walk.mp4" className="absolute inset-0 h-full w-full" preload="auto" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.35)_0%,transparent_30%,rgb(0_0_0/0.65)_70%,rgb(0_0_0/0.7)_88%,var(--background)_100%)]" />
-        <div className="absolute right-6 md:right-12 top-1/2 -translate-y-1/2 [writing-mode:vertical-lr] text-[10px] tracking-[0.3em] uppercase text-paper/60">Scroll ↓</div>
-        <div className="relative">
-          <p className="eyebrow text-paper/70 mb-6">— {heroEyebrow}</p>
-          <h1 className="font-display text-[clamp(3rem,7vw,7rem)] font-light leading-[0.9] mb-5">Our<br /><em className="text-paper/70">Kore</em></h1>
-          <p className="text-base text-paper/80 max-w-md leading-relaxed">{heroSubtitle}</p>
+      <PageHero eyebrow={heroEyebrow} title={<>One wardrobe,<br />one logic</>} subtitle={heroSubtitle} media="/media/walk.mp4" position="50% 60%">
+        <Link to="/collection" className="k-btn k-btn-solid">See the pieces <Arrow /></Link>
+      </PageHero>
+
+      <section className="k-sec" data-tone="paper">
+        <div className="k-wrap">
+          <dl className="k-cards" data-n="4">
+            {STATS.map((s) => <div key={s.label}><dt className="k-h1">{s.v}</dt><dd className="k-small k-muted">{s.label}</dd></div>)}
+          </dl>
+          <div className="k-half-wide mt-24">
+            <div>
+              <h2 className="k-h1">What it's made of</h2>
+              <p className="k-lead mt-6 max-w-[440px]">Every textile is chosen for how it performs, how it feels and how long it lasts. The fabric is engineered to work with the cut.</p>
+            </div>
+            <div className="k-cards" data-n="1" style={{ gridTemplateColumns: "1fr" }}>
+              {FOUNDATIONS.map((m) => (
+                <div key={m.n}><span className="k-mono k-dim">[{m.n}]</span><h3 className="k-lead !mt-0">{m.t}</h3><p className="k-body k-muted">{m.d}</p></div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* STATS */}
-      <div ref={addRef} className="reveal grid grid-cols-2 md:grid-cols-4 gap-3 bg-background px-3">
-        {STATS.map((s) => (
-          <div key={s.label} className="bg-foreground/[0.06] p-8 md:p-10">
-            <div className="font-display text-4xl md:text-5xl font-light leading-none mb-3">
-              {s.em === "%" || s.em === "×" ? (<>{s.v}<em className="text-accent">{s.em}</em></>) : <em className="text-accent not-italic">{s.v}</em>}
-            </div>
-            <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">{s.label}</p>
-          </div>
-        ))}
-      </div>
+      <section className="k-sec" data-tone="brand" style={{ background: "var(--brand)", color: "var(--on-brand)" }}>
+        <div className="k-wrap"><blockquote className="k-h1 max-w-[900px]">Engineered for the body that moves with purpose.</blockquote></div>
+      </section>
 
-      {/* TWO COL — material */}
-      <div ref={addRef} className="reveal grid md:grid-cols-2 min-h-[80vh]">
-        <div className="bg-muted/40 relative overflow-hidden min-h-[60vh]">
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_70%)]" />
-          <div className="absolute inset-0 grid place-items-center">
-            <div className="font-display text-[20vw] md:text-[14vw] text-foreground/5 select-none">I</div>
-          </div>
-        </div>
-        <div className="flex flex-col justify-center px-8 md:px-16 py-16">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-4">Material Intelligence</p>
-          <h2 className="font-display text-4xl md:text-6xl font-light leading-[1] mb-6">What it's<br /><em className="text-muted-foreground">made of</em></h2>
-          <p className="text-base text-muted-foreground leading-relaxed mb-8 max-w-md">Every textile is selected for structural performance, tactile quality, and longevity. Fabrics are engineered to work with the cut. Dense weave. Precise cuts.</p>
-          <Link to="/collection" className="text-[11px] tracking-[0.25em] uppercase text-accent self-start hover:opacity-70 transition-colors">See the Pieces →</Link>
-        </div>
-      </div>
-
-      {/* FABRIC SYSTEM */}
-      <div ref={addRef} className="reveal px-6 md:px-12 py-24 md:py-32 max-w-7xl mx-auto">
-        <p className="text-[11px] tracking-[0.3em] uppercase text-accent mb-4">Three Foundations</p>
-        <h2 className="font-display text-4xl md:text-6xl font-light leading-[1] mb-6">The<br /><em className="text-muted-foreground">Fabric System</em></h2>
-        <p className="text-sm text-muted-foreground max-w-xl mb-16">Each material choice is deliberate. Nothing is default. The textiles are as considered as the cut.</p>
-        <div className="grid md:grid-cols-3 gap-3">
-          {FOUNDATIONS.map((m) => (
-            <div key={m.n} className="bg-foreground/[0.06] p-8 md:p-10">
-              <div className="font-display text-2xl text-accent italic mb-4">{m.n}</div>
-              <h3 className="font-display text-2xl font-light mb-3">{m.t}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{m.d}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* QUOTE BAND */}
-      <div ref={addRef} className="reveal bg-foreground/[0.06] text-foreground py-24 md:py-32 px-6 md:px-12">
-        <blockquote className="font-display text-3xl md:text-5xl font-light leading-tight max-w-4xl mx-auto text-center">
-          "Engineered for the body that moves with <em className="text-accent">purpose</em>."
-        </blockquote>
-      </div>
-
-      {/* PRINCIPLES — accordion */}
-      <div ref={addRef} className="reveal px-6 md:px-12 py-24 md:py-32 max-w-5xl mx-auto">
-        <div className="flex justify-between items-end mb-12">
-          <h2 className="font-display text-4xl md:text-5xl font-light leading-[1]">Architectural<br />Construction</h2>
-          <span className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground">IV Principles</span>
-        </div>
-        <div className="space-y-3">
-          {PRINCIPLES.map((p, i) => (
-            <button key={p.n} onClick={() => setOpen(i === open ? -1 : i)} className="w-full text-left p-6 bg-foreground/[0.06] grid grid-cols-[60px_1fr_40px] gap-6 items-start group">
-              <div className="font-display text-base text-accent italic">{p.n}</div>
-              <div>
-                <h3 className="font-display text-2xl md:text-3xl font-light mb-2 group-hover:text-accent transition-colors">{p.t}</h3>
-                <div className={cn("overflow-hidden transition-[max-height,opacity] duration-500", open === i ? "max-h-40 opacity-100 mt-3" : "max-h-0 opacity-0")}>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">{p.d}</p>
-                </div>
+      <section className="k-sec k-faq" data-tone="paper">
+        <div className="k-wrap k-half-wide">
+          <h2 className="k-h3">Architectural construction</h2>
+          <div className="k-faq-list">
+            {PRINCIPLES.map((p, i) => (
+              <div key={p.n} data-open={open === i || undefined}>
+                <h3><button type="button" aria-expanded={open === i} onClick={() => setOpen(i === open ? -1 : i)}>{p.t}<Plus /></button></h3>
+                <div className="k-fold"><div inert={open !== i}><p>{p.d}</p></div></div>
               </div>
-              <div className={cn("font-display text-2xl text-muted-foreground transition-transform", open === i && "rotate-45")}>+</div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* CTA */}
-      <div ref={addRef} className="reveal relative overflow-hidden text-center py-32 px-6">
-        <div aria-hidden className="absolute inset-0 grid place-items-center pointer-events-none select-none">
-          <span className="font-display text-[clamp(8rem,20vw,24rem)] font-light text-transparent [-webkit-text-stroke:1px_var(--border)]">KORE</span>
-        </div>
-        <div className="relative">
-          <p className="text-[11px] tracking-[0.4em] uppercase text-accent mb-6">Forme · Collection I — 2026</p>
-          <h2 className="font-display text-5xl md:text-7xl font-light leading-[0.95] mb-4">Explore<br />The Collection</h2>
-          <p className="text-sm text-muted-foreground mb-12">All collections. One wardrobe logic. Zero restocks.</p>
-          <div className="flex gap-3 justify-center flex-wrap">
-            <Link to="/collection" className="inline-flex items-center gap-3 bg-foreground text-background px-10 py-4 text-[11px] tracking-[0.28em] uppercase hover:bg-accent transition-colors">View Collection →</Link>
-            <Link to="/manifesto" className="inline-flex items-center gap-3 bg-foreground/[0.08] text-foreground/80 px-10 py-4 text-[11px] tracking-[0.26em] uppercase hover:border-foreground hover:text-foreground transition-colors">Read Manifesto</Link>
+            ))}
           </div>
         </div>
-      </div>
-
-      <style>{`.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}.reveal.on{opacity:1;transform:translateY(0)}`}</style>
+      </section>
+      <Closing />
     </SiteShell>
   );
 }

@@ -19,7 +19,7 @@ import {
 
 export const Route = createFileRoute("/_authenticated/registry-desk")({
   component: RegistryDesk,
-  head: () => ({ meta: [{ title: "Registry desk — KORE" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Registry desk | KORE" }, { name: "robots", content: "noindex" }] }),
 });
 
 type Tab = "editions" | "pieces" | "requests";

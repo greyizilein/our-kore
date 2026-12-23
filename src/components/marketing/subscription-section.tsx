@@ -12,8 +12,8 @@ export function SubscriptionSection({ compact = false }: { compact?: boolean }) 
 
   return (
     <div className={compact ? "py-16 px-6" : "py-24 px-6 max-w-2xl"}>
-      <p className="text-xs tracking-[0.25em] uppercase text-accent mb-4">Subscribe</p>
-      <h2 className="font-display text-3xl md:text-4xl font-light mb-3">
+      <p className="k-mono k-dim mb-4">Subscribe</p>
+      <h2 className="k-h3 mb-3">
         Before the next collection.
       </h2>
       <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-sm">
@@ -34,7 +34,7 @@ export function SubscriptionSection({ compact = false }: { compact?: boolean }) 
           />
           <button
             type="submit"
-            className="px-6 py-3 bg-accent text-paper text-xs tracking-[0.15em] uppercase hover:bg-foreground hover:text-background transition-colors border border-accent shrink-0"
+            className="k-btn k-btn-ink"
           >
             Join
           </button>

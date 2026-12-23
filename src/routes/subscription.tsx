@@ -6,7 +6,7 @@ export const Route = createFileRoute("/subscription")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Subscribe — KORE" },
+      { title: "Subscribe | KORE" },
       { name: "description", content: "Early access, collection notes, and invitations. One email per season." },
     ],
   }),

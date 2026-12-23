@@ -1,20 +1,21 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300&family=Syne:wght@300;400;500;700&display=swap");
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
 @import "tailwindcss" source(none);
 @import "./styles/registry.css";
+@import "./styles/house.css";
 @import "tw-animate-css";
 @source "../src";
-
-/* Fonts: editorial display + clean grotesk + classic v-theme pair */
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * KORE — Intelligent Casualwear
- * Design system: "Void" — disciplined luxury, editorial typography, deep blacks,
- * paper whites, single accent at a time. Themes shift the accent + grain.
- *
- * Theme classes applied to <html>: theme-void (default), theme-bone, theme-iron,
- * theme-ember, theme-jade. Light/dark via .dark on <html>.
+ * KORE design tokens.
+ * --brand and its relatives are set at runtime by lib/theme/theme-context.tsx;
+ * the values here are the KORE Blue defaults used before scripts run.
+ * --background / --foreground / --accent ... are the shared names the older
+ * pages use, mapped onto the same tokens so one theme drives every page.
  */
 
 @theme inline {
@@ -70,108 +71,90 @@
 }
 
 :root {
-  --radius: 0;
-
-  /* Type scale (user can shift via theme engine) */
+  --radius: 0.125rem;
   --font-scale: 1;
-  --font-display: "Fraunces", "Times New Roman", serif;
-  --font-body: "Inter Tight", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Light / paper mode (default surface) */
-  --paper: oklch(0.985 0.003 90);
-  --ink: oklch(0.13 0.012 270);
-  --void: oklch(0.08 0.008 270);
-  --bone: oklch(0.94 0.01 80);
+  /* Brand (theme-driven) */
+  --brand: #1230b4;
+  --brand-lo: rgb(15 41 155);
+  --brand-foot: rgb(14 38 144);
+  --brand-deep: rgb(8 22 81);
+  --on-brand: #ffffff;
+  --on-brand-inverse: #000000;
+  --brand-text-light: #1230b4;
+  --brand-text-dark: #8f9fe0;
+  --signal: #f6c945;
 
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: oklch(0.99 0.002 90);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--ink);
-  --primary: var(--void);
-  --primary-foreground: var(--paper);
-  --secondary: oklch(0.92 0.008 80);
-  --secondary-foreground: var(--ink);
-  --muted: oklch(0.94 0.006 80);
-  --muted-foreground: oklch(0.45 0.012 270);
-  --accent: oklch(0.55 0.18 30); /* default accent — overridden by theme */
-  --accent-foreground: var(--paper);
-  --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.88 0.006 80);
-  --input: oklch(0.9 0.006 80);
-  --ring: oklch(0.55 0.18 30 / 50%);
+  /* Surfaces */
+  --paper-bg: #ffffff;
+  --panel: #f5f5f5;
+  --line: #e5e5e5;
+  --ink-fg: #000000;
+  --brand-text: var(--brand-text-light);
 
-  --chart-1: oklch(0.55 0.18 30);
-  --chart-2: oklch(0.6 0.12 200);
-  --chart-3: oklch(0.45 0.1 280);
-  --chart-4: oklch(0.7 0.15 80);
-  --chart-5: oklch(0.4 0.06 250);
+  /* Constants */
+  --paper: #ffffff;
+  --ink: #000000;
+  --void: #0b0b0c;
+  --bone: #f5f5f5;
 
-  --sidebar: var(--paper);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--void);
-  --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: oklch(0.94 0.006 80);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: oklch(0.88 0.006 80);
+  --background: var(--paper-bg);
+  --foreground: var(--ink-fg);
+  --card: var(--paper-bg);
+  --card-foreground: var(--ink-fg);
+  --popover: var(--paper-bg);
+  --popover-foreground: var(--ink-fg);
+  --primary: var(--ink-fg);
+  --primary-foreground: var(--paper-bg);
+  --secondary: var(--panel);
+  --secondary-foreground: var(--ink-fg);
+  --muted: var(--panel);
+  --muted-foreground: color-mix(in oklab, var(--ink-fg) 60%, var(--paper-bg));
+  --accent: var(--brand-text);
+  --accent-foreground: var(--paper-bg);
+  --destructive: oklch(0.52 0.2 27);
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: color-mix(in oklab, var(--brand-text) 60%, transparent);
+
+  --chart-1: var(--brand-text);
+  --chart-2: color-mix(in oklab, var(--ink-fg) 45%, var(--paper-bg));
+  --chart-3: var(--signal);
+  --chart-4: color-mix(in oklab, var(--brand-text) 50%, var(--paper-bg));
+  --chart-5: color-mix(in oklab, var(--ink-fg) 20%, var(--paper-bg));
+
+  --sidebar: var(--paper-bg);
+  --sidebar-foreground: var(--ink-fg);
+  --sidebar-primary: var(--ink-fg);
+  --sidebar-primary-foreground: var(--paper-bg);
+  --sidebar-accent: var(--panel);
+  --sidebar-accent-foreground: var(--ink-fg);
+  --sidebar-border: var(--line);
   --sidebar-ring: var(--accent);
 
-  /* Motion */
-  --motion-reduced: 0; /* 1 disables transitions */
-  --grain-opacity: 0.04;
+  --grain-opacity: 0.05;
 }
 
 .dark {
-  --background: var(--void);
-  --foreground: var(--paper);
-  --card: oklch(0.11 0.01 270);
-  --card-foreground: var(--paper);
-  --popover: oklch(0.1 0.01 270);
-  --popover-foreground: var(--paper);
-  --primary: var(--paper);
-  --primary-foreground: var(--void);
-  --secondary: oklch(0.18 0.012 270);
-  --secondary-foreground: var(--paper);
-  --muted: oklch(0.16 0.01 270);
-  --muted-foreground: oklch(0.62 0.012 270);
-  --accent: oklch(0.6 0.2 30);
-  --accent-foreground: var(--void);
-  --destructive: oklch(0.65 0.22 27);
-  --destructive-foreground: var(--paper);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.6 0.2 30 / 50%);
-  --sidebar: var(--void);
-  --sidebar-foreground: var(--paper);
-  --sidebar-primary: var(--paper);
-  --sidebar-primary-foreground: var(--void);
-  --sidebar-accent: oklch(0.16 0.01 270);
-  --sidebar-accent-foreground: var(--paper);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --grain-opacity: 0.06;
+  --paper-bg: #0b0b0c;
+  --panel: #17171a;
+  --line: #2b2b30;
+  --ink-fg: #ffffff;
+  --brand-text: var(--brand-text-dark);
+  --destructive: oklch(0.7 0.17 27);
+  color-scheme: dark;
 }
 
-/* Theme accents — applied alongside .dark/light via classes on <html> */
-.theme-void   { --accent: oklch(0.55 0.2 30); }   /* ember-rust */
-.theme-bone   { --accent: oklch(0.78 0.07 75); }  /* warm sand */
-.theme-iron   { --accent: oklch(0.55 0.04 250); } /* cold steel */
-.theme-ember  { --accent: oklch(0.62 0.22 40); }  /* fire */
-.theme-jade   { --accent: oklch(0.58 0.13 165); } /* deep green */
-.theme-blanc  { --accent: oklch(0.72 0.05 65); }  /* paper */
-.theme-terre  { --accent: oklch(0.6 0.12 55); }   /* terracotta */
-.theme-nuit   { --accent: oklch(0.58 0.14 270); } /* deep indigo */
-
-/* Typeface modes — swap whole font stack */
-.face-classic {
-  --font-display: "Bodoni Moda", "Times New Roman", serif;
-  --font-body: "Syne", system-ui, sans-serif;
-}
 .face-modern {
-  --font-display: "Fraunces", "Times New Roman", serif;
-  --font-body: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-display: "Newsreader Variable", "Times New Roman", serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+.face-classic {
+  --font-display: "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
 /* Motion preference */
@@ -194,24 +177,24 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    font-feature-settings: "ss01", "cv11";
-    -webkit-font-smoothing: antialiased;
+        -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, .display {
     font-family: var(--font-display);
-    font-weight: 300;
-    letter-spacing: -0.02em;
-    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1;
   }
 
   .eyebrow {
-    font-family: var(--font-body);
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.03em;
     font-size: 0.6875rem;
+    line-height: 1.35;
   }
 
   /* ── Journal / blog prose ─────────────────────────────────────────────── */

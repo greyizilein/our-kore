@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { PageHero } from "@/components/chrome/page-hero";
+import { Arrow } from "@/components/house/bits";
 import { usePageText } from "@/lib/cms/page-content";
 
 export const Route = createFileRoute("/atelier")({
   component: Page,
   head: () => ({
     meta: [
-      { title: "Atelier — KORE" },
+      { title: "Atelier | KORE" },
       { name: "description", content: "Where KORE is made. Named workshops, named hands." },
     ],
   }),
@@ -31,39 +32,29 @@ function Page() {
   const quote = usePageText("atelier", "quote", "KORE is ushering in a new era of ownership. Once you own your KORE, no one else will ever own an identical KORE product.");
   return (
     <SiteShell padTop={false}>
-      <PageHero
-        eyebrow={eyebrow}
-        title={<>Named workshops.<br /><em className="italic">Named</em> hands.</>}
-        subtitle={subtitle}
-        media="/media/tailor.mp4"
-        align="left"
-      />
-      <section className="px-6 lg:px-10 max-w-[1500px] mx-auto pb-32 pt-16">
-        <p className="max-w-2xl text-base text-foreground/75 leading-relaxed mb-20 font-display italic whitespace-pre-line">
-          {intro}
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-x-8 gap-y-20">
-          {HOUSES.map((h, i) => (
-            <article key={h.city} className={i % 2 ? "md:translate-y-24" : ""}>
-              <div className="relative aspect-[4/5] overflow-hidden bg-muted/30 mb-6">
-                <img src={h.img} alt={h.city} className="absolute inset-0 h-full w-full object-cover" />
-                <span className="absolute top-6 left-6 font-display text-7xl text-background/30 mix-blend-difference leading-none">{["I","II","III","IV"][i]}</span>
-              </div>
-              <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-2">{h.years}</p>
-              <h2 className="font-display text-3xl md:text-4xl font-light">{h.city}</h2>
-              <p className="text-sm text-muted-foreground mt-2">{h.craft}</p>
-            </article>
-          ))}
+      <PageHero eyebrow={eyebrow} title={<>Named workshops.<br />Named hands.</>} subtitle={subtitle} media="/media/tailor.mp4" position="50% 40%" />
+      <section className="k-sec" data-tone="paper">
+        <div className="k-wrap">
+          <div className="k-half-wide">
+            <h2 className="k-h1">Made once, kept for generations</h2>
+            <p className="k-lead whitespace-pre-line">{intro}</p>
+          </div>
+          <div className="k-cards mt-24" data-n="4">
+            {HOUSES.map((h) => (
+              <article key={h.city}>
+                <div className="k-shot w-full aspect-[4/5]"><img src={h.img} alt="" loading="lazy" /></div>
+                <h3 className="k-lead">{h.city}</h3>
+                <p className="k-small k-muted">{h.craft}</p>
+                <span className="k-tag">{h.years}</span>
+              </article>
+            ))}
+          </div>
         </div>
-
-        <div className="mt-32 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
-          <p className="font-display italic text-2xl md:text-3xl max-w-2xl leading-snug whitespace-pre-line">
-            "{quote}"
-          </p>
-          <Link to="/contact" className="self-start lg:self-end px-8 py-4 bg-accent text-paper text-xs tracking-[0.2em] uppercase">
-            Visit a house →
-          </Link>
+      </section>
+      <section className="k-sec" data-tone="panel" style={{ background: "var(--panel)" }}>
+        <div className="k-wrap">
+          <blockquote className="k-h1 max-w-[1100px] whitespace-pre-line">{quote}</blockquote>
+          <Link to="/contact" className="k-btn k-btn-ink mt-8">Visit a house <Arrow /></Link>
         </div>
       </section>
     </SiteShell>

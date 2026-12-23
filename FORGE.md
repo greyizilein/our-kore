@@ -1,0 +1,42 @@
+# KORE
+
+## The ideal
+Someone who has never heard of KORE lands on the site, understands within one screen that this is a serious house with a system behind its clothes, finds the piece or answer they want by typing it, and remembers the page. An owner uses the same site to look up a piece for as long as they keep it.
+
+## Direction
+Company site. The layout, type scale, spacing, components and motion follow the reference capture Xeros supplied on 2026-12-23. Copy, logo, images, films and data are KORE's. Do not add the reference company's name, text, logos, customer marks or fonts.
+
+## Signature
+- The front-page search box answers from KORE's own pieces, collections, journal and help, and opens piece passports.
+- One colour drives the whole site and can be changed live.
+- The walk study: KORE's own silhouette film redrawn in points.
+
+## Colour system (`src/lib/theme/theme-context.tsx`)
+- One brand hex sets the field, gradients, announcement bar, footer, tints, charts and text on colour. Contrast is worked out from the hex.
+- For everyone: Admin > Pages > Theme (a palette name or any hex, and light or dark). For one visitor: the picker in the header, search box, footer and My space.
+- In code: `DEFAULT_THEME` or a new row in `PALETTES`.
+- Never write a brand hex in a component. Use the tokens. Garment colours are the exception.
+
+## Structure
+- `src/components/house/`: front-page sections. `src/components/chrome/`: header, footer, page openings, colour picker.
+- `src/styles/house.css`: every `k-*` class, with tablet and phone rules at the end. These sit outside Tailwind's layers, so they win over utilities.
+- `public/house/`: tiles and looks cut from published KORE photography, and `walk-study.png` (165 frames, 96x108, 15 across).
+- Fonts are self-hosted: Newsreader, Inter, Geist Mono.
+
+## Copy rules
+- Only facts KORE already states in public. No invented customers, quotes or numbers. No prices on the front page.
+- Plain sentences. No em dashes in new copy.
+
+## Rules learned
+- Always render the same first frame on server and client. `useReducedMotion` branches left content invisible for people who prefer less motion.
+- Round computed inline percentages, or hydration reports a mismatch.
+- Never open a full-screen menu under the announcement bar; the close button must stay reachable.
+
+## Known issues
+- Four Atelier photographs load from Unsplash and could not be checked from the build machine. The workshops they illustrate need confirming.
+- The database is unreachable from the build machine, so journal entries, stock and signed-in pages were not checked with live data.
+- `tsc` reports older errors from the Supabase types. The build does not depend on them.
+
+## Next
+1. More film and photography once stock hosts are allowed, or from KORE's next shoot.
+2. Real owner stories in the film carousel, with permission.

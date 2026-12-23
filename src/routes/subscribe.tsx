@@ -13,7 +13,7 @@ export const Route = createFileRoute("/subscribe")({
       ? s.tier
       : "access") as "access" | "reserve" | "atelier" | "circle",
   }),
-  head: () => ({ meta: [{ title: "Subscribe — KORE" }] }),
+  head: () => ({ meta: [{ title: "Subscribe | KORE" }] }),
 });
 
 const TIER_INFO = {
@@ -141,20 +141,20 @@ function Page() {
 
   return (
     <SiteShell>
-      <section className="min-h-screen pt-28 pb-24 px-6 lg:px-10 max-w-[1100px] mx-auto">
+      <section className="k-wrap k-top pb-24 min-h-[70vh]">
         <div className="grid lg:grid-cols-[1fr_1.2fr] gap-16 items-start">
 
           {/* Tier summary */}
           <div className="lg:sticky lg:top-32">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-accent mb-3">Selected plan</p>
-            <h1 className="font-display text-5xl font-light mb-2">{info.name}</h1>
+            <p className="k-mono k-dim mb-3">Selected plan</p>
+            <h1 className="k-h3 mb-2">{info.name}</h1>
             <div className="mb-2">
-              <span className="font-display text-3xl">{info.price}</span>
+              <span className="k-lead">{info.price}</span>
               <span className="text-sm text-muted-foreground ml-2">{info.period}</span>
             </div>
 
             {tier === "circle" && (
-              <p className="text-[11px] uppercase tracking-[0.2em] text-accent mb-1">
+              <p className="k-mono k-dim mb-1">
                 Capped at 25 members globally
               </p>
             )}
@@ -171,8 +171,8 @@ function Page() {
                 </li>
               ))}
             </ul>
-            <Link to="/membership" className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground">
-              ← Change plan
+            <Link to="/membership" className="k-mono text-muted-foreground hover:text-foreground">
+              Change plan
             </Link>
           </div>
 
@@ -182,13 +182,13 @@ function Page() {
               <div>
                 <div className="flex gap-6 mb-8 pb-2">
                   <button
-                    className={`text-xs uppercase tracking-[0.2em] pb-1 ${mode === "signup" ? "border-b border-foreground" : "text-muted-foreground"}`}
+                    className={`k-mono pb-1 ${mode === "signup" ? "border-b border-foreground" : "text-muted-foreground"}`}
                     onClick={() => setMode("signup")}
                   >
                     Create account
                   </button>
                   <button
-                    className={`text-xs uppercase tracking-[0.2em] pb-1 ${mode === "signin" ? "border-b border-foreground" : "text-muted-foreground"}`}
+                    className={`k-mono pb-1 ${mode === "signin" ? "border-b border-foreground" : "text-muted-foreground"}`}
                     onClick={() => setMode("signin")}
                   >
                     Sign in
@@ -198,37 +198,37 @@ function Page() {
                 <form onSubmit={onAuth} className="space-y-4">
                   {mode === "signup" && (
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-2">Full name</label>
+                      <label className="k-mono block k-dim mb-2">Full name</label>
                       <input
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
-                        className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
+                        className="k-field w-full"
                         placeholder="Your name"
                       />
                     </div>
                   )}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-2">Email</label>
+                    <label className="k-mono block k-dim mb-2">Email</label>
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
+                      className="k-field w-full"
                       placeholder="you@example.com"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-2">Password</label>
+                    <label className="k-mono block k-dim mb-2">Password</label>
                     <input
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       minLength={8}
-                      className="w-full bg-foreground/[0.08] px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
+                      className="k-field w-full"
                       placeholder="Minimum 8 characters"
                     />
                   </div>
@@ -236,7 +236,7 @@ function Page() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-4 bg-foreground text-background text-xs uppercase tracking-[0.22em] hover:bg-accent hover:text-paper transition-colors disabled:opacity-50"
+                    className="k-btn k-btn-ink w-full disabled:opacity-50"
                   >
                     {loading ? "Please wait…" : mode === "signup" ? "Create account & continue" : "Sign in & continue"}
                   </button>
@@ -245,13 +245,13 @@ function Page() {
             ) : (
               <div>
                 <div className="bg-foreground/[0.06] p-6 mb-8">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-accent mb-1">Signed in as</p>
+                  <p className="k-mono k-dim mb-1">Signed in as</p>
                   <p className="text-sm">{session.user.email}</p>
                 </div>
 
                 <div className="pt-4 mb-6">
                   <div className="flex justify-between items-baseline mb-2">
-                    <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{info.name}</span>
+                    <span className="k-mono k-dim">{info.name}</span>
                     <span className="font-display text-lg">{info.price} <span className="text-xs text-muted-foreground font-sans">{info.period}</span></span>
                   </div>
                   <p className="text-xs text-muted-foreground">
@@ -267,9 +267,9 @@ function Page() {
                 <button
                   onClick={onPay}
                   disabled={paying}
-                  className="w-full py-4 bg-accent text-paper text-xs uppercase tracking-[0.22em] hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="k-btn k-btn-ink w-full disabled:opacity-50"
                 >
-                  {paying ? "Redirecting to payment…" : `Pay ${info.price} with Paystack →`}
+                  {paying ? "Redirecting to payment…" : `Pay ${info.price} with Paystack`}
                 </button>
 
                 <p className="mt-4 text-[11px] text-muted-foreground text-center">

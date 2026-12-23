@@ -11,7 +11,7 @@ export const Route = createFileRoute("/checkout/return")({
   validateSearch: (s: Record<string, unknown>) => ({
     reference: typeof s.reference === "string" ? s.reference : (typeof s.trxref === "string" ? s.trxref : ""),
   }),
-  head: () => ({ meta: [{ title: "Confirming payment — KORE" }] }),
+  head: () => ({ meta: [{ title: "Confirming payment | KORE" }] }),
 });
 
 function Page() {
@@ -37,27 +37,27 @@ function Page() {
         <div className="max-w-lg">
           {state === "verifying" && (
             <>
-              <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">One moment</p>
-              <h1 className="font-display text-3xl font-light">Confirming your payment…</h1>
+              <p className="k-mono k-dim mb-3">One moment</p>
+              <h1 className="k-lead">Confirming your payment…</h1>
             </>
           )}
           {state === "ok" && (
             <>
-              <p className="text-[11px] tracking-[0.25em] uppercase text-accent mb-3">Received</p>
-              <h1 className="font-display text-4xl font-light mb-4">Thank you. <em>Truly.</em></h1>
+              <p className="k-mono k-dim mb-3">Received</p>
+              <h1 className="k-h3 mb-4">Thank you, truly</h1>
               <p className="text-sm text-muted-foreground mb-8">Your order is recorded. The atelier will be in touch with shipping details shortly.</p>
               <div className="flex gap-3 justify-center">
-                <Link to="/dashboard" className="px-6 py-3 bg-accent text-paper text-[11px] tracking-[0.2em] uppercase">My space →</Link>
-                <Link to="/collection" className="px-6 py-3 bg-foreground/[0.07] text-[11px] tracking-[0.2em] uppercase">Keep browsing</Link>
+                <Link to="/dashboard" className="k-btn k-btn-ink">My space</Link>
+                <Link to="/collection" className="k-btn k-btn-soft">Keep browsing</Link>
               </div>
             </>
           )}
           {state === "fail" && (
             <>
-              <p className="text-[11px] tracking-[0.25em] uppercase text-destructive mb-3">Payment not confirmed</p>
-              <h1 className="font-display text-3xl font-light mb-4">We couldn't verify the payment.</h1>
+              <p className="k-mono text-destructive mb-3">Payment not confirmed</p>
+              <h1 className="k-lead mb-4">We couldn't verify the payment.</h1>
               <p className="text-sm text-muted-foreground mb-6">{msg}</p>
-              <Link to="/cart" className="inline-block px-6 py-3 bg-foreground text-background text-[11px] tracking-[0.2em] uppercase">← Back to bag</Link>
+              <Link to="/cart" className="k-btn k-btn-ink">Back to bag</Link>
             </>
           )}
         </div>

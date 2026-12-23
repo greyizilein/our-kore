@@ -86,7 +86,7 @@ export function VariantStrip({ collectionSlug, variants, palette, speed = 0.4 }:
                 style={{ background: `linear-gradient(135deg, ${palette[0]} 0%, ${palette[1]} 60%, ${palette[2] ?? palette[1]} 100%)` }}
               >
                 <span
-                  className="font-display text-5xl sm:text-6xl italic font-light"
+                  className="k-h1"
                   style={{ color: palette[3] ?? "#fff", mixBlendMode: "difference" }}
                 >
                   {v.numeral}
@@ -95,8 +95,8 @@ export function VariantStrip({ collectionSlug, variants, palette, speed = 0.4 }:
             )}
           </div>
           <div className="pt-2">
-            <p className="text-[9px] tracking-[0.25em] uppercase text-muted-foreground">N° {v.numeral}</p>
-            <p className="font-display text-sm sm:text-base italic leading-tight truncate">{v.name}</p>
+            <p className="k-mono k-dim">N° {v.numeral}</p>
+            <p className="font-display text-sm sm:text-base truncate">{v.name}</p>
           </div>
         </Link>
       ))}

@@ -9,6 +9,8 @@ type Props = {
   loop?: boolean;
   /** set "auto" for above-the-fold video that must play immediately. Default "metadata". */
   preload?: "auto" | "metadata" | "none";
+  /** CSS object-position, to keep the subject in frame. */
+  position?: string;
 };
 
 /**
@@ -31,6 +33,7 @@ export function LazyVideo({
   rootMargin = "200px",
   loop = true,
   preload = "metadata",
+  position = "50% 18%",
 }: Props) {
   const poster = posterProp ?? autoPoster(src);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -72,7 +75,7 @@ export function LazyVideo({
     <div
       ref={wrapRef}
       className={className}
-      style={{ background: poster ? `center/cover url('${poster}')` : "#0a0a0b" }}
+      style={{ background: poster ? `${position} / cover url('${poster}')` : "#0a0a0b" }}
     >
       {visible && (
         <video
@@ -84,7 +87,8 @@ export function LazyVideo({
           playsInline
           loop={loop}
           preload={preload}
-          className="h-full w-full object-cover object-[50%_18%]"
+          className="h-full w-full object-cover"
+          style={{ objectPosition: position }}
         />
       )}
     </div>
