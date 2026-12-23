@@ -5,7 +5,7 @@ import { Arrow } from "./bits";
 
 // The gallery of released pieces. It fills itself: set a product to "live" in
 // Admin > Products and it appears here.
-const WAITING = ["03", "05", "07", "14"];
+const WAITING = ["05", "06", "07", "08"];
 
 export function Releases() {
   const title = usePageText("home", "releases.title", "The release gallery");
@@ -30,7 +30,7 @@ export function Releases() {
         ) : (
           <ul className="k-release-grid" data-waiting>
             {WAITING.map((n) => (
-              <li key={n}><img src={`/people/${n}.webp`} alt="" loading="lazy" /><span className="k-mono">Not yet released</span></li>
+              <li key={n}><img src={`/photos/face-${n}.webp`} alt="" loading="lazy" /><span className="k-mono">Not yet released</span></li>
             ))}
           </ul>
         )}

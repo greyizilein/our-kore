@@ -190,7 +190,7 @@
 .k-lib-globe span { position: absolute; margin: -50px 0 0 -50px; transform-style: preserve-3d; }
 .k-lib-globe u { display: block; animation: k-face 80s linear infinite paused; }
 .k-lib-globe[data-run] u { animation-play-state: running; }
-.k-lib-globe img { width: 100px; height: 100px; object-fit: cover; background: var(--panel); transition: opacity .6s, filter .6s, scale .6s cubic-bezier(.22,1,.36,1); }
+.k-lib-globe img { width: 100px; height: 100px; object-fit: cover; object-position: 50% 30%; background: var(--panel); transition: opacity .6s, filter .6s, scale .6s cubic-bezier(.22,1,.36,1); }
 .k-lib-globe img[data-off] { opacity: .42; scale: .86; }
 .k-parts { position: absolute; z-index: 3; left: 24px; bottom: 0; display: grid; gap: 12px; }
 .k-parts button { display: flex; align-items: center; gap: 12px; text-align: left; }
@@ -380,11 +380,6 @@
 .k-slide-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .k-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .45), transparent 26% 70%, rgb(0 0 0 / .45)); pointer-events: none; }
 .k-slide-name { position: absolute; z-index: 1; left: 24px; top: 20px; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; }
-.k-slide .k-btn { position: absolute; z-index: 1; left: 24px; bottom: 24px; }
-.k-film { margin: auto; padding: 0; background: transparent; max-width: none; max-height: none; width: fit-content; }
-.k-film::backdrop { background: rgb(0 0 0 / .86); }
-.k-film video { max-width: min(94vw, 1280px); max-height: 82vh; display: block; background: #000; }
-.k-film .k-btn { margin: 12px auto 0; display: flex; }
 
 /* Questions */
 .k-faq-list > div { border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
@@ -549,7 +544,7 @@
   .k-bars { gap: 24px; padding-top: 0; } .k-ladder { height: auto; grid-template-columns: 1fr; border: 0; } .k-ladder li { height: auto; flex-direction: row; gap: 12px; width: calc(50% + var(--i) * 10%); min-width: 230px; padding: 10px 12px; } .k-ladder span { margin: 0; }
   .k-kept { height: 760px; padding-top: 64px; } .k-kept::before { left: 60px; right: 0; top: 224px; height: 420px; } .k-legend { margin-top: 24px; flex-direction: column; }
   .k-kept-axis::after, .k-kept-line { left: 60px; right: 0; } .k-kept-x { left: calc(60px + (100% - 76px) * var(--n)); } .k-kept-note { bottom: 64px; }
-  .k-reel-track { --w: calc(100% - 40px); } .k-slide { aspect-ratio: 4 / 5; } .k-slide-name { left: 16px; top: 14px; } .k-slide .k-btn { left: 16px; bottom: 16px; } .k-story-grid { margin-top: 32px; }
+  .k-reel-track { --w: calc(100% - 40px); } .k-slide { aspect-ratio: 4 / 5; } .k-slide-name { left: 16px; top: 14px; } .k-story-grid { margin-top: 32px; }
   .k-closing { padding: 112px 0; } .k-closing-icons { gap: 10px; } .k-closing-icons svg { width: 26px; height: 26px; }
   .k-rail-l { left: 12px; } .k-rail-r { right: 12px; }
   .k-footer { padding: 72px 0 24px; } .k-footer > .k-wrap { padding-inline: 24px; } .k-ghost { max-width: 100%; }

@@ -20,7 +20,8 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 ## Structure
 - `src/components/house/`: front-page sections. `src/components/chrome/`: header, footer, page openings, colour picker.
 - `src/styles/house.css`: every `k-*` class, with tablet and phone rules at the end. These sit outside Tailwind's layers, so they win over utilities.
-- `public/house/`: tiles and looks cut from published KORE photography, and `walk-study.png` (165 frames, 96x108, 15 across).
+- `public/house/walk-study.png` (165 frames, 96x108, 15 across). `public/people/`: face crops from the site's own films.
+- Release gallery: `src/components/house/releases.tsx`. It lists products set to "live" in Admin > Products.
 - Fonts are self-hosted: Newsreader, Inter, Geist Mono.
 
 ## Copy rules

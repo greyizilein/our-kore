@@ -47,17 +47,18 @@ export function Doors() {
 type Part = { id: string; label: string; Icon: typeof I.Clip; big: string; line: string; record: [string, string][]; tags: string[]; match: string[] };
 
 const PARTS: Part[] = [
-  { id: "stand", label: "Standing", Icon: I.Tee, big: "Stand", line: "The cut starts with how you hold yourself.", record: [["worn", "standing"], ["cut", "to your measurements"]], tags: ["Walking", "Sitting"], match: ["01", "03", "05"] },
-  { id: "walk", label: "Walking", Icon: I.Steps, big: "Walk", line: "Cloth should move when you do, and settle when you stop.", record: [["worn", "walking"], ["ease", "through the stride"]], tags: ["Standing", "Sitting"], match: ["07", "12", "13"] },
-  { id: "sit", label: "Sitting", Icon: I.House, big: "Sit", line: "Comfort is checked seated, not only in the mirror.", record: [["worn", "seated"], ["fit", "nothing pulls"]], tags: ["Standing", "Walking"], match: ["04", "06", "09"] },
-  { id: "friends", label: "Together", Icon: I.Grid4, big: "Together", line: "Made for one person, and worn among their people.", record: [["worn", "everywhere"]], tags: ["Walking"], match: ["14", "15", "16"] },
-  { id: "measure", label: "Measured", Icon: I.Tape, big: "Your numbers", line: "Save your measurements once and change them when you do.", record: [["sizes", "XS to 3XL"], ["made", "to order"]], tags: ["Making"], match: ["02", "08"] },
-  { id: "make", label: "Making", Icon: I.Thread, big: "By hand", line: "A person cuts it, sews it and checks it.", record: [["made", "to order"], ["checked", "by a maker"]], tags: ["Measured"], match: ["10", "11", "17"] },
+  { id: "stand", label: "Standing", Icon: I.Tee, big: "Stand", line: "The cut starts with how you hold yourself.", record: [["worn", "standing"], ["cut", "to your measurements"]], tags: ["Walking", "Sitting"], match: ["01", "03", "05", "face-09", "face-10"] },
+  { id: "walk", label: "Walking", Icon: I.Steps, big: "Walk", line: "Cloth should move when you do, and settle when you stop.", record: [["worn", "walking"], ["ease", "through the stride"]], tags: ["Standing", "Sitting"], match: ["07", "12", "13", "face-02"] },
+  { id: "sit", label: "Sitting", Icon: I.House, big: "Sit", line: "Comfort is checked seated, not only in the mirror.", record: [["worn", "seated"], ["fit", "nothing pulls"]], tags: ["Standing", "Walking"], match: ["04", "06", "09", "face-06"] },
+  { id: "friends", label: "Together", Icon: I.Grid4, big: "Together", line: "Made for one person, and worn among their people.", record: [["worn", "everywhere"]], tags: ["Walking"], match: ["14", "15", "16", "face-05", "face-04"] },
+  { id: "measure", label: "Measured", Icon: I.Tape, big: "Your numbers", line: "Save your measurements once and change them when you do.", record: [["sizes", "XS to 3XL"], ["made", "to order"]], tags: ["Making"], match: ["02", "08", "face-01", "face-08"] },
+  { id: "make", label: "Making", Icon: I.Thread, big: "By hand", line: "A person cuts it, sews it and checks it.", record: [["made", "to order"], ["checked", "by a maker"]], tags: ["Measured"], match: ["10", "11", "17", "face-03", "face-07", "face-11"] },
 ];
 
-const FACES = Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(2, "0"));
-// Forty places on the globe, seventeen faces, spread so neighbours differ.
-const TILES = Array.from({ length: 40 }, (_, i) => FACES[(i * 5) % FACES.length]);
+const two = (i: number) => String(i + 1).padStart(2, "0");
+const FACES = [...Array.from({ length: 17 }, (_, i) => `/people/${two(i)}.webp`), ...Array.from({ length: 11 }, (_, i) => `/photos/face-${two(i)}.webp`)];
+// Forty places on the globe, spread so that neighbours differ.
+const TILES = Array.from({ length: 40 }, (_, i) => FACES[(i * 9) % FACES.length]);
 const RINGS = 5;
 const PER = TILES.length / RINGS;
 
@@ -73,7 +74,7 @@ function Library({ match }: { match: string[] }) {
             const lon = ((i % PER) + (ring % 2) / 2) * (360 / PER);
             return (
               <span key={i} style={{ transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(var(--r)) rotateX(${lat}deg)` }}>
-                <u style={{ animationDelay: `${(-80 * (360 - lon)) / 360}s` }}><img src={`/people/${t}.webp`} alt="" loading="lazy" decoding="async" width="84" height="84" data-off={!match.includes(t) || undefined} /></u>
+                <u style={{ animationDelay: `${(-80 * (360 - lon)) / 360}s` }}><img src={t} alt="" loading="lazy" decoding="async" width="84" height="84" data-off={!match.some((m) => t.endsWith(`/${m}.webp`)) || undefined} /></u>
               </span>
             );
           })}
@@ -138,11 +139,11 @@ export function Wardrobe() {
 // ---------------------------------------------------------------------------
 
 const LOOKS = [
-  { id: "03", name: "On the street" },
-  { id: "05", name: "By the river" },
-  { id: "12", name: "In the city" },
-  { id: "14", name: "With friends" },
-  { id: "01", name: "Out in the sun" },
+  { id: "face-04", name: "In gold" },
+  { id: "face-02", name: "In stripes" },
+  { id: "face-03", name: "In his cap" },
+  { id: "face-06", name: "At home" },
+  { id: "face-05", name: "Off duty" },
 ];
 const LIFE = ["Assigned", "In the atelier", "Made", "Verified", "Dispatched", "Owned"];
 
@@ -151,7 +152,7 @@ function CardCut() {
     <div className="k-card">
       <div className="k-card-top"><span>Made to order</span><span><b>1</b> / 1</span></div>
       <div className="k-meter"><i style={{ width: "100%" }} /></div>
-      <div className="k-card-row"><img src="/people/04.webp" alt="" /><p>Principle II, your body is the standard</p><em>Your fit</em></div>
+      <div className="k-card-row"><img src="/photos/face-04.webp" alt="" /><p>Principle II, your body is the standard</p><em>Your fit</em></div>
       <p className="k-marked">
         <span>Every cut is </span><mark>precise and made to order</mark><span>. It fits. It is balanced. You save your height, chest, waist, hips, inseam and shoulder once, and </span><mark style={{ transitionDelay: ".5s" }}>the atelier works from your numbers</mark><span>, not from an average. If your body changes, change the numbers. The next piece will follow them, and a piece you already own can come home to be refitted.</span>
       </p>
@@ -171,10 +172,10 @@ function CardLooks() {
     <div className="k-card k-card-looks">
       <div className="k-card-top"><span>Worn your way</span><span><b>{i + 1}</b> / {LOOKS.length}</span></div>
       <div className="k-looks">
-        <div className="k-look-img">{LOOKS.map((x, n) => <img key={x.id} src={`/people/${x.id}.webp`} alt="" data-on={n === i || undefined} loading="lazy" />)}</div>
+        <div className="k-look-img">{LOOKS.map((x, n) => <img key={x.id} src={`/photos/${x.id}.webp`} alt="" data-on={n === i || undefined} loading="lazy" />)}</div>
         <div className="k-look-list" role="group" aria-label="Places">
           {LOOKS.map((x, n) => (
-            <button key={x.id} type="button" aria-pressed={n === i} onClick={() => setI(n)}><i style={{ backgroundImage: `url(/people/${x.id}.webp)`, backgroundSize: "cover" }} />{x.name}</button>
+            <button key={x.id} type="button" aria-pressed={n === i} onClick={() => setI(n)}><i style={{ backgroundImage: `url(/photos/${x.id}.webp)`, backgroundSize: "cover" }} />{x.name}</button>
           ))}
           <p className="k-small k-dim">{l.name}. The same person, a different day.</p>
         </div>
@@ -188,7 +189,7 @@ function CardLife() {
     <div className="k-card">
       <div className="k-card-top"><span>Piece passport, example</span><span><b>6</b> / 6</span></div>
       <div className="k-meter"><i style={{ width: "100%" }} /></div>
-      <div className="k-card-row"><img src="/people/07.webp" alt="" /><p>Your piece</p><em>Registered</em></div>
+      <div className="k-card-row"><img src="/photos/face-02.webp" alt="" /><p>Your piece</p><em>Registered</em></div>
       <ol className="k-life">
         {LIFE.map((s, i) => <li key={s} style={{ animationDelay: `${150 + i * 130}ms` }}><i /><span>{s}</span><small className="k-mono">Step {i + 1}</small></li>)}
       </ol>
