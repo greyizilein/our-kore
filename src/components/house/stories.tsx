@@ -7,22 +7,21 @@ import { Arrow, motionAllowed, useOnScreen } from "./bits";
 import { FAQ } from "./faq-data";
 import * as I from "./icons";
 
-type Story = { quote: string; who: string; role: string; film: string; name: string; at?: string; to: "/manifesto" | "/atelier" | "/system"; cta: string };
+type Story = { quote: string; who: string; role: string; film: string; at?: string; to: "/manifesto" | "/atelier" | "/system"; cta: string };
 
-// Words from KORE's own manifesto and founder. No invented customers.
 const STORIES: Story[] = [
-  { quote: "We couldn't find the right thing to wear. So we started making clothes for the ones who play favourites.", who: "The manifesto", role: "Why KORE began", film: "hero", name: "Seated", at: "50% 22%", to: "/manifesto", cta: "Read the manifesto" },
-  { quote: "Your body is the standard. Every cut is precise and made to order.", who: "The manifesto", role: "Principle II", film: "tailor", name: "At the table", at: "50% 40%", to: "/atelier", cta: "Visit the atelier" },
-  { quote: "We don't intend to be popular. We want to sell perfectly good clothes that'll last a really long time.", who: "Grey, Izilein", role: "Founder, KORE", film: "walk", name: "On foot", at: "50% 60%", to: "/manifesto", cta: "Read the manifesto" },
-  { quote: "All are engineered to last, stubbornly.", who: "The manifesto", role: "Principle I", film: "reel1", name: "Weather", at: "50% 22%", to: "/system", cta: "See the system" },
-  { quote: "The customer is the brand. The name is our business.", who: "The manifesto", role: "Principle III", film: "face-studio", name: "In person", at: "50% 40%", to: "/system", cta: "See the system" },
-  { quote: "It fits. It's balanced. It feels so... so... very cool.", who: "The manifesto", role: "Principle II", film: "face-yellow", name: "In yellow", at: "50% 38%", to: "/atelier", cta: "Visit the atelier" },
-  { quote: "Repair, don't replace. We don't restock, we re-create.", who: "The manifesto", role: "Principle V", film: "reel2", name: "Crossing", at: "50% 20%", to: "/manifesto", cta: "Read the manifesto" },
-  { quote: "A KORE damaged product returns home.", who: "The manifesto", role: "Principle V", film: "handstitch", name: "By hand", at: "50% 50%", to: "/manifesto", cta: "Read the manifesto" },
+  { quote: "Worth is derived from fit, material intelligence, construction, functional utility, and the KORE experience of ownership. Only 1 out of every 44 million people on Earth will ever own KORE, and we're fine with that. We don't intend to be popular; we want to sell perfectly good clothes that'll last a really long time.", who: "Grey, Izilein", role: "Founder, KORE", film: "walk", at: "50% 60%", to: "/manifesto", cta: "Read Manifesto" },
+  { quote: "We started KORE because we couldn't find the right thing to wear.", who: "The KORE Manifesto", role: "Five principles", film: "hero", at: "50% 22%", to: "/manifesto", cta: "Read Manifesto" },
+  { quote: "Every cut is precise and made to order. It fits. It's balanced. It feels so... so... very cool.", who: "Your body is the standard", role: "Principle II", film: "tailor", at: "50% 40%", to: "/atelier", cta: "The Atelier" },
+  { quote: "We release outfits in collections with minimal choice variants. All are engineered to last, stubbornly.", who: "Less, is more", role: "Principle I", film: "reel1", at: "50% 22%", to: "/system", cta: "The System" },
+  { quote: "Long-staple fibres, mineral dyes, parts that patinas. The customer is the brand. The name is our business.", who: "Real Material Intelligence", role: "Principle III", film: "face-studio", at: "50% 40%", to: "/system", cta: "The System" },
+  { quote: "We favour new artists, a few named ateliers, and provide you full traceability from fibre to finish.", who: "Transparent Processes", role: "Principle IV", film: "face-yellow", at: "50% 38%", to: "/atelier", cta: "The Atelier" },
+  { quote: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home.", who: "Repair, don't replace", role: "Principle V", film: "reel2", at: "50% 20%", to: "/manifesto", cta: "Read Manifesto" },
+  { quote: "KORE is ushering in a new era of ownership. Once you own your KORE, no one else will ever own an identical KORE product.", who: "The Atelier", role: "Every KORE piece carries its maker", film: "handstitch", at: "50% 50%", to: "/atelier", cta: "The Atelier" },
 ];
 
 export function Stories() {
-  const title = usePageText("home", "stories.title", "Made for people who play favourites");
+  const title = usePageText("home", "stories.title", "The KORE films");
   const [i, setI] = useState(0);
   const [ref, onScreen] = useOnScreen<HTMLElement>("-20% 0px");
   // The reel moves on by itself. It waits while someone is pointing at it or tabbing through it.
@@ -50,7 +49,7 @@ export function Stories() {
     >
       <div className="k-wrap">
         <h2 className="k-h1">{title}</h2>
-        <Link to="/journal" className="k-btn k-btn-soft">Read the journal <Arrow /></Link>
+        <Link to="/journal" className="k-btn k-btn-soft">The Journal <Arrow /></Link>
         <div className="k-story-grid" onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }} onPointerLeave={() => setHeld(false)}>
           <div className="k-story-text">
             <div key={i} className="k-story-in" aria-live={held ? "polite" : "off"}>
@@ -77,7 +76,6 @@ export function Stories() {
                   {k === i
                     ? <LazyVideo src={`/media/${x.film}.mp4`} className="k-slide-media" position={x.at} />
                     : <img src={`/posters/${x.film}.jpg`} alt="" loading="lazy" className="k-slide-media" style={{ objectPosition: x.at }} />}
-                  <span className="k-slide-name">{x.name}</span>
                 </div>
               ))}
             </div>
@@ -125,38 +123,34 @@ export function Questions({ hash }: { hash?: string }) {
 
 // ---------------------------------------------------------------------------
 
-const WORDS = ["longer", "daily", "your way", "for life"];
 const PARTS = [
-  { Icon: I.OuterShirt, name: "Outer shirt" }, { Icon: I.Tee, name: "Inner layer" }, { Icon: I.Trouser, name: "Trouser" }, { Icon: I.Clip, name: "Clip buttons" },
-  { Icon: I.Cuff, name: "Round cuffs" }, { Icon: I.Pocket, name: "Hidden pocket" }, { Icon: I.Thread, name: "Mended for life" },
+  { Icon: I.Mark, name: "Intelligent" }, { Icon: I.Tape, name: "Engineered" }, { Icon: I.Thread, name: "Luxurious" }, { Icon: I.Grid4, name: "Modular layering" },
+  { Icon: I.Weave, name: "Architectural cut" }, { Icon: I.Rack, name: "Wardrobe systems" }, { Icon: I.House, name: "Limited production" },
 ];
 
 export function Closing() {
-  const l1 = usePageText("home", "close.line1", "Own fewer clothes.");
-  const l2 = usePageText("home", "close.line2", "Wear them");
-  const [word, setWord] = useState(WORDS[0]);
+  const eyebrow = usePageText("home", "membership.eyebrow", "Membership");
+  const title = usePageText("home", "membership.title", "For the wardrobe you'll keep ten years.");
+  const body = usePageText("home", "membership.body", "Members access new collections, discounted repairs, recraftings upon damage, and access to special editions ever open to a global 25-member circle. All in fit sizes, personal preferences and the KORE-class taste.");
+  const cta = usePageText("home", "membership.cta", "Become a member");
+  const speak = usePageText("home", "hero.cta.secondary", "Speak to KORE");
+  // The last two words type themselves once the section is reached.
+  const cut = title.split(" ").slice(0, -2).join(" ");
+  const end = title.split(" ").slice(-2).join(" ");
+  const [typed, setTyped] = useState(end.length);
+  const [ref, on] = useOnScreen<HTMLElement>("-10% 0px");
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!motionAllowed()) return;
-    let i = 0;
-    let len = WORDS[0].length;
-    let dir = -1;
-    let t: ReturnType<typeof setTimeout>;
-    const step = () => {
-      len += dir;
-      setWord(WORDS[i].slice(0, len));
-      let wait = dir > 0 ? 75 : 45;
-      if (len === 0) { dir = 1; i = (i + 1) % WORDS.length; wait = 250; }
-      else if (dir > 0 && len === WORDS[i].length) { dir = -1; wait = 2600; }
-      t = setTimeout(step, wait);
-    };
-    t = setTimeout(step, 2600);
-    return () => clearTimeout(t);
-  }, []);
+    if (!on || !motionAllowed()) return;
+    let n = 0;
+    setTyped(0);
+    const t = setInterval(() => { n += 1; setTyped(n); if (n >= end.length) clearInterval(t); }, 75);
+    return () => { clearInterval(t); setTyped(end.length); };
+  }, [on, end]);
 
   return (
-    <section className="k-closing" data-tone="paper">
+    <section className="k-closing" data-tone="paper" ref={ref}>
       <i className="k-rail k-rail-l" aria-hidden /><i className="k-rail k-rail-r" aria-hidden />
       <div className="k-wrap">
         <div className="k-closing-icons">
@@ -164,10 +158,12 @@ export function Closing() {
             <button key={p.name} type="button" aria-label={p.name} onClick={() => navigate({ to: "/", hash: "wardrobe" })}><p.Icon size={32} /><span>{p.name}</span></button>
           ))}
         </div>
-        <h2 className="k-h1"><span className="sr-only">{l1} {l2} longer.</span><span aria-hidden>{l1}<br />{l2} <u>{word || "\u200b"}</u><i className="k-caret" /></span></h2>
+        <p className="k-mono k-dim mb-4">{eyebrow}</p>
+        <h2 className="k-h1"><span className="sr-only">{title}</span><span aria-hidden>{cut}<br /><u>{end.slice(0, typed) || "\u200b"}</u><i className="k-caret" /></span></h2>
+        <p className="k-lead max-w-[720px] mx-auto">{body}</p>
         <div className="k-row k-mid">
-          <Link to="/collection" className="k-btn k-btn-ink">View the collection</Link>
-          <Link to="/contact" className="k-btn k-btn-soft">Talk to us</Link>
+          <Link to="/membership" className="k-btn k-btn-ink">{cta}</Link>
+          <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="k-btn k-btn-soft">{speak}</a>
         </div>
       </div>
     </section>

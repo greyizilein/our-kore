@@ -2,7 +2,6 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useCartCount } from "@/lib/cart-store";
-import { DEFAULT_COLLECTIONS } from "@/lib/collections";
 import { usePageText } from "@/lib/cms/page-content";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Arrow, Logo } from "@/components/house/bits";
@@ -10,14 +9,12 @@ import { ThemePanelBody, ThemeSwitch } from "./theme-switch";
 
 type Item = { label: string; note: string; to: string; params?: Record<string, string> };
 
-const STATUS_NOTE = { showing: "Now showing", next: "Next chapter", atelier: "In the atelier", archived: "Archive" } as const;
-
 const MENUS: { label: string; items: Item[] }[] = [
   {
     label: "Collections",
     items: [
-      ...DEFAULT_COLLECTIONS.map((c) => ({ label: c.name, note: STATUS_NOTE[c.status], to: "/collection/$slug", params: { slug: c.slug } })),
-      { label: "All collections", note: "The full gallery", to: "/collection" },
+      { label: "Inventory", note: "Live count", to: "/inventory" },
+      { label: "All collections", note: "A gallery of art, worn daily.", to: "/collection" },
     ],
   },
   {
@@ -32,7 +29,7 @@ const MENUS: { label: string; items: Item[] }[] = [
   {
     label: "Members",
     items: [
-      { label: "Membership", note: "The KORE circles", to: "/membership" },
+      { label: "Membership", note: "The Circle & memberships", to: "/membership" },
       { label: "My space", note: "Pieces, orders, measurements", to: "/dashboard" },
       { label: "Bag", note: "What you have chosen", to: "/cart" },
     ],
@@ -49,14 +46,14 @@ function Chevron() {
 }
 
 export function Announcement() {
-  const text = usePageText("home", "bar.text", "The first KORE release is on its way:");
-  const cta = usePageText("home", "bar.cta", "See the gallery");
+  const text = usePageText("home", "bar.text", "Shipping worldwide");
+  const cta = usePageText("home", "bar.cta", "Enter the collection");
   const [shut, setShut] = useState(false);
   useEffect(() => { try { setShut(sessionStorage.getItem("kore.bar") === "shut"); } catch { /* private mode */ } }, []);
   if (shut) return null;
   return (
     <div className="k-bar k-mono">
-      <Link to="/" hash="releases">
+      <Link to="/collection">
         <span>{text}</span> <b>{cta}</b>
       </Link>
       <button

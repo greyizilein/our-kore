@@ -29,3 +29,7 @@ export function useReleased() {
   }, [fetcher]);
   return items;
 }
+
+/** Collections with a piece on show. Names and colours stay hidden otherwise. */
+export const onShowOnly = <T extends { slug: string }>(collections: T[], items: Product[] | null) =>
+  collections.filter((c) => items?.some((p) => p.collection === c.slug));

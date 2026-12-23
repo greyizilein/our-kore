@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -12,16 +13,14 @@ import { Room } from "./room";
 
 const TABS: { id: Kind | "all"; label: string; Icon: typeof I.All }[] = [
   { id: "all", label: "Everything", Icon: I.All },
-  { id: "piece", label: "Pieces", Icon: I.OuterShirt },
-  { id: "collection", label: "Collections", Icon: I.Rack },
   { id: "journal", label: "Journal", Icon: I.Book },
   { id: "house", label: "House", Icon: I.House },
   { id: "help", label: "Help", Icon: I.Mark },
 ];
 
-const KIND_ICON = { piece: I.OuterShirt, collection: I.Rack, journal: I.Book, house: I.House, help: I.Mark };
+const KIND_ICON = { piece: I.Mark, collection: I.Rack, journal: I.Book, house: I.House, help: I.Mark };
 
-const EXAMPLES = ["How do repairs work", "When is the first release", "Who makes KORE", "Which sizes do you make", "Can I pass a piece on"];
+const EXAMPLES = ["How do repairs work", "Who makes KORE", "Can I pass a piece on", "The Circle", "Manifesto"];
 
 /** Digits roll like a counter when the number changes. */
 function Rolling({ value }: { value: number }) {
@@ -35,10 +34,12 @@ function Rolling({ value }: { value: number }) {
 }
 
 export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
-  const title = usePageText("home", "top.title", "The wardrobe that thinks with you");
-  const sub = usePageText("home", "top.sub", "Intelligent casualwear, made to order and limited by design.");
-  const cta = usePageText("home", "top.cta", "View the collection");
+  const title = usePageText("home", "hero.title", "Intelligent casualwear.");
+  const sub = usePageText("home", "hero.subhead", "Intelligent wardrobe systems: engineered for the people who already know what they want, and for the ones learning to.");
+  const cta = usePageText("home", "hero.cta.primary", "Enter the collection");
 
+  const eyebrow = usePageText("home", "hero.eyebrow", "SS / 26 — The Forme");
+  const speak = usePageText("home", "hero.cta.secondary", "Speak to KORE");
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(EXAMPLES[0]);
@@ -95,9 +96,11 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
     <section className="k-hero" data-tone="brand" data-first>
       <Room />
       <div className="k-wrap k-hero-in">
+        <p className="k-mono mb-4">{eyebrow}</p>
         <h1 className="k-h1">{title}</h1>
         <p className="k-body k-hero-sub">{sub}</p>
         <Link to="/collection" className="k-btn k-btn-s k-btn-solid k-hero-cta">{cta} <Arrow /></Link>
+        <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="k-btn k-btn-s k-btn-soft k-hero-cta ml-2">{speak}</a>
 
         <div className="k-ask" id="ask" onPointerDown={take} onKeyDown={take}>
           <div className="k-ask-tabs" role="group" aria-label="Look in">
@@ -118,7 +121,7 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
               <button type="button" className="k-icon k-hide-s" aria-label="Try another search" title="Try another search" onClick={() => { example.current = (example.current + 1) % EXAMPLES.length; setMode("search"); setTab("all"); setQuery(EXAMPLES[example.current]); }}><I.Dice /></button>
               <button type="submit" className="k-icon k-icon-brand" aria-label={mode === "search" ? "Open the first result" : "Open the passport"} title={mode === "search" ? "Open the first result" : "Open the passport"}><I.Search /></button>
             </div>
-            <p className="k-mono k-dim">{mode === "search" ? "Pieces, collections, journal and help" : "Every registered piece has its own page"}</p>
+            <p className="k-mono k-dim">{mode === "search" ? "Journal, house and help" : "Every registered piece has its own page"}</p>
             <div className="k-ask-tools">
               <div className="k-seg" role="group" aria-label="Mode">
                 <button type="button" aria-pressed={mode === "search"} onClick={() => setMode("search")}>Search</button>
@@ -162,7 +165,7 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
               ) : tab === "journal" && !index.some((e) => e.kind === "journal") ? (
                 <p className="k-ask-none">No journal entries to show yet. <button type="button" onClick={() => setTab("all")}>Search everything</button></p>
               ) : (
-                <p className="k-ask-none">Nothing matches that. Try a colour, a piece or a question, or <Link to="/contact">ask a person</Link>.</p>
+                <p className="k-ask-none">Nothing matches that. Try another word, or <Link to="/contact">ask a person</Link>.</p>
               )}
             </div>
           </form>

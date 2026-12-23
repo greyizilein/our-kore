@@ -1,14 +1,14 @@
 export type Faq = { q: string; a: string; link: { label: string; to: string; params?: Record<string, string> } };
 
-/** Answers use only what KORE already says publicly on its own pages. */
+/** Each answer is KORE's own wording from elsewhere on the site. */
 export const FAQ: Faq[] = [
-  { q: "What is KORE?", a: "KORE is a clothing house for intelligent casualwear. We release small collections where every piece is designed to work with the next one.", link: { label: "Read the manifesto", to: "/manifesto" } },
-  { q: "When is the first release?", a: "We have not announced a date. Each piece appears in the release gallery on this site on the day it is released.", link: { label: "See the gallery", to: "/" } },
-  { q: "Is KORE made to order?", a: "Yes. Every cut is made to order. Save your measurements in My space and the atelier works from them.", link: { label: "Add your measurements", to: "/dashboard" } },
-  { q: "Which sizes do you make?", a: "Seven sizes, from XS to 3XL, each one made to order.", link: { label: "Add your measurements", to: "/dashboard" } },
-  { q: "What happens if I damage a piece?", a: "Send it home. KORE mends for life: we repair or re-create a damaged piece rather than sell you a replacement.", link: { label: "Our five principles", to: "/manifesto" } },
-  { q: "Will you restock a collection?", a: "No. Once a variant reaches its limit we stop making it.", link: { label: "See every collection", to: "/collection" } },
-  { q: "How do I check that a KORE piece is real?", a: "Each registered piece carries a code. Scan it, or choose Passport in the search box at the top of this page and type it in.", link: { label: "Open my pieces", to: "/dashboard" } },
-  { q: "Can I pass a piece on?", a: "Yes. The owner's record can be handed down with the piece, and the piece can be refitted for the person who wears it next.", link: { label: "About the atelier", to: "/atelier" } },
-  { q: "Do you ship outside Nigeria?", a: "Yes, KORE ships worldwide. Message us with your city and we will tell you how it travels.", link: { label: "Talk to us", to: "/contact" } },
+  { q: "What is KORE?", a: "Intelligent wardrobe systems: engineered for the people who already know what they want, and for the ones learning to.", link: { label: "Read Manifesto", to: "/manifesto" } },
+  { q: "When is the next release?", a: "Each collection is released periodically. Each piece is intentional.", link: { label: "The collections", to: "/collection" } },
+  { q: "Is KORE made to order?", a: "Every cut is precise and made to order.", link: { label: "My space", to: "/dashboard" } },
+  { q: "How do repairs work?", a: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home.", link: { label: "Read Manifesto", to: "/manifesto" } },
+  { q: "Will you restock?", a: "Once a variant has reached limit production number, we cease creating that KORE. But all created versions can be recreated over and over again with the exact same specifications.", link: { label: "The Atelier", to: "/atelier" } },
+  { q: "Can I pass a piece on?", a: "A parent can will their KORE to their child, and the product can continually be redesigned to fit, throughout that child's lifetime.", link: { label: "The Atelier", to: "/atelier" } },
+  { q: "Who makes KORE?", a: "Every KORE piece carries its maker. Four houses, three continents, paid above market.", link: { label: "The Atelier", to: "/atelier" } },
+  { q: "What is The Circle?", a: "Globally capped at 25 members. A seat in The Circle is not bought — it is earned and held.", link: { label: "Membership", to: "/membership" } },
+  { q: "How do I reach you?", a: "Reach the atelier. We answer within a day.", link: { label: "Speak to KORE", to: "/contact" } },
 ];

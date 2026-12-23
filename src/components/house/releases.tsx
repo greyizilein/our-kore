@@ -8,8 +8,8 @@ import { Arrow } from "./bits";
 const WAITING = ["05", "06", "07", "08"];
 
 export function Releases() {
-  const title = usePageText("home", "releases.title", "The release gallery");
-  const body = usePageText("home", "releases.body", "Each piece appears here on the day it is released.");
+  const title = usePageText("home", "releases.title", "New Release");
+  const body = usePageText("home", "releases.body", "Each collection is released periodically. Each piece is intentional.");
   const items = useReleased();
   return (
     <section className="k-sec k-releases" id="releases" data-tone="paper">

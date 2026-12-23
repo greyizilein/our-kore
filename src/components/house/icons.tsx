@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// KORE's own line icons: the parts of a FORMME set, drawn on a 16 unit grid.
+// KORE's own line icons, drawn on a 16 unit grid.
 
 type P = { size?: number };
 const make = (children: ReactNode) =>
@@ -12,13 +12,8 @@ const make = (children: ReactNode) =>
     );
   };
 
-export const OuterShirt = make(<path d="M5.5 2 8 4l2.5-2L14 4.5V11h-2.5V14h-7v-3H2V4.5zM8 4v10M9.5 6.5h.01M9.5 9h.01M9.5 11.5h.01" />);
-export const Tee = make(<path d="M5.5 2.5C6 4 7 4.5 8 4.5s2-.5 2.5-2L14.5 5 13 8l-1.5-.7V13.5h-7V7.3L3 8 1.5 5z" />);
-export const Trouser = make(<path d="M4 2h8l1 11.5H9L8 6.5 7 13.5H3zM4 4h8M3.2 12h4M8.9 12h4" />);
 export const Weave = make(<path d="M2 5h2.5M6.5 5h5M13.5 5h.5M2 8h.5M4.5 8h5M11.5 8H14M2 11h2.5M6.5 11h5M13.5 11h.5M5.5 2v1M5.5 7v2M5.5 13v1M10.5 4v2M10.5 10v2M8 2v4M8 10v4" />);
 export const Clip = make(<><circle cx="8" cy="8" r="6" /><circle cx="8" cy="8" r="3.5" /><circle cx="8" cy="8" r=".6" fill="currentColor" /></>);
-export const Cuff = make(<><path d="M4.5 2v7M11.5 2v7M2.5 9h11v5h-11z" /><circle cx="6" cy="11.5" r=".7" fill="currentColor" /><circle cx="10" cy="11.5" r=".7" fill="currentColor" /></>);
-export const Pocket = make(<path d="M3 2v12h10V2M5.5 4.5l3 7M7 4l3 7M6 6l1.2-.5M6.8 8 8 7.5M7.6 10l1.2-.5" />);
 export const Tape = make(<path d="M2 5.5h12v5H2zM4.5 5.5V8M7 5.5v3M9.5 5.5V8M12 5.5v3" />);
 export const Thread = make(<path d="M4.5 2h7M4.5 14h7M5.5 2v12M10.5 2v12M5.5 5l5 1.5M5.5 7.5l5 1.5M5.5 10l5 1.5" />);
 export const Needle = make(<path d="M13.5 2.5 3 13M13.5 2.5c-1.5 0-2.5 1-2.5 2.5M11 5C8 3 5 4 4.5 6.5S7 10 9 9.5s4 .5 4 2.5" />);

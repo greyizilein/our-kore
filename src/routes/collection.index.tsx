@@ -8,6 +8,8 @@ import { getSiteContent } from "@/lib/cms.functions";
 import { PageHero } from "@/components/chrome/page-hero";
 import { Arrow } from "@/components/house/bits";
 import { Closing } from "@/components/house/stories";
+import { onShowOnly, useReleased } from "@/lib/released";
+import { Releases } from "@/components/house/releases";
 import { usePageText } from "@/lib/cms/page-content";
 
 export const Route = createFileRoute("/collection/")({
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/collection/")({
   head: () => ({
     meta: [
       { title: "Collections | KORE" },
-      { name: "description", content: "The KORE collections — small sets, considered cuts, released only when fully resolved." },
+      { name: "description", content: "KORE offers four major collections with limited variants under each collection." },
       { property: "og:title", content: "Collections — KORE" },
       { property: "og:description", content: "Walk the gallery. Each collection is a chapter, not a season." },
     ],
@@ -38,10 +40,13 @@ function GalleryPage() {
       .catch(() => {});
   }, [fetchContent]);
 
+  const shown = onShowOnly(collections, useReleased());
+
   return (
     <SiteShell padTop={false}>
       <PageHero eyebrow={cEyebrow} title={cTitle} subtitle={cSubtitle} media="/media/face-grey.mp4" position="50% 30%" />
-      {collections.map((c, i) => <CollectionBlock key={c.slug} collection={c} eager={i === 0} flip={i % 2 === 1} />)}
+      {shown.map((c, i) => <CollectionBlock key={c.slug} collection={c} eager={i === 0} flip={i % 2 === 1} />)}
+      {!shown.length && <Releases />}
       <Closing />
     </SiteShell>
   );
@@ -57,10 +62,10 @@ function CollectionBlock({ collection: c, eager, flip }: { collection: Collectio
           <p className="k-mono k-dim">[{c.numeral}] {c.tagline.replace(" — ", ", ")}</p>
           <h2 className="k-h1">{c.name}</h2>
           <p className="k-lead">{c.defaultEditorial.intro}</p>
-          <Link to="/collection/$slug" params={{ slug: c.slug }} className="k-btn k-btn-ink">Open {c.name} <Arrow /></Link>
+          <Link to="/collection/$slug" params={{ slug: c.slug }} className="k-btn k-btn-ink">Enter the room <Arrow /></Link>
           {c.variants.length > 0
             ? <div className="mt-auto pt-6 w-full"><VariantStrip collectionSlug={c.slug} variants={c.variants} palette={c.paletteHex} /></div>
-            : c.status !== "showing" && <p className="k-small k-muted">The pieces are still being drawn. They appear here when they are ready.</p>}
+            : c.status !== "showing" && <p className="k-small k-muted">In the atelier — variants forthcoming.</p>}
         </div>
         <Link to="/collection/$slug" params={{ slug: c.slug }} className="k-shot aspect-[4/5] lg:aspect-[5/6]" aria-label={`Open ${c.name}`}>
           {c.cover

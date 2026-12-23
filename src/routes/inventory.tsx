@@ -1,3 +1,4 @@
+import { useReleased } from "@/lib/released";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -39,10 +40,13 @@ function toRoman(num: number): string {
 }
 
 function InventoryPage() {
+  const released = useReleased();
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [live, setLive] = useState(false);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  // Only pieces on show are listed.
+  const shown = items.filter((i) => released?.some((p) => p.slug === i.piece_slug));
 
   const load = async () => {
     const { data } = await supabase
@@ -122,7 +126,7 @@ function InventoryPage() {
           <div className="k-mono k-dim">
             Loading inventory…
           </div>
-        ) : items.length === 0 ? (
+        ) : shown.length === 0 ? (
           <div className="bg-foreground/[0.06] p-16 text-center">
             <p className="k-lead mb-3">No active collection</p>
             <p className="text-sm text-muted-foreground">
@@ -131,7 +135,7 @@ function InventoryPage() {
           </div>
         ) : (
           <div className="space-y-px bg-border">
-            {items.map((item, idx) => {
+            {shown.map((item, idx) => {
               const pct =
                 item.total_units > 0
                   ? Math.round((item.available_units / item.total_units) * 100)
@@ -219,7 +223,7 @@ function InventoryPage() {
         )}
 
         {/* Footer note */}
-        {items.length > 0 && (
+        {shown.length > 0 && (
           <div className="k-mono mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-4 k-dim">
             <span>Counts update in real time · booked + sold considered unavailable</span>
             <span>

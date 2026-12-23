@@ -1,35 +1,19 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { usePageText } from "@/lib/cms/page-content";
-import { DEFAULT_COLLECTIONS } from "@/lib/collections";
 import { motionAllowed, useOnScreen } from "./bits";
 import * as I from "./icons";
 
 // ---------------------------------------------------------------------------
-// The house, plotted. Every value comes from KORE's own collection list.
+// The life of a piece, and of a wardrobe you keep.
 // ---------------------------------------------------------------------------
-
-const STAGE = { atelier: 1, next: 2, showing: 3, archived: 3 } as const;
-const STAGE_NAME = { atelier: "In the atelier", next: "Next chapter", showing: "Showing", archived: "Archive" } as const;
 
 const LIFE = [["Assigned", "A number is set aside for you"], ["In the atelier", "Your piece is being cut"], ["Made", "Sewing is finished"], ["Verified", "Checked against your order"], ["Dispatched", "On its way to you"], ["Owned", "Registered in your name"]];
 
 const VIEWS = [
-  { id: "chapters", label: "Collections", Icon: I.Bars, line: "Four collections are on the way. Each opens when it is ready.", note: "How far each collection has come, from the atelier to release." },
-  { id: "life", label: "Life of a piece", Icon: I.Steps, line: "Six steps take a piece from a reserved number to your name.", note: "These are the same steps you see in My space while your piece is being made." },
+  { id: "life", label: "Life of a piece", Icon: I.Steps, line: "A registered piece carries its own record.", note: "These are the same steps you see in My space while your piece is being made." },
 ] as const;
 
-function View({ id }: { id: (typeof VIEWS)[number]["id"] }) {
-  if (id === "chapters") return (
-    <div className="k-bars">
-      {DEFAULT_COLLECTIONS.map((c, i) => (
-        <Link key={c.slug} to="/collection/$slug" params={{ slug: c.slug }}>
-          <span className="k-bars-top"><b>{c.name}</b><small>{STAGE_NAME[c.status]}</small></span>
-          <span className="k-bar-row"><i data-live={c.status === "showing" || undefined} style={{ "--w": `${(STAGE[c.status] / 3) * 100}%`, animationDelay: `${i * 90}ms` } as React.CSSProperties} /><em className="k-num">{STAGE[c.status]}/3</em></span>
-        </Link>
-      ))}
-    </div>
-  );
+function View() {
   return (
     <ol className="k-ladder">
       {LIFE.map(([n, d], i) => <li key={n} style={{ "--i": i } as React.CSSProperties}><i>{i + 1}</i><span><b>{n}</b><small>{d}</small></span></li>)}
@@ -38,25 +22,19 @@ function View({ id }: { id: (typeof VIEWS)[number]["id"] }) {
 }
 
 export function Plotted() {
-  const title = usePageText("home", "plotted.title", "Small by choice, exact by habit");
-  const [i, setI] = useState(0);
-  const v = VIEWS[i];
+  const title = usePageText("home", "plotted.title", "Limited production");
+  const v = VIEWS[0];
   return (
     <section className="k-sec k-plotted" data-tone="paper">
       <div className="k-wrap k-half-wide">
         <div>
           <h2 className="k-h1">{title}</h2>
-          <p className="k-lead">A look at how the house releases and makes its work.</p>
-          <div className="k-views" role="group" aria-label="Choose a chart">
-            {VIEWS.map((x, n) => (
-              <button key={x.id} type="button" aria-pressed={n === i} aria-label={x.label} onClick={() => setI(n)}><span className="k-tile"><x.Icon /></span><span className="k-mono">{x.label}</span></button>
-            ))}
-          </div>
+          <p className="k-lead">Each collection is released periodically. Each piece is intentional. User-Specific. Non-replicable.</p>
           <p className="k-mono k-view-name">{v.label}</p>
           <p className="k-small">{v.line}</p>
           <p className="k-note">{v.note}</p>
         </div>
-        <div className="k-view" key={v.id}><View id={v.id} /></div>
+        <div className="k-view" key={v.id}><View /></div>
       </div>
     </section>
   );
@@ -72,7 +50,7 @@ const LIFETIME = 52 * YEARS;
 const MARK = 10;
 
 export function Kept() {
-  const title = usePageText("home", "kept.title", "A wardrobe you keep grows richer every year");
+  const title = usePageText("home", "kept.title", "Permanent by intent.");
   const [ref, on] = useOnScreen<HTMLElement>("-10% 0px");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [at, setAt] = useState({ x: 0, y: 0, line: 0, cross: 0, small: false });

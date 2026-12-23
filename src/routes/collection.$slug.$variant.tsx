@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useReleased } from "@/lib/released";
+import { createFileRoute, Link, notFound, Navigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useServerFn } from "@tanstack/react-start";
@@ -52,6 +53,7 @@ export const Route = createFileRoute("/collection/$slug/$variant")({
 });
 
 function VariantPage() {
+  const released = useReleased();
   const { slug, variant } = Route.useParams();
   const fetchContent = useServerFn(getSiteContent);
   const fetchProducts = useServerFn(getPublicCatalogueProducts);
@@ -77,6 +79,10 @@ function VariantPage() {
   const v = findVariant(slug, variant, collections) ?? findVariant(slug, variant)!;
   const savedPieces = piecesForVariant(slug, variant, collections);
   const pieces = catalogue && catalogue.length > 0 ? catalogue : savedPieces;
+
+  // Nothing about a collection is shown until one of its pieces is on show.
+  if (!released) return <SiteShell><div className="min-h-[70vh]" /></SiteShell>;
+  if (!released.some((p) => p.collection === slug)) return <Navigate to="/collection" replace />;
 
   return (
     <SiteShell>

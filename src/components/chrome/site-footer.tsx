@@ -12,10 +12,7 @@ const COLUMNS: { title: string; links: L[] }[] = [
   {
     title: "Collections",
     links: [
-      { label: "FORMME", to: "/collection/$slug", params: { slug: "forme" } },
-      { label: "Origin", to: "/collection/$slug", params: { slug: "origin" } },
-      { label: "Ligne", to: "/collection/$slug", params: { slug: "ligne" } },
-      { label: "Ombre", to: "/collection/$slug", params: { slug: "ombre" } },
+      { label: "All collections", to: "/collection" },
       { label: "Inventory", to: "/inventory" },
     ],
   },
@@ -41,8 +38,9 @@ const COLUMNS: { title: string; links: L[] }[] = [
 ];
 
 export function SiteFooter() {
-  const line = usePageText("footer", "line", "Imagine a wardrobe with nothing spare");
+  const line = usePageText("footer", "line", "Limited by design. Permanent by intent.");
   const legal = usePageText("footer", "copy.legal", `© ${new Date().getFullYear()} KORE. WARDROBE DESIGN SYSTEMS`);
+  const tagline = usePageText("footer", "tagline", "Intelligent casualwear. Architectural tailoring that balances structure with function, precision with comfort. Limited by design. Permanent by intent.");
   const navigate = useNavigate();
   const theme = useTheme();
   const [ask, setAsk] = useState("");
@@ -69,6 +67,8 @@ export function SiteFooter() {
           <p className="k-mono-13" data-on={ask ? "" : undefined}>Press Enter to search</p>
         </form>
 
+        <p className="k-lead max-w-[720px] mb-12">{tagline}</p>
+
         <div className="k-footer-cols">
           {COLUMNS.map((c) => (
             <section key={c.title} data-open={open === c.title || undefined}>
@@ -87,10 +87,10 @@ export function SiteFooter() {
             className="k-footer-join"
             onSubmit={(e) => {
               e.preventDefault();
-              window.open(whatsappUrl(`Hi KORE, I'm ${name.trim()}. Please tell me when the next release opens.`), "_blank", "noopener");
+              window.open(whatsappUrl(`Hi KORE, I'm ${name.trim()}. I'd like to speak to KORE.`), "_blank", "noopener");
             }}
           >
-            <label className="k-mono" htmlFor="k-join">[Hear about releases on WhatsApp]</label>
+            <label className="k-mono" htmlFor="k-join">[Speak to KORE]</label>
             <div>
               <input id="k-join" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="given-name" required maxLength={60} />
               <button type="submit" className="k-btn k-btn-s k-btn-solid">Message us</button>
