@@ -47,7 +47,7 @@ function SystemPage() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={heroEyebrow} title={<>One wardrobe,<br />one logic</>} subtitle={heroSubtitle} media="/media/walk.mp4" position="50% 60%">
+      <PageHero eyebrow={heroEyebrow} title={<>One wardrobe,<br />one logic</>} subtitle={heroSubtitle} media="/media/pattern.mp4" position="50% 30%">
         <Link to="/collection" className="k-btn k-btn-solid">See the pieces <Arrow /></Link>
       </PageHero>
 

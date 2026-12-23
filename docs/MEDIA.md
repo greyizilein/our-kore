@@ -30,7 +30,10 @@ Each source page is `https://www.pexels.com/photo/<id>/` or `https://www.pexels.
 | `media/face-studio.mp4` | video 5336775 | Front page, Contact |
 | `media/face-yellow.mp4` | video 6974185 | Front page |
 | `media/face-grey.mp4` | video 6665217 | Collections |
-| `media/handstitch.mp4` | video 5815274 | Front page |
+| `media/handstitch.mp4` | video 5815274 | Front page, Manifesto |
+| `media/cloth.mp4` | video 7452737 | Journal |
+| `media/pattern.mp4` | video 6766337 | System |
+| `media/face-man.mp4` | video 8496802 | Membership |
 | `media/needle.mp4` | video 8170061 | System |
 
 Films are silent, cut to 12 seconds or less, and have a matching still in `public/posters/`.
