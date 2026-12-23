@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useReleased } from "@/lib/released";
 import { usePageText } from "@/lib/cms/page-content";
 import { listJournalPosts } from "@/lib/journal.functions";
 import { ThemeSwitch } from "@/components/chrome/theme-switch";
@@ -20,7 +21,7 @@ const TABS: { id: Kind | "all"; label: string; Icon: typeof I.All }[] = [
 
 const KIND_ICON = { piece: I.OuterShirt, collection: I.Rack, journal: I.Book, house: I.House, help: I.Mark };
 
-const EXAMPLES = ["Something light to wear open", "Relaxed trouser that ends at the ankle", "FORMME I in blue", "How do repairs work", "Who makes KORE"];
+const EXAMPLES = ["How do repairs work", "When is the first release", "Who makes KORE", "Which sizes do you make", "Can I pass a piece on"];
 
 /** Digits roll like a counter when the number changes. */
 function Rolling({ value }: { value: number }) {
@@ -48,6 +49,7 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
   const [index, setIndex] = useState<Entry[]>(BASE_INDEX);
   const example = useRef(0);
   const fetchPosts = useServerFn(listJournalPosts);
+  const released = useReleased();
 
   useEffect(() => {
     fetchPosts({ data: {} })
@@ -75,7 +77,7 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
     return () => clearInterval(t);
   }, [touched]);
 
-  const results = useMemo(() => searchHouse(index, query, tab), [index, query, tab]);
+  const results = useMemo(() => searchHouse([...(released ?? []).map((p): Entry => ({ title: p.name, kind: "piece", text: `${p.story} ${p.fabric}`, to: "/product/$slug", params: { slug: p.slug }, image: p.hero })), ...index], query, tab), [index, released, query, tab]);
   const take = () => { if (!touched) setTouched(true); };
 
   const submit = (e: React.FormEvent) => {
@@ -155,6 +157,8 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
                     );
                   })}
                 </ul>
+              ) : tab === "piece" && !released?.length ? (
+                <p className="k-ask-none">Nothing has been released yet. Each piece appears here on the day it is.</p>
               ) : tab === "journal" && !index.some((e) => e.kind === "journal") ? (
                 <p className="k-ask-none">No journal entries to show yet. <button type="button" onClick={() => setTab("all")}>Search everything</button></p>
               ) : (

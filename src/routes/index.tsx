@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { Hero } from "@/components/house/hero";
 import { Doors, Features, Motion, Promises, Wardrobe } from "@/components/house/sections";
+import { Releases } from "@/components/house/releases";
 import { Kept, Plotted } from "@/components/house/charts";
 import { Closing, Questions, Stories } from "@/components/house/stories";
 
@@ -32,6 +33,7 @@ function Home() {
   return (
     <SiteShell padTop={false} home>
       <Hero q={q} onQuery={() => navigate({ to: "/", search: {}, replace: true, resetScroll: false })} />
+      <Releases />
       <Doors />
       <Wardrobe />
       <Features />

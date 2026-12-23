@@ -6,38 +6,8 @@ import { motionAllowed, useOnScreen } from "./bits";
 import * as I from "./icons";
 
 // ---------------------------------------------------------------------------
-// The collection, plotted. Every value comes from KORE's own catalogue.
+// The house, plotted. Every value comes from KORE's own collection list.
 // ---------------------------------------------------------------------------
-
-/** Lightness (0 to 100) and colour strength (OKLCH chroma x 100) of a hex. */
-function measure(hex: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
-  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
-  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-  return { light: L * 100, strength: Math.hypot(A, B) * 100 };
-}
-
-const COLOURS = [
-  { name: "KORE Blue", hex: "#173FAE", side: "r" },
-  { name: "Signal Yellow", hex: "#D9A51A", side: "l" },
-  { name: "Maroon", hex: "#741C2B", side: "r" },
-  { name: "Black", hex: "#111111", side: "r" },
-  { name: "White", hex: "#F5F5F3", side: "l" },
-];
-
-const OUTER = ["Yellow", "Blue", "White", "Black"];
-const LOWER = ["Yellow", "Blue", "White", "Black", "Maroon"];
-const RELEASED: Record<string, string> = {
-  "Yellow/Yellow": "full-yellow", "Yellow/Black": "full-yellow-black", "Blue/Blue": "full-blue",
-  "White/Maroon": "full-white-maroon", "Black/White": "full-black-white", "Black/Black": "shirt-black",
-};
 
 const STAGE = { atelier: 1, next: 2, showing: 3, archived: 3 } as const;
 const STAGE_NAME = { atelier: "In the atelier", next: "Next chapter", showing: "Showing", archived: "Archive" } as const;
@@ -45,61 +15,11 @@ const STAGE_NAME = { atelier: "In the atelier", next: "Next chapter", showing: "
 const LIFE = [["Assigned", "A number is set aside for you"], ["In the atelier", "Your piece is being cut"], ["Made", "Sewing is finished"], ["Verified", "Checked against your order"], ["Dispatched", "On its way to you"], ["Owned", "Registered in your name"]];
 
 const VIEWS = [
-  { id: "colour", label: "Colour", Icon: I.Swatches, line: "FORMME I moves between two strong colours and three quiet ones.", note: "Each point is a FORMME I colour, placed by how light it is and how strong it is." },
-  { id: "pairs", label: "Combinations", Icon: I.Grid4, line: "Four outer shirts and five trousers. Six pairings were chosen for release.", note: "Filled squares are released. The empty ones are pairings we left out." },
-  { id: "chapters", label: "Collections", Icon: I.Bars, line: "One collection is showing. Three more are on the way.", note: "How far each collection has come, from the atelier to release." },
+  { id: "chapters", label: "Collections", Icon: I.Bars, line: "Four collections are on the way. Each opens when it is ready.", note: "How far each collection has come, from the atelier to release." },
   { id: "life", label: "Life of a piece", Icon: I.Steps, line: "Six steps take a piece from a reserved number to your name.", note: "These are the same steps you see in My space while your piece is being made." },
 ] as const;
 
-function Axis({ y, x, yTicks, xTicks, children }: { y: string; x: string; yTicks: string[]; xTicks: string[]; children: React.ReactNode }) {
-  return (
-    <figure className="k-plot">
-      <span className="k-mono k-plot-y">{y}</span>
-      <div className="k-plot-area" style={{ "--rows": yTicks.length - 1, "--cols": xTicks.length - 1 } as React.CSSProperties}>
-        {yTicks.map((t, i) => <span key={t} className="k-mono k-tick-y" style={{ bottom: `${(i / (yTicks.length - 1)) * 100}%` }}>{t}</span>)}
-        {xTicks.map((t, i) => <span key={t} className="k-mono k-tick-x" style={{ left: `${(i / (xTicks.length - 1)) * 100}%` }}>{t}</span>)}
-        {children}
-      </div>
-      <figcaption className="k-mono">{x}</figcaption>
-    </figure>
-  );
-}
-
 function View({ id }: { id: (typeof VIEWS)[number]["id"] }) {
-  if (id === "colour") return (
-    <>
-    <p className="k-key" aria-hidden>{COLOURS.map((c) => <span key={c.name}><i style={{ background: c.hex }} />{c.name}</span>)}</p>
-    <Axis y="Colour strength" x="Lightness (%)" yTicks={["0", "5", "10", "15", "20", "25"]} xTicks={["0", "20", "40", "60", "80", "100"]}>
-      {COLOURS.map((c, i) => {
-        const m = measure(c.hex);
-        return (
-          <span key={c.name} className="k-point" data-side={c.side} data-low={m.strength < 2 || undefined} style={{ left: `${m.light.toFixed(2)}%`, bottom: `${((m.strength / 25) * 100).toFixed(2)}%`, animationDelay: `${i * 80}ms` }}>
-            <i style={{ background: c.hex }} />
-            <span><b>{c.name}</b><small>{c.hex}</small></span>
-          </span>
-        );
-      })}
-    </Axis>
-    </>
-  );
-  if (id === "pairs") return (
-    <div className="k-pairs">
-      <span className="k-mono k-pairs-x">Trouser</span>
-      <div className="k-pairs-grid">
-        <span />{LOWER.map((l) => <span key={l} className="k-mono">{l}</span>)}
-        {OUTER.map((o) => [
-          <span key={o} className="k-mono">{o}</span>,
-          ...LOWER.map((l) => {
-            const img = RELEASED[`${o}/${l}`];
-            return img
-              ? <Link key={o + l} to="/product/$slug" params={{ slug: "formme-i-full-set" }} aria-label={`${o} outer shirt with ${l.toLowerCase()} trouser`}><img src={`/house/t-${img}.webp`} alt="" loading="lazy" /></Link>
-              : <i key={o + l} aria-hidden />;
-          }),
-        ])}
-      </div>
-      <span className="k-mono k-pairs-y">Outer shirt</span>
-    </div>
-  );
   if (id === "chapters") return (
     <div className="k-bars">
       {DEFAULT_COLLECTIONS.map((c, i) => (
@@ -126,7 +46,7 @@ export function Plotted() {
       <div className="k-wrap k-half-wide">
         <div>
           <h2 className="k-h1">{title}</h2>
-          <p className="k-lead">A look at the first collection by the numbers, all of them ours.</p>
+          <p className="k-lead">A look at how the house releases and makes its work.</p>
           <div className="k-views" role="group" aria-label="Choose a chart">
             {VIEWS.map((x, n) => (
               <button key={x.id} type="button" aria-pressed={n === i} aria-label={x.label} onClick={() => setI(n)}><span className="k-tile"><x.Icon /></span><span className="k-mono">{x.label}</span></button>

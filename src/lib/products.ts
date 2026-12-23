@@ -1,6 +1,5 @@
-// KORE catalogue seed. Supabase catalogue entries override these records when
-// they are edited in Admin; the seed keeps the live release available during
-// first deployment and if the catalogue service is temporarily unavailable.
+// KORE catalogue. FORMME_I_PRODUCT is only a draft that Admin starts from; it
+// is not shown to visitors until it is released there.
 
 export type Product = {
   slug: string;
@@ -58,7 +57,11 @@ export const FORMME_I_PRODUCT: Product = {
   is_new: true,
 };
 
-export const PRODUCTS: Product[] = [FORMME_I_PRODUCT];
+/**
+ * What the public site may show. Nothing is listed until it is released from
+ * Admin (status "live"); released pieces are added here as they load.
+ */
+export const PRODUCTS: Product[] = [];
 
 export const findProduct = (slug: string) =>
   PRODUCTS.find((p) => p.slug === slug);

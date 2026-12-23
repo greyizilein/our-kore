@@ -265,19 +265,6 @@
 .k-motion-top p { display: flex; gap: 8px; align-items: center; height: 32px; padding: 0 12px; font-size: .75rem; background: rgb(255 255 255 / .1); backdrop-filter: blur(8px); }
 .k-motion-top .k-num { font-family: var(--font-mono); }
 .k-motion-top p span + span { opacity: .78; }
-.k-motion-foot { position: absolute; inset: auto 16px 16px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
-.k-speed { position: relative; width: 240px; height: 32px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: .75rem; background: rgb(255 255 255 / .1); backdrop-filter: blur(8px); overflow: hidden; }
-.k-speed:focus-within { outline: 2px solid #fff; outline-offset: 2px; }
-.k-speed i { position: absolute; inset: 0 auto 0 0; background: rgb(255 255 255 / .18); }
-.k-speed span { position: relative; }
-.k-speed input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: ew-resize; }
-.k-showing { display: flex; align-items: center; gap: 12px; height: 32px; text-shadow: 0 0 8px rgb(0 0 0 / .3); }
-.k-showing > span { opacity: .8; }
-.k-showing b { font-weight: 400; display: flex; gap: 8px; align-items: center; background: rgb(255 255 255 / .14); backdrop-filter: blur(8px); height: 32px; padding: 0 12px; }
-.k-showing:hover b { background: rgb(255 255 255 / .26); }
-.k-spin { display: grid; grid-template-columns: repeat(3, 2px); gap: 2px; }
-.k-spin u { width: 2px; height: 2px; background: currentColor; animation: k-blink 1.4s infinite; }
-.k-spin u:nth-child(2n) { animation-delay: .3s; } .k-spin u:nth-child(3n) { animation-delay: .7s; } .k-spin u:nth-child(5n) { animation-delay: 1s; }
 .k-motion-text { margin-top: 24px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
 .k-motion-text > div { grid-column: span 6; max-width: 560px; }
 .k-motion-text .k-btn { margin-top: 24px; }
@@ -548,7 +535,7 @@
   .k-looks { grid-template-columns: 1fr; gap: 8px; } .k-look-img { aspect-ratio: auto; height: 232px; } .k-look-img img { object-fit: contain; }
   .k-look-list { flex-direction: row; flex-wrap: wrap; gap: 6px; } .k-look-list button { height: 36px; border: 1px solid var(--line); padding: 0 8px; font-size: 0; } .k-look-list button i { width: 18px; height: 18px; } .k-look-list [aria-pressed="true"]::after { display: none; } .k-look-list [aria-pressed="true"] { border-color: var(--ink-fg); } .k-look-list p { flex-basis: 100%; padding-top: 6px; }
   .k-life li { height: 40px; } .k-card-row p { font-size: .875rem; } .k-marked { font-size: .875rem; }
-  .k-motion { height: 380px; margin-top: 32px; } .k-motion-top { inset: 12px 12px auto; flex-direction: column; } .k-motion-top p { justify-content: space-between; } .k-motion-top p { padding: 0 8px; } .k-motion-foot { inset: auto 12px 12px; } .k-speed { width: 160px; height: 36px; } .k-showing > span { display: none; } .k-showing b { height: 36px; }
+  .k-motion { height: 380px; margin-top: 32px; } .k-motion-top { inset: 12px 12px auto; flex-direction: column; } .k-motion-top p { justify-content: space-between; } .k-motion-top p { padding: 0 8px; }
   .k-motion-text dl { grid-template-columns: 1fr; gap: 20px; }
   .k-seals { grid-template-columns: 1fr; gap: 0; border-top: 1px solid color-mix(in srgb, var(--on-brand) 22%, transparent); }
   .k-seals > div { border-bottom: 1px solid color-mix(in srgb, var(--on-brand) 22%, transparent); }
@@ -629,3 +616,11 @@ a:hover > .k-shot img, a.k-shot:hover img { transform: scale(1.03); }
   .k-field { height: 44px; font-size: 1rem; }
   .k-login { grid-template-columns: 1fr; min-height: 0; } .k-login-film { display: none; } .k-login-form { max-width: none; }
 }
+
+/* Release gallery */
+.k-releases .k-lead { margin-top: 12px; }
+.k-release-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.k-release-grid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--panel); }
+.k-release-grid span { display: flex; justify-content: space-between; gap: 8px; padding: 12px 0; }
+.k-release-grid[data-waiting] img { filter: grayscale(1); opacity: .7; }
+@media (max-width: 1023px) { .k-release-grid { grid-template-columns: repeat(2, 1fr); } }

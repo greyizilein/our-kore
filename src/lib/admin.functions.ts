@@ -134,7 +134,7 @@ const formmeIAdminSeed: AdminProductInput = {
   category: FORMME_I_PRODUCT.category,
   price_ngn: FORMME_I_PRODUCT.price / 100,
   currency: FORMME_I_PRODUCT.currency,
-  status: "live",
+  status: "draft",
   sort_order: 1,
   description: FORMME_I_PRODUCT.story,
   material: FORMME_I_PRODUCT.fabric,

@@ -49,14 +49,14 @@ function Chevron() {
 }
 
 export function Announcement() {
-  const text = usePageText("home", "bar.text", "FORMME I, the first KORE collection:");
-  const cta = usePageText("home", "bar.cta", "See the release");
+  const text = usePageText("home", "bar.text", "The first KORE release is on its way:");
+  const cta = usePageText("home", "bar.cta", "See the gallery");
   const [shut, setShut] = useState(false);
   useEffect(() => { try { setShut(sessionStorage.getItem("kore.bar") === "shut"); } catch { /* private mode */ } }, []);
   if (shut) return null;
   return (
     <div className="k-bar k-mono">
-      <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }}>
+      <Link to="/" hash="releases">
         <span>{text}</span> <b>{cta}</b>
       </Link>
       <button

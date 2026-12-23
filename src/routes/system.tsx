@@ -13,15 +13,15 @@ export const Route = createFileRoute("/system")({
   head: () => ({
     meta: [
       { title: "The System | KORE" },
-      { name: "description", content: "A modular wardrobe architecture. Six pieces, one logic, no restocks." },
+      { name: "description", content: "A modular wardrobe architecture. One logic, no restocks." },
       { property: "og:title", content: "The System | KORE" },
-      { property: "og:description", content: "Six pieces. One wardrobe logic. No restocks." },
+      { property: "og:description", content: "One wardrobe logic. No restocks." },
     ],
   }),
 });
 
 const STATS = [
-  { v: "3", label: "Pieces in the FORMME I full set" },
+  { v: "7", label: "Sizes, XS to 3XL" },
   { v: "2", label: "Fibres, cotton and lyocell, in one twill" },
   { v: "6", label: "Colour combinations in the first release" },
   { v: "0", label: "Restocks, ever" },

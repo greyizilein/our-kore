@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePageText } from "@/lib/cms/page-content";
-import { FORMME_I_PRODUCT } from "@/lib/products";
 import { LazyVideo } from "@/components/chrome/lazy-video";
 import { Arrow, CopyButton, motionAllowed, useAutoStep, useOnScreen } from "./bits";
 import * as I from "./icons";
@@ -42,29 +41,23 @@ export function Doors() {
 }
 
 // ---------------------------------------------------------------------------
-// The wardrobe: a turning library of pieces
+// The people: a turning library of faces
 // ---------------------------------------------------------------------------
 
 type Part = { id: string; label: string; Icon: typeof I.Clip; big: string; line: string; record: [string, string][]; tags: string[]; match: string[] };
 
 const PARTS: Part[] = [
-  { id: "outer", label: "Outer shirt", Icon: I.OuterShirt, big: "Jacket fit", line: "Cut away from the body and usually worn open.", record: [["piece", "outer shirt"], ["cut", "oversized, jacket fit"]], tags: ["Inner layer", "Trouser"], match: ["shirt", "collar"] },
-  { id: "inner", label: "Inner layer", Icon: I.Tee, big: "Layer one", line: "The quiet piece the outer shirt opens onto.", record: [["piece", "inner layer"], ["worn", "under the outer shirt"]], tags: ["Outer shirt", "Trouser"], match: ["inner"] },
-  { id: "trouser", label: "Trouser", Icon: I.Trouser, big: "Ankle finish", line: "Relaxed through the leg, gathered at the ankle.", record: [["piece", "trouser"], ["cut", "relaxed, cuffed"]], tags: ["Outer shirt", "Inner layer"], match: ["trouser", "hem"] },
-  { id: "fabric", label: "Fabric", Icon: I.Weave, big: "Twill", line: "Breathable cotton and lyocell with a cool hand.", record: [["fabric", "cotton, lyocell"], ["weave", "twill"]], tags: ["Outer shirt", "Trouser"], match: ["fabric"] },
-  { id: "buttons", label: "Clip buttons", Icon: I.Clip, big: "Matte clips", line: "They close with a press and lie flat when open.", record: [["part", "clip buttons"], ["finish", "matte"]], tags: ["Outer shirt"], match: ["button"] },
-  { id: "cuffs", label: "Round cuffs", Icon: I.Cuff, big: "Built in", line: "A round cuff is part of the sleeve, not added to it.", record: [["part", "cuffs"], ["shape", "round, integrated"]], tags: ["Outer shirt"], match: ["cuff"] },
-  { id: "pocket", label: "Hidden pocket", Icon: I.Pocket, big: "Side seam", line: "A zip pocket sits inside the seam, out of sight.", record: [["part", "zip pocket"], ["place", "side seam, concealed"]], tags: ["Outer shirt"], match: ["pocket"] },
-  { id: "sizes", label: "Sizes", Icon: I.Tape, big: "XS to 3XL", line: "Seven sizes, each one made to order.", record: [["sizes", FORMME_I_PRODUCT.sizes.join(" ")], ["made", "to order"]], tags: ["Full set"], match: ["full"] },
+  { id: "stand", label: "Standing", Icon: I.Tee, big: "Stand", line: "The cut starts with how you hold yourself.", record: [["worn", "standing"], ["cut", "to your measurements"]], tags: ["Walking", "Sitting"], match: ["01", "03", "05"] },
+  { id: "walk", label: "Walking", Icon: I.Steps, big: "Walk", line: "Cloth should move when you do, and settle when you stop.", record: [["worn", "walking"], ["ease", "through the stride"]], tags: ["Standing", "Sitting"], match: ["07", "12", "13"] },
+  { id: "sit", label: "Sitting", Icon: I.House, big: "Sit", line: "Comfort is checked seated, not only in the mirror.", record: [["worn", "seated"], ["fit", "nothing pulls"]], tags: ["Standing", "Walking"], match: ["04", "06", "09"] },
+  { id: "friends", label: "Together", Icon: I.Grid4, big: "Together", line: "Made for one person, and worn among their people.", record: [["worn", "everywhere"]], tags: ["Walking"], match: ["14", "15", "16"] },
+  { id: "measure", label: "Measured", Icon: I.Tape, big: "Your numbers", line: "Save your measurements once and change them when you do.", record: [["sizes", "XS to 3XL"], ["made", "to order"]], tags: ["Making"], match: ["02", "08"] },
+  { id: "make", label: "Making", Icon: I.Thread, big: "By hand", line: "A person cuts it, sews it and checks it.", record: [["made", "to order"], ["checked", "by a maker"]], tags: ["Measured"], match: ["10", "11", "17"] },
 ];
 
-const TILES = [
-  "shirt-yellow", "trouser-blue", "collar-white-maroon", "hem-yellow", "full-blue", "button-blue", "cuff-yellow", "fabric-yellow",
-  "inner-black-white", "pocket-white-maroon", "shirt-blue", "trouser-white-maroon", "collar-black-white", "hem-blue", "full-yellow", "button-white-maroon",
-  "cuff-blue", "fabric-blue", "inner-blue", "pocket-yellow-black", "shirt-white-maroon", "trouser-yellow", "collar-yellow", "hem-white-maroon",
-  "full-black-white", "button-yellow", "cuff-white-maroon", "fabric-black-white", "inner-white-maroon", "pocket-blue", "shirt-black", "trouser-yellow-black",
-  "collar-blue", "hem-black-white", "full-white-maroon", "shirt-black-white", "trouser-black-white", "hem-yellow-black", "full-yellow-black", "shirt-yellow-black",
-];
+const FACES = Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(2, "0"));
+// Forty places on the globe, seventeen faces, spread so neighbours differ.
+const TILES = Array.from({ length: 40 }, (_, i) => FACES[(i * 5) % FACES.length]);
 const RINGS = 5;
 const PER = TILES.length / RINGS;
 
@@ -79,8 +72,8 @@ function Library({ match }: { match: string[] }) {
             const lat = (ring - (RINGS - 1) / 2) * 23;
             const lon = ((i % PER) + (ring % 2) / 2) * (360 / PER);
             return (
-              <span key={t} style={{ transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(var(--r)) rotateX(${lat}deg)` }}>
-                <u style={{ animationDelay: `${(-80 * (360 - lon)) / 360}s` }}><img src={`/house/t-${t}.webp`} alt="" loading="lazy" decoding="async" width="84" height="84" data-off={!match.includes(t.split("-")[0]) || undefined} /></u>
+              <span key={i} style={{ transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(var(--r)) rotateX(${lat}deg)` }}>
+                <u style={{ animationDelay: `${(-80 * (360 - lon)) / 360}s` }}><img src={`/people/${t}.webp`} alt="" loading="lazy" decoding="async" width="84" height="84" data-off={!match.includes(t) || undefined} /></u>
               </span>
             );
           })}
@@ -91,8 +84,8 @@ function Library({ match }: { match: string[] }) {
 }
 
 export function Wardrobe() {
-  const title = usePageText("home", "wardrobe.title", "The whole wardrobe");
-  const body = usePageText("home", "wardrobe.body", "FORMME I is one resolved set. Every part of it, down to the button, was drawn to work with the rest.");
+  const title = usePageText("home", "wardrobe.title", "Made for people");
+  const body = usePageText("home", "wardrobe.body", "We start with the person, how they stand, sit and move, and cut for that.");
   const { ref, index, choose } = useAutoStep<HTMLElement>(PARTS.length, 5000);
   const p = PARTS[index];
   const json = `{\n${p.record.map(([k, v]) => `  "${k}": "${v}"`).join(",\n")}\n}`;
@@ -111,10 +104,10 @@ export function Wardrobe() {
         <div className="k-wardrobe-head">
           <h2 className="k-h1">{title}</h2>
           <p className="k-lead">{body}</p>
-          <Link to="/product/$slug" params={{ slug: "formme-i-full-set" }} className="k-btn k-btn-soft">See FORMME I <Arrow /></Link>
+          <Link to="/manifesto" className="k-btn k-btn-soft">Read the manifesto <Arrow /></Link>
         </div>
         <Library match={p.match} />
-        <div className="k-parts" ref={list} role="group" aria-label="Parts of FORMME I">
+        <div className="k-parts" ref={list} role="group" aria-label="Who we cut for">
           {PARTS.map((x, i) => (
             <button key={x.id} type="button" aria-pressed={i === index} onClick={() => choose(i)}>
               <span className="k-tile"><x.Icon /></span><span className="k-mono">{x.label}</span>
@@ -126,14 +119,12 @@ export function Wardrobe() {
             <p className="k-h1">{p.big}</p>
             <p className="k-small">{p.line}</p>
             <div className="k-code">
-              <div><span className="k-mono">Piece record</span><CopyButton text={json} label="Copy this record"><I.Copy size={14} /></CopyButton></div>
+              <div><span className="k-mono">Fit note</span><CopyButton text={json} label="Copy this record"><I.Copy size={14} /></CopyButton></div>
               <pre>{json}</pre>
             </div>
-            <p className="k-tags"><span>Worn with</span>{p.tags.map((t) => {
+            <p className="k-tags"><span>See also</span>{p.tags.map((t) => {
               const to = PARTS.findIndex((x) => x.label === t);
-              return to >= 0
-                ? <button key={t} type="button" onClick={() => choose(to)}>{t}</button>
-                : <Link key={t} to="/product/$slug" params={{ slug: "formme-i-full-set" }}>{t}</Link>;
+              return <button key={t} type="button" onClick={() => choose(to)}>{t}</button>;
             })}</p>
           </div>
         </div>
@@ -147,11 +138,11 @@ export function Wardrobe() {
 // ---------------------------------------------------------------------------
 
 const LOOKS = [
-  { id: "blue", name: "KORE Blue", hex: "#173FAE" },
-  { id: "yellow", name: "Signal Yellow", hex: "#D9A51A" },
-  { id: "white-maroon", name: "White / Maroon", hex: "#741C2B" },
-  { id: "black-white", name: "Black / White", hex: "#111111" },
-  { id: "yellow-black", name: "Yellow / Black", hex: "#8A6A12" },
+  { id: "03", name: "On the street" },
+  { id: "05", name: "By the river" },
+  { id: "12", name: "In the city" },
+  { id: "14", name: "With friends" },
+  { id: "01", name: "Out in the sun" },
 ];
 const LIFE = ["Assigned", "In the atelier", "Made", "Verified", "Dispatched", "Owned"];
 
@@ -160,7 +151,7 @@ function CardCut() {
     <div className="k-card">
       <div className="k-card-top"><span>Made to order</span><span><b>1</b> / 1</span></div>
       <div className="k-meter"><i style={{ width: "100%" }} /></div>
-      <div className="k-card-row"><img src="/house/t-fabric-blue.webp" alt="" /><p>Principle II, your body is the standard</p><em>Your fit</em></div>
+      <div className="k-card-row"><img src="/people/04.webp" alt="" /><p>Principle II, your body is the standard</p><em>Your fit</em></div>
       <p className="k-marked">
         <span>Every cut is </span><mark>precise and made to order</mark><span>. It fits. It is balanced. You save your height, chest, waist, hips, inseam and shoulder once, and </span><mark style={{ transitionDelay: ".5s" }}>the atelier works from your numbers</mark><span>, not from an average. If your body changes, change the numbers. The next piece will follow them, and a piece you already own can come home to be refitted.</span>
       </p>
@@ -171,16 +162,21 @@ function CardCut() {
 function CardLooks() {
   const [i, setI] = useState(0);
   const l = LOOKS[i];
+  useEffect(() => {
+    if (!motionAllowed()) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % LOOKS.length), 3000);
+    return () => clearTimeout(t);
+  }, [i]);
   return (
     <div className="k-card k-card-looks">
-      <div className="k-card-top"><span>One set, worn as you like</span><span><b>{i + 1}</b> / {LOOKS.length}</span></div>
+      <div className="k-card-top"><span>Worn your way</span><span><b>{i + 1}</b> / {LOOKS.length}</span></div>
       <div className="k-looks">
-        <div className="k-look-img">{LOOKS.map((x, n) => <img key={x.id} src={`/house/look-${x.id}.webp`} alt={n === i ? `FORMME I in ${x.name}` : ""} data-on={n === i || undefined} loading="lazy" />)}</div>
-        <div className="k-look-list" role="group" aria-label="Colour combinations">
+        <div className="k-look-img">{LOOKS.map((x, n) => <img key={x.id} src={`/people/${x.id}.webp`} alt="" data-on={n === i || undefined} loading="lazy" />)}</div>
+        <div className="k-look-list" role="group" aria-label="Places">
           {LOOKS.map((x, n) => (
-            <button key={x.id} type="button" aria-pressed={n === i} onClick={() => setI(n)}><i style={{ background: x.hex }} />{x.name}</button>
+            <button key={x.id} type="button" aria-pressed={n === i} onClick={() => setI(n)}><i style={{ backgroundImage: `url(/people/${x.id}.webp)`, backgroundSize: "cover" }} />{x.name}</button>
           ))}
-          <p className="k-small k-dim">Swap the trouser and it is a different outfit. {l.name} is showing.</p>
+          <p className="k-small k-dim">{l.name}. The same person, a different day.</p>
         </div>
       </div>
     </div>
@@ -192,7 +188,7 @@ function CardLife() {
     <div className="k-card">
       <div className="k-card-top"><span>Piece passport, example</span><span><b>6</b> / 6</span></div>
       <div className="k-meter"><i style={{ width: "100%" }} /></div>
-      <div className="k-card-row"><img src="/house/t-button-yellow.webp" alt="" /><p>FORMME I, outer shirt</p><em>Registered</em></div>
+      <div className="k-card-row"><img src="/people/07.webp" alt="" /><p>Your piece</p><em>Registered</em></div>
       <ol className="k-life">
         {LIFE.map((s, i) => <li key={s} style={{ animationDelay: `${150 + i * 130}ms` }}><i /><span>{s}</span><small className="k-mono">Step {i + 1}</small></li>)}
       </ol>
@@ -202,7 +198,7 @@ function CardLife() {
 
 const FEATURES = [
   { Icon: I.Tape, title: "Your body is the standard", body: "Save your measurements once. Every KORE piece is cut to them, and cut again when they change.", Card: CardCut },
-  { Icon: I.Swatches, title: "Few pieces, many outfits", body: "Each collection is small on purpose. Every piece is resolved against the others, so any two work together.", Card: CardLooks },
+  { Icon: I.Swatches, title: "Few things, worn often", body: "Each collection is small on purpose, made to be worn in many places over many years.", Card: CardLooks },
   { Icon: I.Thread, title: "Traceable from fibre to finish", body: "A registered piece carries its own passport. Scan the code and read its record for as long as it is worn.", Card: CardLife },
 ];
 
@@ -250,10 +246,12 @@ export function Motion() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointsRef = useRef<HTMLSpanElement>(null);
   const frameRef = useRef<HTMLSpanElement>(null);
-  const [speed, setSpeed] = useState(1);
-  const speedRef = useRef(1);
-  speedRef.current = speed;
   const [film, setFilm] = useState(false);
+  useEffect(() => {
+    if (!on || !motionAllowed()) return;
+    const t = setTimeout(() => setFilm((v) => !v), 9000);
+    return () => clearTimeout(t);
+  }, [on, film]);
 
   useEffect(() => {
     if (!on || film) return;
@@ -287,7 +285,7 @@ export function Motion() {
       if (dead) return;
       if (motionAllowed()) raf = requestAnimationFrame(draw);
       if (t - last < 45 && last) return;
-      clock += Math.min(120, t - last) / 125 * speedRef.current;
+      clock += Math.min(120, t - last) / 125;
       last = t;
       const dpr = Math.min(2, devicePixelRatio || 1);
       const w = canvas.clientWidth;
@@ -338,19 +336,6 @@ export function Motion() {
               <p><span className="k-num" ref={frameRef}>001 / {FRAMES}</span><span>Frame of the walk</span></p>
             </div>
           )}
-          <div className="k-motion-foot">
-            {!film && (
-              <label className="k-speed">
-                <i style={{ width: `${((speed - 0.25) / 2.75) * 100}%` }} />
-                <span>Walk speed</span><span>{speed.toFixed(2)}x</span>
-                <input type="range" min="0.25" max="3" step="0.25" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Walk speed" />
-              </label>
-            )}
-            <button type="button" className="k-mono k-showing" onClick={() => setFilm((v) => !v)}>
-              <span>{film ? "Showing film" : "Showing study"}</span>
-              <b><i className="k-spin" aria-hidden>{Array.from({ length: 9 }, (_, i) => <u key={i} />)}</i>{film ? "See the study" : "See the film"}</b>
-            </button>
-          </div>
         </div>
         <div className="k-motion-text">
           <div>
@@ -359,7 +344,7 @@ export function Motion() {
           </div>
           <dl>
             <div><dt>7 sizes</dt><dd>from XS to 3XL, each one made to order</dd></div>
-            <div><dt>6 combinations</dt><dd>of outer shirt and trouser in the first release</dd></div>
+            <div><dt>Made to order</dt><dd>cut after you ask for it</dd></div>
             <div><dt>1 in 44 million</dt><dd>people on Earth will ever own a KORE</dd></div>
           </dl>
         </div>

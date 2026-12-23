@@ -1,3 +1,4 @@
+import { useReleased } from "@/lib/released";
 import { lazy, Suspense, type ReactNode } from "react";
 import { Announcement, SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
@@ -16,6 +17,7 @@ export function SiteShell({
   /** The front page carries the announcement bar and no floating WhatsApp button. */
   home?: boolean;
 }) {
+  useReleased(); // lets the bag and saved pieces resolve on any page
   return (
     <div className="k-site">
       <a href="#main" className="k-skip">Skip to content</a>
