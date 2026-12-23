@@ -36,6 +36,7 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 ## Stock media
 - `public/photos/` and the films listed in `docs/MEDIA.md` come from Pexels.
 - No KORE product outside the front page's product gallery, where each piece appears when it is released (Xeros, 2026-12-23). Use people's faces elsewhere.
+- No glimpses of KORE clothing, colours or designs, and no films that show off outfits (they read as glimpses). Pieces appear only when released.
 - Never show stock clothes as KORE pieces, or stock people as KORE makers or owners.
 
 ## Known issues
