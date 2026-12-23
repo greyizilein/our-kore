@@ -1,7 +1,7 @@
+import * as I from "./icons";
 import { useEffect, useRef, useState } from "react";
 import { usePageText } from "@/lib/cms/page-content";
 import { motionAllowed, useOnScreen } from "./bits";
-import * as I from "./icons";
 
 // ---------------------------------------------------------------------------
 // The life of a piece, and of a wardrobe you keep.

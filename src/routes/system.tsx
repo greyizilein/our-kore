@@ -3,7 +3,7 @@ import { useState } from "react";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { PageHero } from "@/components/chrome/page-hero";
 import { Arrow } from "@/components/house/bits";
-import { LazyVideo } from "@/components/chrome/lazy-video";
+import { Architecture, Proof } from "@/components/house/intelligence";
 import { Plus } from "@/components/house/icons";
 import { Closing } from "@/components/house/stories";
 import { usePageText } from "@/lib/cms/page-content";
@@ -45,7 +45,7 @@ function SystemPage() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={heroEyebrow} title={<>Our<br />Kore</>} subtitle={heroSubtitle} media="/media/pattern.mp4" position="50% 30%">
+      <PageHero eyebrow={heroEyebrow} title={<>Our<br />Kore</>} subtitle={heroSubtitle} media="/media/walk.mp4" position="50% 40%">
         <Link to="/collection" className="k-btn k-btn-solid">See the Pieces <Arrow /></Link>
       </PageHero>
 
@@ -70,9 +70,8 @@ function SystemPage() {
         </div>
       </section>
 
-      <section className="k-band" data-tone="film" aria-label="A sewing machine needle at work">
-        <LazyVideo src="/media/needle.mp4" position="60% 50%" />
-      </section>
+      <Architecture />
+      <Proof />
 
       <section className="k-sec" data-tone="brand" style={{ background: "var(--brand)", color: "var(--on-brand)" }}>
         <div className="k-wrap"><blockquote className="k-h1 max-w-[900px]">Engineered for the body that moves with purpose.</blockquote></div>

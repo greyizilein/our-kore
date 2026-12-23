@@ -51,7 +51,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "KORE — Intelligent Casualwear" },
       { name: "description", content: "KORE designs intelligent casualwear: a small, considered wardrobe that thinks with you." },
-      { name: "theme-color", content: "#1230B4" },
+      { name: "theme-color", content: "#741C2B" },
       { property: "og:title", content: "KORE — Intelligent Casualwear" },
       { property: "og:description", content: "KORE designs intelligent casualwear: a small, considered wardrobe that thinks with you." },
       { property: "og:type", content: "website" },

@@ -2,9 +2,10 @@ import { createFileRoute, useLocation, useNavigate } from "@tanstack/react-route
 import { useEffect } from "react";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { Hero } from "@/components/house/hero";
-import { Doors, Features, Motion, Promises, Wardrobe } from "@/components/house/sections";
+import { Doors, Features, Promises, Wardrobe } from "@/components/house/sections";
+import { Architecture, Proof } from "@/components/house/intelligence";
 import { Releases } from "@/components/house/releases";
-import { Kept, Plotted } from "@/components/house/charts";
+import { Kept } from "@/components/house/charts";
 import { Closing, Questions, Stories } from "@/components/house/stories";
 
 export const Route = createFileRoute("/")({
@@ -37,9 +38,9 @@ function Home() {
       <Doors />
       <Wardrobe />
       <Features />
-      <Motion />
+      <Architecture />
       <Promises />
-      <Plotted />
+      <Proof />
       <Kept />
       <Stories />
       <Questions hash={hash} />

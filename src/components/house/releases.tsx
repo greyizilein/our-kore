@@ -9,7 +9,7 @@ const WAITING = ["05", "06", "07", "08"];
 
 export function Releases() {
   const title = usePageText("home", "releases.title", "New Release");
-  const body = usePageText("home", "releases.body", "Each collection is released periodically. Each piece is intentional.");
+  const body = usePageText("home", "releases.body", "You get it when the house gives it to you.");
   const items = useReleased();
   return (
     <section className="k-sec k-releases" id="releases" data-tone="paper">

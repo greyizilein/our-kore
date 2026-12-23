@@ -20,7 +20,7 @@ const TABS: { id: Kind | "all"; label: string; Icon: typeof I.All }[] = [
 
 const KIND_ICON = { piece: I.Mark, collection: I.Rack, journal: I.Book, house: I.House, help: I.Mark };
 
-const EXAMPLES = ["How do repairs work", "Who makes KORE", "Can I pass a piece on", "The Circle", "Manifesto"];
+const EXAMPLES = ["How do repairs work", "Can KORE be verified", "Can I pass a piece on", "The Circle", "Manifesto"];
 
 /** Digits roll like a counter when the number changes. */
 function Rolling({ value }: { value: number }) {

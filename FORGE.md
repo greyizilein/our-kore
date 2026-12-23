@@ -9,7 +9,7 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 ## Signature
 - The front-page search box answers from KORE's own pieces, collections, journal and help, and opens piece passports.
 - One colour drives the whole site and can be changed live.
-- The walk study: KORE's own silhouette film redrawn in points.
+- The intelligence map (`components/house/intelligence.tsx`): a turning globe of the eight things that happen to a piece, each marked built or being built, and four charts that draw the rules.
 
 ## Colour system (`src/lib/theme/theme-context.tsx`)
 - One brand hex sets the field, gradients, announcement bar, footer, tints, charts and text on colour. Contrast is worked out from the hex.
@@ -40,7 +40,9 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 - Never show stock clothes as KORE pieces, or stock people as KORE makers or owners.
 
 ## Known issues
-- The workshops named on the Atelier page (Porto, Biella, Kyoto, Florence) need confirming. Their photographs are stock close-ups of the craft, not those workshops.
+- `/atelier` now redirects to `/system` (no tailors or partners on the site).
+- The concierge AI and design records have no code yet; the map says "Being built". Change `built` in `intelligence.tsx` when they exist.
+- The registry needs `migrations/2026-12-18-piece-registry.sql` run on the live database before passports work.
 - The database is unreachable from the build machine, so journal entries, stock and signed-in pages were not checked with live data.
 - `tsc` reports older errors from the Supabase types. The build does not depend on them.
 
@@ -53,3 +55,8 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 - Nothing about the clothing before release: no piece or collection names, colours, designs, fabrics, parts or sizes.
 - A released piece is on show for a short while only (`show_days`, default 7, set per piece in Admin > Products). The clock starts when it is saved as Live; to show it again, save as Draft then Live.
 - Films fit the current design; "full" did not mean enlarging every film.
+
+## 2026-12-23: the intelligence direction
+- Sell proof: technology, AI and ownership. Show how, why and when. No tailors or partners.
+- Default theme is maroon.
+- Charts draw rules or arithmetic only, and label examples as examples. Never show invented figures as live data.

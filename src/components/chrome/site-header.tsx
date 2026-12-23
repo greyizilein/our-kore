@@ -22,7 +22,6 @@ const MENUS: { label: string; items: Item[] }[] = [
     items: [
       { label: "Manifesto", note: "Five principles", to: "/manifesto" },
       { label: "The system", note: "How the pieces work together", to: "/system" },
-      { label: "Atelier", note: "Where KORE is made", to: "/atelier" },
       { label: "Contact", note: "Reach a person", to: "/contact" },
     ],
   },

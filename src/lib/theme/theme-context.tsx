@@ -28,7 +28,7 @@ export const PALETTES: Record<PresetName, { label: string; brand: string; signal
   plum:   { label: "Plum",          brand: "#43246B", signal: "#F3B0E0" },
 };
 
-export const DEFAULT_THEME: PresetName = "kore";
+export const DEFAULT_THEME: PresetName = "maroon";
 
 export interface ThemeValues {
   theme: ThemeName;
@@ -55,7 +55,7 @@ const KEY = "kore.theme.v3";
 const SITE_KEY = "kore.theme.site";
 const defaults: ThemeValues = {
   theme: DEFAULT_THEME,
-  custom: "#1230B4",
+  custom: "#741C2B",
   mode: "light",
   grain: false,
   motion: true,

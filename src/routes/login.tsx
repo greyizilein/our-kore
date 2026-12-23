@@ -147,7 +147,7 @@ function Page() {
           {mode === "signin" && <p className="mt-6"><Link to="/forgot-password" className="k-link">Forgot your password?</Link></p>}
         </div>
         <div className="k-login-film">
-          <LazyVideo src="/media/tailor.mp4" className="absolute inset-0 h-full w-full" position="50% 40%" />
+          <LazyVideo src="/media/face-studio.mp4" className="absolute inset-0 h-full w-full" position="50% 40%" />
           <p className="k-lead absolute bottom-10 left-10 right-10 text-white [text-shadow:0_1px_12px_rgba(0,0,0,.6)]">"Built for the body that moves with purpose."</p>
         </div>
       </section>

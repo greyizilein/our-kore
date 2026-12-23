@@ -21,7 +21,6 @@ const COLUMNS: { title: string; links: L[] }[] = [
     links: [
       { label: "Manifesto", to: "/manifesto" },
       { label: "The system", to: "/system" },
-      { label: "Atelier", to: "/atelier" },
       { label: "Journal", to: "/journal" },
       { label: "Contact", to: "/contact" },
     ],

@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePageText } from "@/lib/cms/page-content";
-import { LazyVideo } from "@/components/chrome/lazy-video";
 import { Arrow, CopyButton, motionAllowed, useAutoStep, useOnScreen } from "./bits";
 import * as I from "./icons";
 
@@ -15,7 +14,7 @@ const DOORS: { node: ReactNode; label: string; to: string; params?: Record<strin
   { label: "Bag", node: <b className="d-italic">Bag</b>, to: "/cart" },
   { label: "Sign in", node: <b className="d-wide">SIGN IN</b>, to: "/login" },
   { label: "The system", node: <b className="d-mono">SYSTEM/</b>, to: "/system" },
-  { label: "Atelier", node: <b className="d-heavy">Atelier</b>, to: "/atelier" },
+  { label: "Intelligence", node: <b className="d-heavy">Intelligence</b>, to: "/system" },
   { label: "Journal", node: <b className="d-serif d-news">The Journal</b>, to: "/journal" },
   { label: "Manifesto", node: <b className="d-tight">manifesto.</b>, to: "/manifesto" },
   { label: "Membership", node: <b className="d-caps">THE CIRCLE</b>, to: "/membership" },
@@ -136,7 +135,7 @@ const LOOKS = [
   { id: "face-06", name: "Architectural cut" },
   { id: "face-05", name: "Wardrobe systems" },
 ];
-const LIFE = ["Assigned", "In the atelier", "Made", "Verified", "Dispatched", "Owned"];
+const LIFE = ["Assigned", "Being made", "Made", "Verified", "Dispatched", "Owned"];
 
 function CardCut() {
   return (
@@ -215,128 +214,6 @@ export function Features() {
             <h3>{FEATURES[index].title}</h3><p className="k-body">{FEATURES[index].body}</p>
           </div>
           <div className="k-stage" onPointerDown={() => choose(index)}><div key={index} className="k-stage-in"><Card /></div></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Motion study: a runway walk redrawn in points
-// ---------------------------------------------------------------------------
-
-const FRAMES = 165;
-const FW = 96;
-const FH = 108;
-
-export function Motion() {
-  const title = usePageText("home", "motion.title", "Engineered for the body that moves with purpose.");
-  const body = usePageText("home", "motion.body", "Tailored forms designed to showcase style without excess. The silhouette is resolved at the pattern stage; built from scratch for each person's frame.");
-  const [ref, on] = useOnScreen<HTMLDivElement>("80px");
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pointsRef = useRef<HTMLSpanElement>(null);
-  const frameRef = useRef<HTMLSpanElement>(null);
-  const [film, setFilm] = useState(false);
-  useEffect(() => {
-    if (!on || !motionAllowed()) return;
-    const t = setTimeout(() => setFilm((v) => !v), 9000);
-    return () => clearTimeout(t);
-  }, [on, film]);
-
-  useEffect(() => {
-    if (!on || film) return;
-    const canvas = canvasRef.current!;
-    const ctx = canvas.getContext("2d")!;
-    let raf = 0;
-    let dead = false;
-    let frames: Uint8Array[] = [];
-    let clock = 60;
-    let last = 0;
-    const img = new Image();
-    img.src = "/house/walk-study.png";
-    img.onload = () => {
-      if (dead) return;
-      const c = document.createElement("canvas");
-      c.width = img.width; c.height = img.height;
-      const x = c.getContext("2d", { willReadFrequently: true })!;
-      x.drawImage(img, 0, 0);
-      const d = x.getImageData(0, 0, c.width, c.height).data;
-      frames = Array.from({ length: FRAMES }, (_, f) => {
-        const ox = (f % 15) * FW;
-        const oy = Math.floor(f / 15) * FH;
-        const out = new Uint8Array(FW * FH);
-        for (let j = 0; j < FH; j++) for (let i = 0; i < FW; i++) out[j * FW + i] = d[((oy + j) * c.width + ox + i) * 4];
-        return out;
-      });
-      draw(0);
-    };
-
-    const draw = (t: number) => {
-      if (dead) return;
-      if (motionAllowed()) raf = requestAnimationFrame(draw);
-      if (t - last < 45 && last) return;
-      clock += Math.min(120, t - last) / 125;
-      last = t;
-      const dpr = Math.min(2, devicePixelRatio || 1);
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = getComputedStyle(canvas).color;
-
-      // Square cells; every other source row and column keeps the points crisp.
-      const cell = Math.max(3.2, (h * 0.86) / (FH / 2));
-      const size = cell * 0.52;
-      const figW = (FW / 2) * cell;
-      const gap = figW * 0.62;
-      const n = Math.max(2, Math.ceil(w / gap) + 1);
-      const top = h * 0.07;
-      let lit = 0;
-      ctx.globalAlpha = 0.1;
-      for (let y = top % cell; y < h; y += cell * 2) for (let x = 0; x < w; x += cell * 2) ctx.fillRect(x, y, 1, 1);
-      for (let k = n - 1; k >= 0; k--) {
-        const f = frames[((Math.floor(clock) - k * 11) % FRAMES + FRAMES) % FRAMES];
-        const ox = w - figW * 0.9 - k * gap;
-        ctx.globalAlpha = k === 0 ? 1 : Math.max(0.16, 0.62 - k * 0.07);
-        for (let j = 0; j < FH; j += 2) for (let i = 0; i < FW; i += 2) {
-          const v = f[j * FW + i];
-          if (v < 90) continue;
-          const s = size * (0.55 + v / 560);
-          ctx.fillRect(ox + (i / 2) * cell, top + (j / 2) * cell, s, s);
-          lit++;
-        }
-      }
-      ctx.globalAlpha = 1;
-      if (pointsRef.current) pointsRef.current.textContent = lit.toLocaleString("en");
-      if (frameRef.current) frameRef.current.textContent = `${String((Math.floor(clock) % FRAMES) + 1).padStart(3, "0")} / ${FRAMES}`;
-    };
-    return () => { dead = true; cancelAnimationFrame(raf); };
-  }, [on, film]);
-
-  return (
-    <section className="k-sec" data-tone="paper">
-      <div className="k-wrap">
-        <h2 className="k-h1">{title}</h2>
-        <div className="k-motion" ref={ref}>
-          {film ? <LazyVideo src="/media/face-man.mp4" className="k-motion-film" /> : <canvas ref={canvasRef} role="img" aria-label="A walking figure repeated across the panel, drawn in small points" />}
-          {!film && (
-            <div className="k-motion-top">
-              <p><span className="k-num" ref={pointsRef}>0</span><span>Points drawn</span></p>
-              <p><span className="k-num" ref={frameRef}>001 / {FRAMES}</span><span>Frame of the walk</span></p>
-            </div>
-          )}
-        </div>
-        <div className="k-motion-text">
-          <div>
-            <p className="k-lead">{body}</p>
-            <Link to="/atelier" className="k-btn k-btn-soft">Visit the atelier <Arrow /></Link>
-          </div>
-          <dl>
-            <div><dt>∞</dt><dd>Modular Combinations</dd></div>
-            <div><dt>0×</dt><dd>Restocks — Ever</dd></div>
-            <div><dt>1 in 44 million</dt><dd>people on Earth will ever own KORE</dd></div>
-          </dl>
         </div>
       </div>
     </section>

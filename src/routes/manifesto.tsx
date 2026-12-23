@@ -31,12 +31,6 @@ const FACES = [
   { img: "face-04", alt: "Model in a dark suit, turtleneck and wide-brimmed hat" },
 ];
 
-const PLATES = [
-  { img: "pattern-table", alt: "Paper pattern pieces and shears laid on black cloth" },
-  { img: "cloth-rolls", alt: "Rolls of black, white and undyed cloth beside a pair of shears" },
-  { img: "machine-light", alt: "A sewing machine needle lit by its own lamp" },
-];
-
 const SIGN_KEY = "kore.manifesto.signed";
 
 function SignBook() {
@@ -95,7 +89,7 @@ function Page() {
   );
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={eyebrow} title={<>Five principles.<br />One garment at a time.</>} media="/media/handstitch.mp4" position="50% 50%" />
+      <PageHero eyebrow={eyebrow} title={<>Five principles.<br />One garment at a time.</>} media="/media/face-man.mp4" position="50% 25%" />
       <section className="k-sec" data-tone="paper">
         <div className="k-wrap">
           <p className="k-h3 max-w-[980px] whitespace-pre-line">{intro}</p>
@@ -109,7 +103,6 @@ function Page() {
               </li>
             ))}
           </ol>
-          <div className="mt-24"><Plates items={PLATES} /></div>
         </div>
       </section>
       <SignBook />
