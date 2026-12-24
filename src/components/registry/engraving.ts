@@ -47,6 +47,12 @@ export function qrPath(value: string, level: "M" | "Q" = "M") {
   return { size: modules.size, d };
 }
 
+/** The code as a grid of modules, for drawing it into a picture. */
+export function qrGrid(value: string) {
+  const { modules } = QRCode.create(value, { errorCorrectionLevel: "M" });
+  return { size: modules.size, on: (x: number, y: number) => Boolean(modules.get(y, x)) };
+}
+
 /** The two lines at the foot of a passport, as machines read them. */
 export function codeLines(a: string, b: string) {
   const fill = (s: string) => (s.toUpperCase().replace(/[^A-Z0-9<]/g, "<") + "<".repeat(36)).slice(0, 36);

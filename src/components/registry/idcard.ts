@@ -1,4 +1,4 @@
-import { codeLines, engraving, qrPath, textSeal } from "@/components/registry/engraving";
+import { codeLines, engraving, qrGrid, textSeal } from "@/components/registry/engraving";
 import { faceCrop } from "@/components/registry/face";
 import { PRINT_D, PRINT_H, PRINT_W } from "@/components/registry/fingerprint";
 
@@ -29,6 +29,16 @@ function theme(vars?: Record<string, string>) {
   };
 }
 
+/** The colour, darkened until a camera can read it against the light panel. */
+function deep(colour: string, contrast: number) {
+  const probe = document.createElement("canvas").getContext("2d")!;
+  probe.fillStyle = colour; probe.fillRect(0, 0, 1, 1);
+  let [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+  const lum = () => [r, g, b].map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  while ((0.963) / (lum() + 0.05) < contrast) { r *= 0.95; g *= 0.95; b *= 0.95; }
+  return `rgb(${Math.round(r)} ${Math.round(g)} ${Math.round(b)})`;
+}
+
 function text(g: Ctx, value: string, x: number, y: number, font: string, o: { max?: number; alpha?: number; align?: CanvasTextAlign; space?: number } = {}) {
   g.save();
   g.font = font; g.globalAlpha = o.alpha ?? 1; g.textAlign = o.align ?? "left";
@@ -54,20 +64,40 @@ function foot(g: Ctx, t: ReturnType<typeof theme>, c: CardFace, width: number) {
   [l1, l2].forEach((line, i) => text(g, line, 76, 964 + i * 50, `32px ${t.mono}`, { alpha: 0.9, space: 2, max: width }));
 }
 
-/** A fingerprint with the sign-in code held in the middle of it. */
+/**
+ * The sign-in code woven into the fingerprint: a dot at the middle of each module
+ * carries the code, and the ridges show through everywhere else. A camera reads
+ * the dots; the eye reads the print. The corner squares are what a camera looks
+ * for first, so those stay solid.
+ */
 function fingerprint(g: Ctx, t: ReturnType<typeof theme>, cx: number, cy: number, qr: string | null) {
-  const code = qr ? qrPath(qr) : null;
-  const size = 316, quiet = code ? (size / code.size) * 3 : 24, plate = size + quiet * 2, half = plate / 2;
-  const k = 806 / PRINT_H;
-  g.save(); g.translate(cx - (PRINT_W * k) / 2, cy - (PRINT_H * k) / 2); g.scale(k, k); g.fillStyle = t.brand; g.fill(new Path2D(PRINT_D), "evenodd"); g.restore();
-  g.fillStyle = "#fff"; g.beginPath(); g.roundRect(cx - half, cy - half, plate, plate, 22); g.fill();
-  if (code) {
-    g.save(); g.translate(cx - size / 2, cy - size / 2); g.scale(size / code.size, size / code.size); g.fillStyle = "#000"; g.fill(new Path2D(code.d)); g.restore();
-  } else {
+  const k = 806 / PRINT_H, ridge = deep(t.brand, 7), ink = deep(t.lo, 9.5);
+  g.save(); g.translate(cx - (PRINT_W * k) / 2, cy - (PRINT_H * k) / 2); g.scale(k, k); g.fillStyle = ridge; g.fill(new Path2D(PRINT_D), "evenodd"); g.restore();
+  if (!qr) {
+    g.fillStyle = "#fff"; g.beginPath(); g.roundRect(cx - 170, cy - 80, 340, 160, 22); g.fill();
     g.fillStyle = INK;
     text(g, "Set a PIN to", cx, cy - 12, `34px ${t.serif}`, { align: "center" });
     text(g, "switch this on", cx, cy + 34, `34px ${t.serif}`, { align: "center" });
+    return;
   }
+  const code = qrGrid(qr), n = code.size;
+  const m = 500 / n, x0 = cx - 250, y0 = cy - 250;
+  const corner = (x: number, y: number) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
+  // The smaller squares that help a camera correct for tilt.
+  const marks = n >= 45 ? [6, (n - 1) / 2, n - 7] : [6, n - 7];
+  const aligners = marks.flatMap((x) => marks.map((y) => [x, y])).filter(([x, y]) => !corner(x, y));
+  const square = (x: number, y: number, side: number, radius: number, fill: string) => {
+    g.fillStyle = fill; g.beginPath(); g.roundRect(x0 + x * m, y0 + y * m, side * m, side * m, radius * m); g.fill();
+  };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (corner(x, y) || aligners.some(([ax, ay]) => Math.abs(x - ax) <= 2 && Math.abs(y - ay) <= 2)) continue;
+    g.fillStyle = code.on(x, y) ? ink : LIGHT;
+    g.beginPath(); g.arc(x0 + (x + 0.5) * m, y0 + (y + 0.5) * m, m * 0.34, 0, Math.PI * 2); g.fill();
+  }
+  for (const [x, y] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
+    square(x - 1, y - 1, 9, 2, LIGHT); square(x, y, 7, 1.6, ink); square(x + 1, y + 1, 5, 1, LIGHT); square(x + 2, y + 2, 3, 0.7, ink);
+  }
+  for (const [x, y] of aligners) { square(x - 2, y - 2, 5, 1, ink); square(x - 1, y - 1, 3, 0.6, LIGHT); square(x, y, 1, 0.3, ink); }
 }
 
 async function portrait(g: Ctx, t: ReturnType<typeof theme>, c: CardFace, x: number, y: number, w: number, h: number) {
