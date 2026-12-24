@@ -64,7 +64,7 @@ function Page() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={eyebrow} title="The Circle." subtitle={subtitle} media="/media/face-man.mp4" position="50% 75%">
+      <PageHero eyebrow={eyebrow} title="The Circle." subtitle={subtitle} media="/media/couture.mp4" position="50% 37%" upright>
         <Link to="/subscribe" search={{ tier: "circle" }} className="k-btn k-btn-solid">Apply for The Circle <Arrow /></Link>
       </PageHero>
       <section className="k-sec" data-tone="paper">

@@ -10,16 +10,19 @@ type Props = {
   media?: string;
   /** CSS object-position for the media. */
   position?: string;
+  /** For an upright film: on wide screens show all of it, over a soft copy of itself. */
+  upright?: boolean;
   children?: ReactNode;
 };
 
 /** The opening of every inner page. With a film or picture it fills the screen edge to edge, words over it. */
-export function PageHero({ eyebrow, title, subtitle, media, position, children }: Props) {
+export function PageHero({ eyebrow, title, subtitle, media, position, upright, children }: Props) {
   const isVideo = !!media && /\.(mp4|webm|mov)$/i.test(media);
   return (
     <section className="k-lede" data-tone={media ? "film" : "brand"} data-first data-solo={media ? undefined : ""}>
       {media ? (
-        <div className="k-lede-media">
+        <div className="k-lede-media" data-upright={upright || undefined}>
+          {upright && <span aria-hidden="true" style={{ backgroundImage: `url(${media.replace("/media/", "/posters/").replace(".mp4", ".jpg")})` }} />}
           {isVideo ? <LazyVideo src={media} preload="auto" position={position} /> : <img src={media} alt="" style={{ objectPosition: position }} />}
         </div>
       ) : <Room />}
