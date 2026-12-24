@@ -10,7 +10,7 @@ export const CARD_W = 1712;
 export const CARD_H = 1080;
 
 export type CardFace = {
-  name: string; username: string | null; avatar: string | null; koreId: string; age: number | null; sex: string | null;
+  name: string; owner: string | null; username: string | null; avatar: string | null; koreId: string; age: number | null; sex: string | null;
   city: string | null; size: string | null; membership: string | null; since: string; cardVersion: number;
   /** The sign-in link in the faint code, or null until the card is switched on. */
   qr: string | null;
@@ -173,7 +173,7 @@ async function back(g: Ctx, t: ReturnType<typeof theme>, c: CardFace) {
   g.fillStyle = t.on;
   text(g, "SIGNATURE", 84, 564, `22px ${t.mono}`, { alpha: 0.75, space: 5 });
 
-  text(g, "This card belongs to one person only.", 84, 676, `40px ${t.serif}`);
+  text(g, `This card belongs to ${c.owner ?? "XXXXX XXXXX"}.`, 84, 676, `40px ${t.serif}`, { max: 900 });
   text(g, "It is not a government ID. If you find it, please message KORE.", 84, 746, `30px ${t.sans}`, { alpha: 0.85 });
 
   const bars = document.createElement("canvas");
