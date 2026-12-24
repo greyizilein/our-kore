@@ -8,7 +8,7 @@ import {
   allow, audit, checkDuplicates, db, flag, memberOf, must, personOf, requireFresh, requireMember, tierOf, visitor,
 } from "@/lib/members.server";
 import { sendCode, tell, whatsappReady } from "@/lib/messages.server";
-import { cardKey, codeHashes, hashPin, mac, passportReady, pieceCode, pinMatches, random, randomToken, same } from "@/lib/passport.server";
+import { cardKey, cardProof, codeHashes, hashPin, mac, passportReady, pieceCode, pinMatches, random, randomToken, same } from "@/lib/passport.server";
 import { isAdmin, sealHistory } from "@/lib/registry.server";
 import { fitWarnings, type Fit } from "@/lib/fit";
 
@@ -55,6 +55,7 @@ export const getMyCard = createServerFn({ method: "POST" })
       since: member.created_at,
       cardVersion: member.card_version,
       cardPath: passportReady() ? `/in#${member.kore_id}.${cardKey(user.id, member.card_version)}` : null,
+      proofPath: passportReady() ? `/c#${member.kore_id}.${cardProof(user.id, member.card_version)}` : null,
       devices: (devices ?? []) as { id: string; label: string; created_at: string; last_seen_at: string }[],
     };
   });
@@ -445,4 +446,41 @@ export const closeAccount = createServerFn({ method: "POST" })
     must(await db().auth.admin.deleteUser(user.id));
     await audit("system", "account.closed", member.kore_id, { pieces: codes.length });
     return { codes };
+  });
+
+// --- A card being checked -----------------------------------------------------
+
+/**
+ * What the fingerprint on a card opens (by its chip, or a tap on screen). Anyone holding the card may see that it
+ * is real and whose it is, which is what the card already shows. Pieces are
+ * listed to their owner, and to others only if the owner says so.
+ */
+export const readCard = createServerFn({ method: "POST" })
+  .inputValidator((d: { koreId: string; proof: string; token?: string | null }) => d)
+  .handler(async ({ data }) => {
+    const { ip } = visitor();
+    if (!(await allow(`proof:ip:${ip}`, 60, 900))) throw new Error("Too many tries from here. Wait 15 minutes.");
+    const id = readKoreId(data.koreId ?? "");
+    const { data: m } = id && passportReady() ? await db().from("kore_members").select("*").eq("kore_id", id).maybeSingle() : { data: null };
+    if (!m || !same(String(data.proof ?? ""), cardProof(m.user_id, m.card_version))) return { found: false as const };
+    const viewer = data.token ? (await db().auth.getUser(data.token)).data.user : null;
+    const mine = viewer?.id === m.user_id;
+    const [person, tier, { data: rows }] = await Promise.all([
+      personOf(m.user_id),
+      tierOf(m.user_id),
+      db().from("member_pieces").select("serial, status, public_token").eq("user_id", m.user_id).order("serial"),
+    ]);
+    const pieces = (rows ?? []) as { serial: string; status: string; public_token: string }[];
+    return {
+      found: true as const,
+      mine,
+      active: m.state === "active",
+      koreId: m.kore_id as string,
+      name: person.name ?? (m.username ? `@${m.username}` : "KORE member"),
+      avatar: person.avatar,
+      membership: tier ? tier[0].toUpperCase() + tier.slice(1) : "Member",
+      since: m.created_at as string,
+      colour: (m.passport_colour ?? null) as PresetName | null,
+      pieces: mine || m.show_public ? pieces : null,
+    };
   });

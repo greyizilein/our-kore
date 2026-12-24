@@ -73,3 +73,5 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 - Shipping prices in src/lib/shipping.ts (₦15, ₦45) look like old euro amounts. Xeros to confirm.
 
 - ID card (Xeros, 2026-12-23): use their fingerprint icon with the QR inside; the card photo is the face only, never full body.
+- ID card (Xeros, 2026-12-24): everything on the card must be functional (no "scan to access" line, no filler lines). Sign-in code sits almost invisible in a foil stamp near the KORE ID; the fingerprint carries the pieces and WhatsApp page.
+- ID card (Xeros, 2026-12-24, later): no marks on the fingerprint, no stamp circle; sign-in code is a faint square level with the KORE ID.

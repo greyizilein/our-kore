@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { drawCard, type CardFace } from "@/components/registry/idcard";
+import { drawCard, PRINT_BOX, type CardFace } from "@/components/registry/idcard";
 import { saveBlob } from "@/components/registry/keepsake";
 import { problem } from "@/components/registry/parts";
 
 /** Both sides of the card, with saving and printing at bank-card size. */
 export function IdCard({ face }: { face: CardFace }) {
   const [sides, setSides] = useState<{ front: string; back: string; noFace: boolean } | null>(null);
+  const [copied, setCopied] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const key = JSON.stringify(face);
   useEffect(() => {
@@ -27,11 +28,17 @@ export function IdCard({ face }: { face: CardFace }) {
   return (
     <>
       <div className="idcards print-page">
-        <figure><img src={sides.front} alt={`Front of your KORE ID card: ${about}. ${face.qr ? "Its QR code opens your space." : ""}`} /><figcaption className="soft no-print">Front</figcaption></figure>
+        <figure>
+          <div style={{ position: "relative" }}>
+            <img src={sides.front} alt={`Front of your KORE ID card: ${about}. ${face.qr ? "Its faint code opens your space." : ""}`} />
+            {face.proof && <a className="no-print" href={face.proof} target="_blank" rel="noreferrer" aria-label="Fingerprint: your pieces and WhatsApp" style={{ position: "absolute", borderRadius: "50%", left: `${PRINT_BOX.left * 100}%`, top: `${PRINT_BOX.top * 100}%`, width: `${PRINT_BOX.width * 100}%`, height: `${PRINT_BOX.height * 100}%` }} />}
+          </div>
+          <figcaption className="soft no-print">Front</figcaption></figure>
         <figure><img src={sides.back} alt="Back of your KORE ID card, with the signature strip and barcode" /><figcaption className="soft no-print">Back</figcaption></figure>
       </div>
       {sides.noFace && <p className="soft no-print" role="status">We could not find a face in your photo. Add a clear photo of your face to show it here.</p>}
       <div className="row-btns no-print">
+        {face.proof && <button className="btn ghost" onClick={() => navigator.clipboard.writeText(face.proof!).then(() => setCopied(true), (e) => setErr(problem(e)))}>{copied ? "Link copied" : "Copy chip link"}</button>}
         <button className="btn" onClick={() => save("front").catch((e) => setErr(problem(e)))}>Save front</button>
         <button className="btn ghost" onClick={() => save("back").catch((e) => setErr(problem(e)))}>Save back</button>
         <button className="btn ghost" onClick={() => window.print()}>Print</button>

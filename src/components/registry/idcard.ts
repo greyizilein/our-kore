@@ -1,4 +1,4 @@
-import { codeLines, engraving, qrGrid, textSeal } from "@/components/registry/engraving";
+import { engraving, qrGrid, textSeal } from "@/components/registry/engraving";
 import { faceCrop } from "@/components/registry/face";
 import { PRINT_D, PRINT_H, PRINT_W } from "@/components/registry/fingerprint";
 
@@ -12,8 +12,10 @@ export const CARD_H = 1080;
 export type CardFace = {
   name: string; username: string | null; avatar: string | null; koreId: string; age: number | null; sex: string | null;
   city: string | null; size: string | null; membership: string | null; since: string; cardVersion: number;
-  /** The sign-in link for the QR, or null until the card is switched on. */
+  /** The sign-in link in the faint code, or null until the card is switched on. */
   qr: string | null;
+  /** The fingerprint's link: proves the card and opens nothing. */
+  proof: string | null;
   vars?: Record<string, string>; host: string;
 };
 
@@ -52,53 +54,57 @@ function base(g: Ctx, t: ReturnType<typeof theme>, seed: string) {
   const bg = g.createLinearGradient(0, 0, 0, CARD_H);
   bg.addColorStop(0, t.brand); bg.addColorStop(1, t.lo);
   g.fillStyle = bg; g.fillRect(0, 0, CARD_W, CARD_H);
+  engrave(g, t, seed);
+}
+
+/** The fine lines worked into the card, drawn from its KORE ID. */
+function engrave(g: Ctx, t: ReturnType<typeof theme>, seed: string) {
   g.save(); g.translate(260, -130); g.scale(2.1, 2.1); g.strokeStyle = t.on; g.globalAlpha = 0.13; g.lineWidth = 0.6;
   for (const d of engraving(seed)) g.stroke(new Path2D(d));
   g.restore();
 }
 
-/** The two machine-readable lines at the foot, as on a passport. */
-function foot(g: Ctx, t: ReturnType<typeof theme>, c: CardFace, width: number) {
-  const [l1, l2] = codeLines(`P<KORE<${c.username ?? c.name.replace(/^@/, "")}`, `${c.koreId}<${c.since.slice(-4)}`);
-  g.fillStyle = t.on;
-  [l1, l2].forEach((line, i) => text(g, line, 76, 964 + i * 50, `32px ${t.mono}`, { alpha: 0.9, space: 2, max: width }));
+/** Where the fingerprint sits on the front, so the screen can lay its link over it. */
+const PRINT_TALL = 806, PRINT_WIDE = (PRINT_W * PRINT_TALL) / PRINT_H, PANEL = 1108;
+export const PRINT_BOX = { left: (PANEL + (CARD_W - PANEL) / 2 - PRINT_WIDE / 2) / CARD_W, top: (CARD_H - PRINT_TALL) / 2 / CARD_H, width: PRINT_WIDE / CARD_W, height: PRINT_TALL / CARD_H };
+
+/** The print alone. On a physical card a chip under it carries its link. */
+function fingerprint(g: Ctx, t: ReturnType<typeof theme>) {
+  g.save(); g.translate(PRINT_BOX.left * CARD_W, PRINT_BOX.top * CARD_H); g.scale(PRINT_TALL / PRINT_H, PRINT_TALL / PRINT_H);
+  g.fillStyle = deep(t.brand, 7); g.fill(new Path2D(PRINT_D), "evenodd"); g.restore();
 }
 
 /**
- * The sign-in code woven into the fingerprint: a dot at the middle of each module
- * carries the code, and the ridges show through everywhere else. A camera reads
- * the dots; the eye reads the print. The corner squares are what a camera looks
- * for first, so those stay solid.
+ * The sign-in code, set into the card rather than laid on it: a veil for the
+ * light squares, the card's own colour for the dark ones, no edge around it, and
+ * the card's engraved lines running across the top. Faint to the eye, with just
+ * enough between the two for a camera.
  */
-function fingerprint(g: Ctx, t: ReturnType<typeof theme>, cx: number, cy: number, qr: string | null) {
-  const k = 806 / PRINT_H, ridge = deep(t.brand, 7), ink = deep(t.lo, 9.5);
-  g.save(); g.translate(cx - (PRINT_W * k) / 2, cy - (PRINT_H * k) / 2); g.scale(k, k); g.fillStyle = ridge; g.fill(new Path2D(PRINT_D), "evenodd"); g.restore();
+function faintCode(g: Ctx, t: ReturnType<typeof theme>, x: number, y: number, side: number, qr: string | null, seed: string) {
+  g.save();
   if (!qr) {
-    g.fillStyle = "#fff"; g.beginPath(); g.roundRect(cx - 170, cy - 80, 340, 160, 22); g.fill();
-    g.fillStyle = INK;
-    text(g, "Set a PIN to", cx, cy - 12, `34px ${t.serif}`, { align: "center" });
-    text(g, "switch this on", cx, cy + 34, `34px ${t.serif}`, { align: "center" });
-    return;
+    g.fillStyle = t.on; g.globalAlpha = 0.6; g.textAlign = "center"; g.font = `28px ${t.sans}`;
+    g.fillText("Set a PIN to", x + side / 2, y + side / 2); g.fillText("switch this on", x + side / 2, y + side / 2 + 36);
+    g.restore(); return;
   }
-  const code = qrGrid(qr), n = code.size;
-  const m = 500 / n, x0 = cx - 250, y0 = cy - 250;
-  const corner = (x: number, y: number) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
-  // The smaller squares that help a camera correct for tilt.
-  const marks = n >= 45 ? [6, (n - 1) / 2, n - 7] : [6, n - 7];
-  const aligners = marks.flatMap((x) => marks.map((y) => [x, y])).filter(([x, y]) => !corner(x, y));
-  const square = (x: number, y: number, side: number, radius: number, fill: string) => {
-    g.fillStyle = fill; g.beginPath(); g.roundRect(x0 + x * m, y0 + y * m, side * m, side * m, radius * m); g.fill();
-  };
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    if (corner(x, y) || aligners.some(([ax, ay]) => Math.abs(x - ax) <= 2 && Math.abs(y - ay) <= 2)) continue;
-    g.fillStyle = code.on(x, y) ? ink : LIGHT;
-    g.beginPath(); g.arc(x0 + (x + 0.5) * m, y0 + (y + 0.5) * m, m * 0.34, 0, Math.PI * 2); g.fill();
+  const code = qrGrid(qr, "L"), quiet = 3, n = code.size + quiet * 2, m = side / (code.size + 2);
+  const x0 = x - (quiet - 1) * m, y0 = y - (quiet - 1) * m;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const cx = i - quiet, cy = j - quiet;
+    const inside = cx >= 0 && cy >= 0 && cx < code.size && cy < code.size;
+    const on = inside && code.on(cx, cy);
+    // The margin dies away into the card, so the code has no border of its own.
+    const out = Math.max(-cx, -cy, cx - code.size + 1, cy - code.size + 1, 0);
+    g.fillStyle = on ? "#000" : "#fff";
+    g.globalAlpha = on ? 0.2 : VEIL * [1, 0.75, 0.38, 0.12][out];
+    g.fillRect(x0 + i * m, y0 + j * m, m + 0.3, m + 0.3);
   }
-  for (const [x, y] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
-    square(x - 1, y - 1, 9, 2, LIGHT); square(x, y, 7, 1.6, ink); square(x + 1, y + 1, 5, 1, LIGHT); square(x + 2, y + 2, 3, 0.7, ink);
-  }
-  for (const [x, y] of aligners) { square(x - 2, y - 2, 5, 1, ink); square(x - 1, y - 1, 3, 0.6, LIGHT); square(x, y, 1, 0.3, ink); }
+  g.beginPath(); g.rect(x0, y0, n * m, n * m); g.clip();
+  engrave(g, t, seed);
+  g.restore();
 }
+
+const VEIL = 0.44;
 
 async function portrait(g: Ctx, t: ReturnType<typeof theme>, c: CardFace, x: number, y: number, w: number, h: number) {
   g.save(); g.beginPath(); g.roundRect(x, y, w, h, 22); g.clip();
@@ -133,25 +139,21 @@ async function front(g: Ctx, t: ReturnType<typeof theme>, c: CardFace) {
   if (c.username) text(g, `@${c.username}`, x, 318, `34px ${t.sans}`, { alpha: 0.85, max: room });
 
   const cells: [string, string][] = [
-    ["AGE", c.age === null ? "—" : String(c.age)], ["SEX", c.sex ?? "—"],
-    ["SIZE", c.size ?? "—"], ["CITY", c.city ?? "—"],
-    ["MEMBERSHIP", c.membership ?? "Member"], ["MEMBER SINCE", c.since],
+    ["AGE", c.age === null ? "—" : String(c.age)], ["SEX", c.sex ?? "—"], ["SIZE", c.size ?? "—"],
+    ["CITY", c.city ?? "—"], ["MEMBERSHIP", c.membership ?? "Member"], ["MEMBER SINCE", c.since],
   ];
   cells.forEach(([k, v], i) => {
-    const cx = x + (i % 2) * 300, cy = 398 + Math.floor(i / 2) * 94;
-    text(g, k, cx, cy, `21px ${t.mono}`, { alpha: 0.7, space: 3 });
-    text(g, v, cx, cy + 44, `38px ${t.sans}`, { max: 280 });
+    const cx = x + (i % 3) * 210, cy = 414 + Math.floor(i / 3) * 108;
+    text(g, k, cx, cy, `19px ${t.mono}`, { alpha: 0.7, space: 2 });
+    text(g, v, cx, cy + 44, `36px ${t.sans}`, { max: 190 });
   });
 
-  text(g, "KORE ID", 76, 776, `22px ${t.mono}`, { alpha: 0.7, space: 4 });
-  text(g, c.koreId, 76, 858, `72px ${t.mono}`, { max: split - 140, space: 2 });
-  foot(g, t, c, split - 150);
+  text(g, "KORE ID", 76, 916, `22px ${t.mono}`, { alpha: 0.7, space: 4 });
+  text(g, c.koreId, 76, 988, `58px ${t.mono}`, { max: 530, space: 1 });
+  // Level with the KORE ID: both stand on the same line.
+  faintCode(g, t, split - 330, 728, 264, c.qr, seed);
 
-  const mid = split + (CARD_W - split) / 2;
-  fingerprint(g, t, mid, 478, c.qr);
-  g.fillStyle = INK;
-  text(g, "Scan to access", mid, 962, `30px ${t.sans}`, { align: "center" });
-  text(g, "your private KORE space", mid, 1002, `30px ${t.sans}`, { align: "center" });
+  fingerprint(g, t);
 }
 
 async function back(g: Ctx, t: ReturnType<typeof theme>, c: CardFace) {
