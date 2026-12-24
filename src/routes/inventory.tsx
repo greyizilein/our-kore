@@ -83,9 +83,9 @@ function InventoryPage() {
     return () => { ch.unsubscribe(); };
   }, []);
 
-  const activeCollection = items.length > 0 ? items[0].collection_name : null;
-  const totalAvailable = items.reduce((s, it) => s + it.available_units, 0);
-  const totalUnits = items.reduce((s, it) => s + it.total_units, 0);
+  const activeCollection = shown.length > 0 ? shown[0].collection_name : null;
+  const totalAvailable = shown.reduce((s, it) => s + it.available_units, 0);
+  const totalUnits = shown.reduce((s, it) => s + it.total_units, 0);
 
   return (
     <SiteShell>
@@ -98,16 +98,16 @@ function InventoryPage() {
                 Live Inventory
               </p>
               <h1 className="k-h3">
-                {activeCollection ?? "Collection"}
+                {activeCollection ?? "Inventory"}
               </h1>
-              {!loading && (
+              {shown.length > 0 && (
                 <p className="mt-3 text-sm text-muted-foreground">
                   {toRoman(totalAvailable)} of {toRoman(totalUnits)} pieces remaining
                 </p>
               )}
             </div>
 
-            <div className="k-mono flex items-center gap-2 mt-1">
+            {shown.length > 0 && <div className="k-mono flex items-center gap-2 mt-1">
               <span
                 className={cn(
                   "w-1.5 h-1.5 rounded-full",
@@ -117,7 +117,7 @@ function InventoryPage() {
               <span className={live ? "text-emerald-400" : "text-muted-foreground"}>
                 {live ? "Live" : "Connecting…"}
               </span>
-            </div>
+            </div>}
           </div>
         </div>
 

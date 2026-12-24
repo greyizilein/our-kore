@@ -81,7 +81,11 @@ function Dashboard() {
   useEffect(() => {
     if (!user) return;
     supabase.from("profiles").select("*").eq("id", user.id).maybeSingle()
-      .then(({ data }) => { if (data) setProfile(data as Profile); });
+      .then(({ data }) => {
+        const row = (data ?? { id: user.id, full_name: null, phone: null }) as Profile;
+        // A name given at sign-up counts until it is changed here or on the card.
+        setProfile({ ...row, full_name: row.full_name || (user.user_metadata?.full_name as string | undefined) || null });
+      });
     supabase.from("orders").select("id", { count: "exact", head: true }).eq("user_id", user.id)
       .then(({ count }) => setOrderCount(count ?? 0));
     getMyCard({ data: { token: session?.access_token ?? "" } }).then((c) => setTier(c.tier)).catch(() => {});
@@ -659,12 +663,10 @@ function AccountPanel({ profile, email, avatarUrl, onSave, onSignOut, onAvatarUp
   onAvatarUpload: (file: File) => void;
 }) {
   const [fullName, setFullName] = useState(profile?.full_name ?? "");
-  const [phone, setPhone] = useState(profile?.phone ?? "");
   const [uploading, setUploading] = useState(false);
   useEffect(() => {
     if (profile) {
       setFullName(profile.full_name ?? "");
-      setPhone(profile.phone ?? "");
     }
   }, [profile]);
 
@@ -700,9 +702,9 @@ function AccountPanel({ profile, email, avatarUrl, onSave, onSignOut, onAvatarUp
           </div>
         </div>
         <Field label="Full name" value={fullName} onChange={setFullName} />
-        <Field label="Phone" value={phone} onChange={setPhone} />
+        <p className="text-xs text-muted-foreground">Your phone, date of birth, sex and city are filled in under My ID Card.</p>
         <div className="flex gap-3 pt-3">
-          <button onClick={() => onSave({ full_name: fullName, phone })}
+          <button onClick={() => onSave({ full_name: fullName })}
             className="k-btn k-btn-ink">
             Save
           </button>

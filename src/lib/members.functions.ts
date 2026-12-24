@@ -105,9 +105,9 @@ function ageOn(born: string) {
   return now.getUTCFullYear() - b.getUTCFullYear() - (before ? 1 : 0);
 }
 
-/** The details printed on the ID card. Each can be left empty. */
+/** The details printed on the ID card. Each can be left empty, except that a name, once given, stays. */
 export const setDetails = createServerFn({ method: "POST" })
-  .inputValidator((d: Token & { dateOfBirth: string; sex: string; city: string }) => d)
+  .inputValidator((d: Token & { name: string; dateOfBirth: string; sex: string; city: string }) => d)
   .handler(async ({ data }) => {
     const { user, member } = await requireMember(data.token);
     const born = (data.dateOfBirth ?? "").trim() || null;
@@ -117,6 +117,9 @@ export const setDetails = createServerFn({ method: "POST" })
     }
     const sex = data.sex === "Female" || data.sex === "Male" ? data.sex : null;
     const city = (data.city ?? "").replace(/\s+/g, " ").trim().slice(0, 40) || null;
+    const name = (data.name ?? "").replace(/\s+/g, " ").trim();
+    if (name && (name.length < 2 || name.length > 60)) throw new Error("Write your name in 2 to 60 characters.");
+    if (name) must(await db().from("profiles").upsert({ id: user.id, full_name: name }, { onConflict: "id" }));
     must(await db().from("kore_members").update({ date_of_birth: born, sex, city }).eq("user_id", user.id));
     await audit(user.id, "details.set", member.kore_id);
     return { ok: true };

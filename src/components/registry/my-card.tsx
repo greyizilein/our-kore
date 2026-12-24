@@ -7,6 +7,7 @@ import { saveBlob } from "@/components/registry/keepsake";
 import { detailsOf, faceOf, type MyCard as Card } from "@/components/registry/card-face";
 import { Act, Field, fmtDay, fmtTime, problem, useFresh } from "@/components/registry/parts";
 import { supabase } from "@/integrations/kore-supabase/client";
+import { uploadAvatar } from "@/lib/admin.functions";
 import { forgetLock, removeUnlock } from "@/lib/unlock";
 import {
   closeAccount, confirmPhone, exportMe, getMyCard, replaceCard, setDetails, setPin, setUsername, setVisibility, signOutEverywhere, signOutPhone, startPhone,
@@ -18,7 +19,7 @@ export function MyCardPanel({ token }: { token: string }) {
   const load = useServerFn(getMyCard);
   const saveName = useServerFn(setUsername), show = useServerFn(setVisibility), start = useServerFn(startPhone), confirm = useServerFn(confirmPhone);
   const pinFn = useServerFn(setPin), replace = useServerFn(replaceCard), outOne = useServerFn(signOutPhone), outAll = useServerFn(signOutEverywhere);
-  const details = useServerFn(setDetails);
+  const details = useServerFn(setDetails), photo = useServerFn(uploadAvatar);
   const download = useServerFn(exportMe), close = useServerFn(closeAccount);
   const { run, dialog } = useFresh();
   const [c, setC] = useState<Card | null>(null);
@@ -29,14 +30,27 @@ export function MyCardPanel({ token }: { token: string }) {
   const [code, setCode] = useState("");
   const [pin, setPinText] = useState("");
   const [bye, setBye] = useState("");
+  const [full, setFull] = useState("");
   const [born, setBorn] = useState(""), [sex, setSex] = useState(""), [city, setCity] = useState("");
   const [codes, setCodes] = useState<{ serial: string; code: string }[] | null>(null);
 
   const refresh = useCallback(() => {
     if (!token) return;
-    load({ data: { token } }).then((d) => { setC(d); setName(d.username ?? ""); setPhone(d.phone ?? ""); setBorn(d.dateOfBirth ?? ""); setSex(d.sex ?? ""); setCity(d.city ?? ""); setErr(null); }).catch((e) => setErr(problem(e)));
+    load({ data: { token } }).then((d) => { setC(d); setName(d.username ?? ""); setFull(d.name ?? ""); setPhone(d.phone ?? ""); setBorn(d.dateOfBirth ?? ""); setSex(d.sex ?? ""); setCity(d.city ?? ""); setErr(null); }).catch((e) => setErr(problem(e)));
   }, [token]);
   useEffect(refresh, [refresh]);
+  const [photoNote, setPhotoNote] = useState("");
+  const addPhoto = async (file: File) => {
+    setPhotoNote("Uploading…");
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+      await photo({ data: { token, filename: file.name, data_base64: btoa(binary), content_type: file.type } });
+      setPhotoNote("Your photo is on your card.");
+      refresh();
+    } catch (e) { setPhotoNote(problem(e)); }
+  };
   const leave = async () => { await supabase.auth.signOut({ scope: "local" }); navigate({ to: "/" }); };
 
   if (codes) {
@@ -57,12 +71,17 @@ export function MyCardPanel({ token }: { token: string }) {
 
       <IdCard details={detailsOf(c)} face={faceOf(c)} />
 
+      <Missing c={c} />
+
       <ColourPicker token={token} value={c.colour} onChange={(colour) => setC({ ...c, colour })} />
 
       <div className="rows">
-        <Row title="Card details" now={c.age !== null ? `Age ${c.age}${c.city ? `, ${c.city}` : ""}` : "Add your age"} open={!c.dateOfBirth}>
-          <p className="soft">These are printed on your card and nobody else sees them here. Your size comes from <Link to="/dashboard" search={{ panel: "fit" }} className="link">Fit Studio</Link>, and your picture and name from <Link to="/dashboard" search={{ panel: "account" }} className="link">Account</Link>.</p>
-          <Act label="Save" onSubmit={async () => { await details({ data: { token, dateOfBirth: born, sex, city } }); refresh(); return "Saved."; }}>
+        <Row title="Your details" now={c.name ?? "Add your name"} open={!c.name || !c.avatar || !c.dateOfBirth}>
+          <p className="soft">These are printed on your card. Your size comes from <Link to="/dashboard" search={{ panel: "fit" }} className="link">Fit Studio</Link>.</p>
+          <Field label={c.avatar ? "Change your photo" : "Your photo"} hint="A clear picture of your face. JPG, PNG or WebP.">{(id) => <input id={id} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => { const f = e.target.files?.[0]; if (f) addPhoto(f); e.target.value = ""; }} />}</Field>
+          {photoNote && <p role="status">{photoNote}</p>}
+          <Act label="Save" onSubmit={async () => { await details({ data: { token, name: full, dateOfBirth: born, sex, city } }); refresh(); return "Saved. Your card is updated."; }}>
+            <Field label="Full name">{(id) => <input id={id} required value={full} minLength={2} maxLength={60} autoComplete="name" onChange={(e) => setFull(e.target.value)} />}</Field>
             <Field label="Date of birth">{(id) => <input id={id} type="date" value={born} autoComplete="bday" onChange={(e) => setBorn(e.target.value)} />}</Field>
             <Field label="Sex">{(id) => <select id={id} value={sex} onChange={(e) => setSex(e.target.value)}><option value="">Leave empty</option><option>Female</option><option>Male</option></select>}</Field>
             <Field label="City">{(id) => <input id={id} value={city} maxLength={40} autoComplete="address-level2" onChange={(e) => setCity(e.target.value)} />}</Field>
@@ -116,6 +135,21 @@ export function MyCardPanel({ token }: { token: string }) {
         </Row>
       </div>
     </div>
+  );
+}
+
+/** What is still blank on the card, and where each is filled in. */
+function Missing({ c }: { c: Card }) {
+  const left = [
+    !c.name && "name", !c.avatar && "photo", !c.dateOfBirth && "date of birth", !c.sex && "sex", !c.city && "city",
+  ].filter(Boolean);
+  if (!left.length && c.size && c.hasPin) return null;
+  return (
+    <ul className="card" aria-label="Still to fill in">
+      {left.length > 0 && <li>Add your {left.join(", ")} under Your details.</li>}
+      {!c.size && <li>Your size is blank until you save it in <Link to="/dashboard" search={{ panel: "fit" }} className="link">Fit Studio</Link>.</li>}
+      {!c.hasPin && <li>Your card has no sign-in code until you set a Card PIN below.</li>}
+    </ul>
   );
 }
 

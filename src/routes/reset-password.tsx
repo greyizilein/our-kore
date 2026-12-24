@@ -1,4 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useAuth } from "@/lib/auth/auth-context";
 import { useState } from "react";
 import { SiteShell } from "@/components/chrome/site-shell";
 import { supabase } from "@/integrations/kore-supabase/client";
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/reset-password")({
 
 function Page() {
   const navigate = useNavigate();
+  const { session, loading: checking } = useAuth();
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -21,7 +23,7 @@ function Page() {
     const { error } = await supabase.auth.updateUser({ password });
     setLoading(false);
     if (error) setError(error.message);
-    else navigate({ to: "/account" });
+    else navigate({ to: "/dashboard" });
   };
 
   return (
@@ -31,7 +33,9 @@ function Page() {
         <h1 className="k-h3 mb-2">Set a new password</h1>
         <p className="text-sm text-muted-foreground mb-10">Choose a strong password.</p>
 
-        <form onSubmit={onSubmit} className="space-y-5">
+        {!checking && !session ? (
+          <p className="text-sm">This page opens from the link in your email. <Link to="/forgot-password" className="underline">Send me a new link</Link></p>
+        ) : <form onSubmit={onSubmit} className="space-y-5">
           {error && <div className="px-4 py-3  bg-destructive/10 text-sm text-destructive">{error}</div>}
           <div className="space-y-2">
             <label className="k-mono k-dim">New password</label>
@@ -52,7 +56,7 @@ function Page() {
           >
             {loading ? "..." : "Update password"}
           </button>
-        </form>
+        </form>}
       </div>
     </SiteShell>
   );
