@@ -451,7 +451,7 @@ export const closeAccount = createServerFn({ method: "POST" })
 // --- A card being checked -----------------------------------------------------
 
 /**
- * What the fingerprint on a card opens. Anyone holding the card may see that it
+ * What the fingerprint on a card opens (by its chip, or a tap on screen). Anyone holding the card may see that it
  * is real and whose it is, which is what the card already shows. Pieces are
  * listed to their owner, and to others only if the owner says so.
  */
