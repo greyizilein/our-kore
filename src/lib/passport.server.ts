@@ -54,6 +54,9 @@ export function codeHashes(code: string) {
 /** The part of a member card's QR that opens the account. Changes when the card is replaced. */
 export const cardKey = (userId: string, version: number) => mac("card", userId, version).subarray(0, 16).toString("base64url");
 
+/** The part of a card's public code: proves the card is real, and opens nothing. */
+export const cardProof = (userId: string, version: number) => mac("proof", userId, version).subarray(0, 9).toString("base64url");
+
 export function hashPin(pin: string) {
   const salt = randomBytes(16);
   return `${salt.toString("base64url")}.${scryptSync(Buffer.concat([derive("pin"), Buffer.from(pin)]), salt, 32).toString("base64url")}`;

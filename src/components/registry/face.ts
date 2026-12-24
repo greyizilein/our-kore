@@ -42,3 +42,14 @@ export async function faceCrop(img: ImageBitmap, ratio: number): Promise<Crop | 
   }
   return null;
 }
+
+/** The face from a photo as a picture address, or null when none is found. */
+export async function faceOnly(url: string): Promise<string | null> {
+  const img = await createImageBitmap(await (await fetch(url)).blob());
+  const crop = await faceCrop(img, 1);
+  if (!crop) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 240;
+  canvas.getContext("2d")!.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, 240, 240);
+  return canvas.toDataURL("image/jpeg", 0.9);
+}

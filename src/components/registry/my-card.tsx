@@ -55,12 +55,12 @@ export function MyCardPanel({ token }: { token: string }) {
   return (
     <div className="reg">
       {dialog}
-      <header className="panel-head"><div><h2>My ID card</h2><p className="lede">It is about you, not what you buy, so it stays the same as your pieces change. Scan it to open your space.</p></div></header>
+      <header className="panel-head"><div><h2>My ID card</h2><p className="lede">It is about you, not what you buy, so it stays the same as your pieces change. The KORE stamp opens your space. The fingerprint proves the card is yours and leads to your pieces and WhatsApp.</p></div></header>
 
       <IdCard face={{
         name: c.name ?? (c.username ? `@${c.username}` : "Your name"), username: c.name ? c.username : null, avatar: c.avatar, koreId: c.koreId, age: c.age, sex: c.sex, city: c.city, size: c.size,
         membership: c.tier ? c.tier[0].toUpperCase() + c.tier.slice(1) : null, since: new Date(c.since).toLocaleDateString("en-GB", { month: "short", year: "numeric" }), cardVersion: c.cardVersion,
-        qr: c.cardPath && c.hasPin ? absolute(c.cardPath) : null, vars: cover(c.colour), host: new URL(siteOrigin()).host,
+        qr: c.cardPath && c.hasPin ? absolute(c.cardPath) : null, proof: c.proofPath ? absolute(c.proofPath) : null, vars: cover(c.colour), host: new URL(siteOrigin()).host,
       }} />
 
       <ColourPicker token={token} value={c.colour} onChange={(colour) => setC({ ...c, colour })} />
@@ -82,7 +82,7 @@ export function MyCardPanel({ token }: { token: string }) {
           )}
         </Row>
         <Row title="What strangers see" now={c.showPublic ? "Your picture and username" : "Nothing about you"}>
-          <p className="soft">When someone scans your piece they always see that it is genuine, its number and its status. You choose if they also see your picture and username. Your name, contacts, sizes and prices are never shown.</p>
+          <p className="soft">When someone scans your piece they always see that it is genuine, its number and its status. You choose if they also see your picture and username, and your list of pieces when they scan the fingerprint on your card, which always shows the name and picture printed on it. Contacts, sizes and prices are never shown.</p>
           <Act label={c.showPublic ? "Hide me" : "Show my picture and username"} onSubmit={async () => { await show({ data: { token, show: !c.showPublic } }); refresh(); }} />
           {!c.username && <p className="soft">Choose a username first, or nothing is shown.</p>}
         </Row>

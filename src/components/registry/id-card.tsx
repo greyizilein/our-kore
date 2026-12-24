@@ -27,7 +27,7 @@ export function IdCard({ face }: { face: CardFace }) {
   return (
     <>
       <div className="idcards print-page">
-        <figure><img src={sides.front} alt={`Front of your KORE ID card: ${about}. ${face.qr ? "Its QR code opens your space." : ""}`} /><figcaption className="soft no-print">Front</figcaption></figure>
+        <figure><img src={sides.front} alt={`Front of your KORE ID card: ${about}. ${face.qr ? "The code in the KORE stamp opens your space." : ""} ${face.proof ? "The code in the fingerprint shows the card is real, with your pieces and WhatsApp." : ""}`} /><figcaption className="soft no-print">Front</figcaption></figure>
         <figure><img src={sides.back} alt="Back of your KORE ID card, with the signature strip and barcode" /><figcaption className="soft no-print">Back</figcaption></figure>
       </div>
       {sides.noFace && <p className="soft no-print" role="status">We could not find a face in your photo. Add a clear photo of your face to show it here.</p>}

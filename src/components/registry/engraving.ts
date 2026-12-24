@@ -48,8 +48,8 @@ export function qrPath(value: string, level: "M" | "Q" = "M") {
 }
 
 /** The code as a grid of modules, for drawing it into a picture. */
-export function qrGrid(value: string) {
-  const { modules } = QRCode.create(value, { errorCorrectionLevel: "M" });
+export function qrGrid(value: string, level: "L" | "M" = "M") {
+  const { modules } = QRCode.create(value, { errorCorrectionLevel: level });
   return { size: modules.size, on: (x: number, y: number) => Boolean(modules.get(y, x)) };
 }
 
