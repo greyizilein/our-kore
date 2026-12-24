@@ -1,17 +1,16 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useState } from "react";
-import { ColourPicker, cover } from "@/components/registry/colour";
+import { ColourPicker } from "@/components/registry/colour";
 import { IdCard } from "@/components/registry/id-card";
 import { saveBlob } from "@/components/registry/keepsake";
-import { siteOrigin } from "@/components/registry/codes";
-import { absolute, Act, Field, fmtDay, fmtTime, problem, useFresh } from "@/components/registry/parts";
+import { detailsOf, faceOf, type MyCard as Card } from "@/components/registry/card-face";
+import { Act, Field, fmtDay, fmtTime, problem, useFresh } from "@/components/registry/parts";
 import { supabase } from "@/integrations/kore-supabase/client";
+import { forgetLock, removeUnlock } from "@/lib/unlock";
 import {
   closeAccount, confirmPhone, exportMe, getMyCard, replaceCard, setDetails, setPin, setUsername, setVisibility, signOutEverywhere, signOutPhone, startPhone,
 } from "@/lib/members.functions";
-
-type Card = Awaited<ReturnType<typeof getMyCard>>;
 
 /** The KORE card: who you are to the house, and the key to your space. */
 export function MyCardPanel({ token }: { token: string }) {
@@ -50,18 +49,13 @@ export function MyCardPanel({ token }: { token: string }) {
   }
   if (err) return <div className="reg"><p role="alert" className="card">{err}</p></div>;
   if (!c) return <div className="reg"><p aria-busy="true">Opening your card…</p></div>;
-  const shown = c.username ? `@${c.username}` : c.name ?? "Your name";
 
   return (
     <div className="reg">
       {dialog}
-      <header className="panel-head"><div><h2>My ID card</h2><p className="lede">It is about you, not what you buy, so it stays the same as your pieces change. Scan the faint code to open your space. Tap the fingerprint for your pieces and WhatsApp: here on screen, or on a printed card with a chip under it.</p></div></header>
+      <header className="panel-head"><div><h2>My ID card</h2></div></header>
 
-      <IdCard face={{
-        name: c.name ?? (c.username ? `@${c.username}` : "Your name"), username: c.name ? c.username : null, avatar: c.avatar, koreId: c.koreId, age: c.age, sex: c.sex, city: c.city, size: c.size,
-        membership: c.tier ? c.tier[0].toUpperCase() + c.tier.slice(1) : null, since: new Date(c.since).toLocaleDateString("en-GB", { month: "short", year: "numeric" }), cardVersion: c.cardVersion,
-        qr: c.cardPath && c.hasPin ? absolute(c.cardPath) : null, proof: c.proofPath ? absolute(c.proofPath) : null, vars: cover(c.colour), host: new URL(siteOrigin()).host,
-      }} />
+      <IdCard details={detailsOf(c)} face={faceOf(c)} />
 
       <ColourPicker token={token} value={c.colour} onChange={(colour) => setC({ ...c, colour })} />
 
@@ -82,7 +76,7 @@ export function MyCardPanel({ token }: { token: string }) {
           )}
         </Row>
         <Row title="What strangers see" now={c.showPublic ? "Your picture and username" : "Nothing about you"}>
-          <p className="soft">When someone scans your piece they always see that it is genuine, its number and its status. You choose if they also see your picture and username, and your list of pieces when they tap the fingerprint on your card, which always shows the name and picture printed on it. Contacts, sizes and prices are never shown.</p>
+          <p className="soft">When someone scans your piece they always see that it is genuine, its number and its status. You choose if they also see your picture and username. Your card always shows the name and picture printed on it. Contacts, sizes and prices are never shown.</p>
           <Act label={c.showPublic ? "Hide me" : "Show my picture and username"} onSubmit={async () => { await show({ data: { token, show: !c.showPublic } }); refresh(); }} />
           {!c.username && <p className="soft">Choose a username first, or nothing is shown.</p>}
         </Row>
@@ -111,12 +105,12 @@ export function MyCardPanel({ token }: { token: string }) {
         </Row>
         <Row title="Phones your card opened" now={c.devices.length ? String(c.devices.length) : "None"}>
           <ul className="owners">{c.devices.map((d) => <li key={d.id}><b>{d.label}</b><span className="soft">Last used {fmtTime(d.last_seen_at)}</span><Act ghost label="Sign out" onSubmit={async () => { await outOne({ data: { token, deviceId: d.id } }); refresh(); }} /></li>)}</ul>
-          <Act label="Sign out everywhere" onSubmit={async () => { await outAll({ data: { token } }); await leave(); }} />
+          <Act label="Sign out everywhere" onSubmit={async () => { await removeUnlock(); await outAll({ data: { token } }); await leave(); }} />
         </Row>
         <Row title="Your data" now="Download or delete">
           <Act ghost label="Download everything KORE holds about you" onSubmit={async () => { const r = await run((t) => download({ data: { token: t } })); saveBlob(new Blob([r.file], { type: "application/json" }), "KORE-my-data.json"); return "Downloaded."; }} />
           <p className="soft">Closing your account deletes your details for good. Your pieces keep their number and history, with no name on them, and KORE keeps payment records without your name.</p>
-          <Act ghost label="Close my account" onSubmit={async () => { const r = await run((t) => close({ data: { token: t, koreId: bye } })); setCodes(r.codes); }}>
+          <Act ghost label="Close my account" onSubmit={async () => { const r = await run((t) => close({ data: { token: t, koreId: bye } })); forgetLock(); setCodes(r.codes); }}>
             <Field label="Type your KORE ID to close your account">{(id) => <input id={id} className="mono" required autoComplete="off" value={bye} onChange={(e) => setBye(e.target.value)} />}</Field>
           </Act>
         </Row>

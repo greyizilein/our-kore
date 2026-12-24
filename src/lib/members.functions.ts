@@ -453,7 +453,7 @@ export const closeAccount = createServerFn({ method: "POST" })
 /**
  * What the fingerprint on a card opens (by its chip, or a tap on screen). Anyone holding the card may see that it
  * is real and whose it is, which is what the card already shows. Pieces are
- * listed to their owner, and to others only if the owner says so.
+ * never listed here: only the card's sign-in code leads to them.
  */
 export const readCard = createServerFn({ method: "POST" })
   .inputValidator((d: { koreId: string; proof: string; token?: string | null }) => d)
@@ -465,12 +465,7 @@ export const readCard = createServerFn({ method: "POST" })
     if (!m || !same(String(data.proof ?? ""), cardProof(m.user_id, m.card_version))) return { found: false as const };
     const viewer = data.token ? (await db().auth.getUser(data.token)).data.user : null;
     const mine = viewer?.id === m.user_id;
-    const [person, tier, { data: rows }] = await Promise.all([
-      personOf(m.user_id),
-      tierOf(m.user_id),
-      db().from("member_pieces").select("serial, status, public_token").eq("user_id", m.user_id).order("serial"),
-    ]);
-    const pieces = (rows ?? []) as { serial: string; status: string; public_token: string }[];
+    const [person, tier] = await Promise.all([personOf(m.user_id), tierOf(m.user_id)]);
     return {
       found: true as const,
       mine,
@@ -481,6 +476,5 @@ export const readCard = createServerFn({ method: "POST" })
       membership: tier ? tier[0].toUpperCase() + tier.slice(1) : "Member",
       since: m.created_at as string,
       colour: (m.passport_colour ?? null) as PresetName | null,
-      pieces: mine || m.show_public ? pieces : null,
     };
   });

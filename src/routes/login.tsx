@@ -4,6 +4,8 @@ import { LazyVideo } from "@/components/chrome/lazy-video";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/kore-supabase/client";
 import { useAuth } from "@/lib/auth/auth-context";
+import { LockScreen } from "@/components/registry/lock-screen";
+import { readLock, unlockAvailable, type Lock } from "@/lib/unlock";
 
 export const Route = createFileRoute("/login")({
   component: Page,
@@ -30,6 +32,13 @@ function Page() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // A device that knows its owner shows their card instead of the form.
+  const [lock, setLock] = useState<Lock | null>(null);
+  useEffect(() => {
+    const known = readLock();
+    if (known && initialMode === "signin") unlockAvailable().then((ok) => ok && setLock(known));
+  }, [initialMode]);
 
   useEffect(() => {
     if (session) navigate({ to: redirect });
@@ -68,6 +77,10 @@ function Page() {
       setLoading(false);
     }
   };
+
+  if (lock && !session) {
+    return <SiteShell><LockScreen lock={lock} onOpen={() => navigate({ to: redirect })} onPassword={() => setLock(null)} onForget={() => setLock(null)} /></SiteShell>;
+  }
 
   return (
     <SiteShell>

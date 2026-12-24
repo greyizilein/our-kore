@@ -1,11 +1,13 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { usePageText } from "@/lib/cms/page-content";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { LazyVideo } from "@/components/chrome/lazy-video";
 import { Arrow, motionAllowed, useOnScreen } from "./bits";
 import { FAQ } from "./faq-data";
 import * as I from "./icons";
+
+const HouseCard = lazy(() => import("@/components/registry/house-card"));
 
 type Story = { quote: string; who: string; role: string; film: string; at?: string; to: "/manifesto" | "/system"; cta: string };
 
@@ -91,6 +93,9 @@ export function Stories() {
 export function Questions({ hash }: { hash?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const [ask, setAsk] = useState("");
+  // Drawn in the browser only: the card is painted on a canvas.
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => setDrawn(true), []);
   useEffect(() => {
     const m = hash?.match(/^q-(\d+)$/);
     if (!m) return;
@@ -101,7 +106,10 @@ export function Questions({ hash }: { hash?: string }) {
   return (
     <section className="k-sec k-faq" id="questions" data-tone="paper">
       <div className="k-wrap k-half-wide">
-        <h2 className="k-h3">Common questions</h2>
+        <div>
+          <h2 className="k-h3">Common questions</h2>
+          {drawn && <Suspense fallback={null}><HouseCard /></Suspense>}
+        </div>
         <div className="k-faq-list">
           {FAQ.map((f, i) => (
             <div key={f.q} id={`q-${i + 1}`} data-open={open === i || undefined}>

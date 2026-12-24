@@ -7,7 +7,6 @@ import { faceOnly } from "@/components/registry/face";
 import { Face, fmtDay, problem } from "@/components/registry/parts";
 import { useAuth } from "@/lib/auth/auth-context";
 import { readCard } from "@/lib/members.functions";
-import { STATUS_LABEL } from "@/lib/registry.functions";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/c")({
@@ -52,14 +51,10 @@ function Card({ d }: { d: Extract<Data, { found: true }> }) {
         <Face size={96} src={face} name={d.name} />
         <div><h1>{d.name}</h1><p className="mono">{d.koreId}</p><p className="soft">{d.membership}, since {fmtDay(d.since)}</p></div>
       </div>
-      <h2>{d.mine ? "Your pieces" : "Pieces"}</h2>
-      {d.pieces === null ? <p className="soft">The owner keeps their pieces private.</p>
-        : d.pieces.length === 0 ? <p className="soft">No pieces yet.</p>
-        : <ul className="owners">{d.pieces.map((p) => <li key={p.serial}><Link to="/p/$token" params={{ token: p.public_token }} className="link mono">{p.serial}</Link><span>{STATUS_LABEL[p.status as keyof typeof STATUS_LABEL] ?? p.status}</span></li>)}</ul>}
       <div className="row-btns">
         <a className="btn" href={whatsappUrl(d.mine ? `Hi KORE, my KORE ID is ${d.koreId}.` : `Hi KORE, I am looking at the card ${d.koreId}.`)} target="_blank" rel="noreferrer">Message KORE on WhatsApp</a>
         {d.mine
-          ? <Link to="/dashboard" search={{ panel: "pieces" }} className="btn ghost">Manage my pieces</Link>
+          ? <Link to="/dashboard" search={{ panel: "card" }} className="btn ghost">Open my card</Link>
           : <Link to="/login" search={{ redirect: "/dashboard", mode: "signin" }} className="btn ghost">This is mine, sign in</Link>}
       </div>
     </div>

@@ -14,6 +14,10 @@ export type CardFace = {
   city: string | null; size: string | null; membership: string | null; since: string; cardVersion: number;
   /** The sign-in link in the faint code, or null until the card is switched on. */
   qr: string | null;
+  /** Leaves the code off, for the picture shown before anyone has signed in. */
+  veiled?: boolean;
+  /** Nobody's card yet: the photo stays empty. */
+  blank?: boolean;
   /** The fingerprint's link: proves the card and opens nothing. */
   proof: string | null;
   vars?: Record<string, string>; host: string;
@@ -118,7 +122,7 @@ async function portrait(g: Ctx, t: ReturnType<typeof theme>, c: CardFace, x: num
       else g.canvas.dataset.noFace = "1";
     } catch { g.canvas.dataset.noFace = "1"; /* the initial stands in */ }
   }
-  if (!drawn) { g.fillStyle = t.on; text(g, c.name.replace(/^@/, "").charAt(0).toUpperCase(), x + w / 2, y + h / 2 + 62, `180px ${t.serif}`, { align: "center" }); }
+  if (!drawn && !c.blank) { g.fillStyle = t.on; text(g, c.name.replace(/^@/, "").charAt(0).toUpperCase(), x + w / 2, y + h / 2 + 62, `180px ${t.serif}`, { align: "center" }); }
   g.restore();
 }
 
@@ -139,7 +143,7 @@ async function front(g: Ctx, t: ReturnType<typeof theme>, c: CardFace) {
   if (c.username) text(g, `@${c.username}`, x, 318, `34px ${t.sans}`, { alpha: 0.85, max: room });
 
   const cells: [string, string][] = [
-    ["AGE", c.age === null ? "—" : String(c.age)], ["SEX", c.sex ?? "—"], ["SIZE", c.size ?? "—"],
+    ["AGE", c.blank ? "00" : c.age === null ? "—" : String(c.age)], ["SEX", c.sex ?? "—"], ["SIZE", c.size ?? "—"],
     ["CITY", c.city ?? "—"], ["MEMBERSHIP", c.membership ?? "Member"], ["MEMBER SINCE", c.since],
   ];
   cells.forEach(([k, v], i) => {
@@ -151,7 +155,7 @@ async function front(g: Ctx, t: ReturnType<typeof theme>, c: CardFace) {
   text(g, "KORE ID", 76, 916, `22px ${t.mono}`, { alpha: 0.7, space: 4 });
   text(g, c.koreId, 76, 988, `58px ${t.mono}`, { max: 530, space: 1 });
   // Level with the KORE ID: both stand on the same line.
-  faintCode(g, t, split - 330, 728, 264, c.qr, seed);
+  if (!c.veiled) faintCode(g, t, split - 330, 728, 264, c.qr, seed);
 
   fingerprint(g, t);
 }

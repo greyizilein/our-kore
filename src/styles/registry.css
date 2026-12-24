@@ -220,6 +220,8 @@ dialog.reg.sheet::backdrop { background: rgb(0 0 0 / .55); }
   body:has(.print-page) :is(.print-page, .print-page *) { visibility: visible; }
   .print-page { position: absolute !important; left: 0; top: 0; width: 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .no-print { display: none !important; }
+  /* The hidden page behind the card must not print as a second, empty sheet. */
+  html:has(.print-page), body:has(.print-page) { height: 100vh; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .reg .stamps li { transform: none; } }
 .reg .colours { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
@@ -235,3 +237,17 @@ dialog.reg.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .reg .pass-by { display: flex; gap: 12px; align-items: center; margin-top: auto; max-width: 34ch; }
 .reg .pass-by small { display: block; opacity: .75; font-size: .75rem; }
 .reg .piece-record { min-height: 420px; }
+
+/* The fingerprint as a control: your card in the site, and the unlock screen. */
+.reg .print-hit { position: absolute; border: 0; padding: 0; background: transparent; border-radius: 50%; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.reg .print-hit:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.reg .print-hit.ready { background: color-mix(in srgb, var(--brand) 25%, transparent); }
+.reg .print-hit:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.reg .hold-hint { font-size: .875rem; margin-top: 8px; }
+.reg .lockcard { position: relative; margin-block: 24px; }
+.reg .lockcard img { display: block; width: 100%; height: auto; }
+.reg dl.details { display: grid; gap: 8px; margin: 0; }
+.reg dl.details div { display: flex; justify-content: space-between; gap: 16px; }
+.reg dl.details dt { opacity: .7; }
+.reg dl.details dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+dialog.reg.sheet .cardholder { margin: 0; gap: 16px; }

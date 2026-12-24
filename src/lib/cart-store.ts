@@ -53,7 +53,8 @@ export function useCart() {
 
 export function useCartCount() {
   const lines = useCart();
-  return lines.reduce((n, l) => n + l.qty, 0);
+  // Only what the bag page can show: a held piece that is no longer on sale does not count.
+  return lines.reduce((n, l) => n + (findProduct(l.slug) ? l.qty : 0), 0);
 }
 
 export const cart = {

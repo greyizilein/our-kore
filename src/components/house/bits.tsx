@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PRINT_D, PRINT_H, PRINT_W } from "@/components/registry/fingerprint";
 
 /** Thin 16px arrow used on every button. */
 export function Arrow({ className = "" }: { className?: string }) {
@@ -9,15 +10,11 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-/** KORE monogram and wordmark, set in the house serif. */
+/** The fingerprint mark and the KORE wordmark, set in the house serif. */
 export function Logo() {
   return (
     <span className="k-logo">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" aria-hidden>
-        <circle cx="12" cy="12" r="11.25" />
-        <circle cx="12" cy="12" r="9.25" strokeWidth=".5" />
-        <path fill="currentColor" stroke="none" d="M7.4 6.9h4v.5l-1.2.2v4l4-3.9-1-.3v-.5h3.3v.5l-1.2.3-3.2 3 3.7 5.7 1.1.3v.5h-2.5l-3.5-5.6-.7.7v4l1.2.3v.5h-4v-.5l1.2-.3V7.6l-1.2-.2z" />
-      </svg>
+      <svg viewBox={`0 0 ${PRINT_W} ${PRINT_H}`} width="27" height="38" fill="currentColor" aria-hidden><path d={PRINT_D} /></svg>
       <span>KORE</span>
     </span>
   );
