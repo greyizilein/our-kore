@@ -26,7 +26,7 @@ function Page() {
     if (r.step === "open") {
       const { error } = await supabase.auth.setSession({ access_token: r.access_token, refresh_token: r.refresh_token });
       if (error) throw error;
-      navigate({ to: "/dashboard", replace: true });
+      navigate({ to: "/dashboard", search: { panel: "pieces" }, replace: true });
       return;
     }
     if (r.step === "wrong") { setPin(""); throw new Error("That PIN is not right."); }

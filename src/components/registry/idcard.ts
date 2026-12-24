@@ -14,6 +14,8 @@ export type CardFace = {
   city: string | null; size: string | null; membership: string | null; since: string; cardVersion: number;
   /** The sign-in link in the faint code, or null until the card is switched on. */
   qr: string | null;
+  /** Leaves the code off, for the picture shown before anyone has signed in. */
+  veiled?: boolean;
   /** The fingerprint's link: proves the card and opens nothing. */
   proof: string | null;
   vars?: Record<string, string>; host: string;
@@ -151,7 +153,7 @@ async function front(g: Ctx, t: ReturnType<typeof theme>, c: CardFace) {
   text(g, "KORE ID", 76, 916, `22px ${t.mono}`, { alpha: 0.7, space: 4 });
   text(g, c.koreId, 76, 988, `58px ${t.mono}`, { max: 530, space: 1 });
   // Level with the KORE ID: both stand on the same line.
-  faintCode(g, t, split - 330, 728, 264, c.qr, seed);
+  if (!c.veiled) faintCode(g, t, split - 330, 728, 264, c.qr, seed);
 
   fingerprint(g, t);
 }
