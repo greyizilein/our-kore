@@ -49,8 +49,8 @@ const PARTS: Part[] = [
   { id: "layer", label: "Modular", Icon: I.Grid4, big: "Modular Layering", line: "Every piece interacts with the next through proportion and geometry. Nothing is designed in isolation; the system's design is the KORE product.", match: ["01", "03", "05", "face-09", "face-10"] },
   { id: "cut", label: "Precision", Icon: I.Tape, big: "Precision Cut", line: "Tailored forms designed to showcase style without excess. The silhouette is resolved at the pattern stage; built from scratch for each person's frame.", match: ["07", "12", "13", "face-02"] },
   { id: "timeless", label: "Timeless", Icon: I.Steps, big: "Timeless Design", line: "Structural silhouettes that outlast trends. Our KORE designs make each piece as relevant now as it will be fashionable five years later.", match: ["04", "06", "09", "face-06"] },
-  { id: "logic", label: "System", Icon: I.Weave, big: "System Logic", line: "Fabric weight, hem length, and proportion are coordinated across the full collection. Owning more than two KORE products is a wardrobe system statement.", match: ["14", "15", "16", "face-05", "face-04"] },
-  { id: "fit", label: "Fit", Icon: I.House, big: "Structured Fit", line: "Dense weave construction providing architectural hold and refined drape. The fabric has memory and retains the cut.", match: ["02", "08", "face-01", "face-08"] },
+  { id: "logic", label: "System", Icon: I.Weave, big: "System Logic", line: "Hem length and proportion are coordinated across the full collection. Owning more than two KORE products is a wardrobe system statement.", match: ["14", "15", "16", "face-05", "face-04"] },
+  { id: "fit", label: "Fit", Icon: I.House, big: "Structured Fit", line: "Construction providing architectural hold and refined drape. It retains the cut.", match: ["02", "08", "face-01", "face-08"] },
   { id: "durability", label: "Durability", Icon: I.Thread, big: "Durability", line: "Long-life construction methods preserve silhouette integrity. Built for years of wear.", match: ["10", "11", "17", "face-03", "face-07", "face-11"] },
 ];
 
@@ -187,7 +187,7 @@ function CardLife() {
 
 const FEATURES = [
   { Icon: I.Tape, title: "Intelligent", body: "Every piece is intentionally functional. Nothing exists for fashion's sake. Each resolves into the next.", Card: CardCut },
-  { Icon: I.Swatches, title: "Engineered", body: "Cut, fabric and finish are tested for years of wear. Our form is the residue of function.", Card: CardLooks },
+  { Icon: I.Swatches, title: "Engineered", body: "Cut and finish are tested for years of wear. Our form is the residue of function.", Card: CardLooks },
   { Icon: I.Thread, title: "Luxurious", body: "Each collection is released periodically. Each piece is intentional. User-Specific. Non-replicable.", Card: CardLife },
 ];
 
@@ -241,8 +241,8 @@ function Seal({ shape, lines }: { shape: "shield" | "circle" | "square"; lines: 
 const PROMISES: { seal: Parameters<typeof Seal>[0]; name: string; body: string }[] = [
   { seal: { shape: "shield", lines: ["I"] }, name: "Less, is more", body: "We release outfits in collections with minimal choice variants. All are engineered to last, stubbornly." },
   { seal: { shape: "circle", lines: ["II"] }, name: "Your body is the standard", body: "Every cut is precise and made to order. It fits. It's balanced. It feels so... so... very cool." },
-  { seal: { shape: "circle", lines: ["III"] }, name: "Real Material Intelligence", body: "Long-staple fibres, mineral dyes, parts that patinas. The customer is the brand. The name is our business." },
-  { seal: { shape: "square", lines: ["IV"] }, name: "Transparent Processes", body: "We favour new artists, a few named ateliers, and provide you full traceability from fibre to finish." },
+  { seal: { shape: "circle", lines: ["III"] }, name: "Real Intelligence", body: "The customer is the brand. The name is our business." },
+  { seal: { shape: "square", lines: ["IV"] }, name: "Transparent Processes", body: "We favour new artists, a few named ateliers, and provide you full traceability." },
   { seal: { shape: "square", lines: ["V"] }, name: "Repair, don't replace", body: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home." },
   { seal: { shape: "shield", lines: ["1/1"] }, name: "Ownership", body: "KORE is ushering in a new era of ownership. Once you own your KORE, no one else will ever own an identical KORE product." },
 ];

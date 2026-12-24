@@ -100,7 +100,7 @@ function CollectionPage() {
         <div className="k-wrap">
           <h2 className="k-h1">{c.variants.length ? `Inside ${c.name}` : "In the atelier"}</h2>
           {c.variants.length === 0 ? (
-            <p className="k-lead mt-6 max-w-[560px]">{c.name} is being constructed. Pattern, fabric and fit are still being resolved.</p>
+            <p className="k-lead mt-6 max-w-[560px]">{c.name} is being constructed. Pattern and fit are still being resolved.</p>
           ) : (
             <Stagger className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12">
               {c.variants.map((v) => (
@@ -109,8 +109,7 @@ function CollectionPage() {
             </Stagger>
           )}
           <div className="k-rows mt-24">
-            <div><span className="k-mono">[I]</span><h2 className="k-h3">Materials</h2><p className="k-body k-muted">{editorial.materials}</p></div>
-            <div><span className="k-mono">[II]</span><h2 className="k-h3">Construction</h2><p className="k-body k-muted">{editorial.construction}</p></div>
+            <div><span className="k-mono">[I]</span><h2 className="k-h3">Construction</h2><p className="k-body k-muted">{editorial.construction}</p></div>
           </div>
         </div>
       </section>

@@ -156,8 +156,6 @@ export const getPassport = createServerFn({ method: "POST" })
       token: p.public_token as string,
       holder: m ? { avatar: me?.avatar ?? null, name: me?.name ?? null, username: m.username, koreId: m.kore_id, since: (mine?.from_at ?? p.claimed_at) as string | null } : null,
       size: p.size as string | null,
-      material: p.material as string | null,
-      composition: p.fabric_composition as string | null,
       care: p.care_instructions as string | null,
       made: p.production_date as string | null,
       collection: p.collection as string | null,

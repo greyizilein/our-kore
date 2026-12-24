@@ -8,7 +8,7 @@ export type Entry = { title: string; kind: Kind; text: string; to: string; param
 
 const house: Entry[] = [
   { title: "A gallery of art, worn daily", kind: "house", text: "collections release gallery", to: "/collection" },
-  { title: "The KORE Manifesto: five principles", kind: "house", text: "less is more body standard material repair lifetime mending transparent values", to: "/manifesto" },
+  { title: "The KORE Manifesto: five principles", kind: "house", text: "less is more body standard repair lifetime mending transparent values", to: "/manifesto" },
   { title: "The system: how the pieces work together", kind: "house", text: "modular layering wardrobe architecture", to: "/system" },
   { title: "The intelligence behind every piece", kind: "house", text: "ai technology science registry passport ownership nft transfer", to: "/system" },
   { title: "The Circle & KORE memberships", kind: "house", text: "member join circle access reserve repairs", to: "/membership" },

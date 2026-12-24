@@ -78,7 +78,7 @@ export function Hero({ q, onQuery }: { q?: string; onQuery: () => void }) {
     return () => clearInterval(t);
   }, [touched]);
 
-  const results = useMemo(() => searchHouse([...(released ?? []).map((p): Entry => ({ title: p.name, kind: "piece", text: `${p.story} ${p.fabric}`, to: "/product/$slug", params: { slug: p.slug }, image: p.hero })), ...index], query, tab), [index, released, query, tab]);
+  const results = useMemo(() => searchHouse([...(released ?? []).map((p): Entry => ({ title: p.name, kind: "piece", text: p.story, to: "/product/$slug", params: { slug: p.slug }, image: p.hero })), ...index], query, tab), [index, released, query, tab]);
   const take = () => { if (!touched) setTouched(true); };
 
   const submit = (e: React.FormEvent) => {

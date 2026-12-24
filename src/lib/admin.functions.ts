@@ -141,7 +141,6 @@ const FORMME_I_PRODUCT: Product = {
   category: "set",
   price: 35_000_000,
   currency: "NGN",
-  fabric: "Breathable cotton–lyocell twill",
   origin: "Designed by KORE · made to order",
   story:
     "The first complete KORE wardrobe system: a generously cut outer shirt, inner layer and relaxed cuffed trouser. The outer shirt is designed to sit away from the body like a light jacket, while the trouser falls cleanly and finishes at the ankle.",
@@ -173,7 +172,7 @@ const formmeIAdminSeed: AdminProductInput = {
   status: "draft",
   sort_order: 1,
   description: FORMME_I_PRODUCT.story,
-  material: FORMME_I_PRODUCT.fabric,
+  material: "",
   origin: FORMME_I_PRODUCT.origin,
   sizes: FORMME_I_PRODUCT.sizes,
   colorways: FORMME_I_PRODUCT.colorways,
@@ -482,7 +481,7 @@ export const adminDeleteInventoryItem = createServerFn({ method: "POST" })
 // --- Member Pieces --------------------------------------------------------
 
 const OWNER_FIELDS =
-  "id, serial, public_token, piece_name, piece_number, collection, edition_number, edition_total, colorway, size, material, fabric_weight, fabric_composition, origin, workshop, artisan, thread_color, thread_count, stitching_type, stitching_density, buttons_material, buttons_origin, lining, hardware, care_instructions, production_date, quality_notes, unlocked_at, user_id, status, buyer_email, frozen_at";
+  "id, serial, public_token, piece_name, piece_number, collection, edition_number, edition_total, colorway, size, origin, workshop, artisan, care_instructions, production_date, quality_notes, unlocked_at, user_id, status, buyer_email, frozen_at";
 
 /** Links a piece to the person holding its printed code. Works once, for a piece nobody has claimed. */
 export const verifyMemberCode = createServerFn({ method: "POST" })

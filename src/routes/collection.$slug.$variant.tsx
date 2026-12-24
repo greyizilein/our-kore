@@ -142,7 +142,7 @@ function VariantPage() {
             <div className="bg-foreground/[0.06] p-10 sm:p-16 text-center">
               <p className="k-lead mb-3">In the atelier.</p>
               <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                {v.name} is being constructed. Pattern, fabric, and fit are still being resolved.
+                {v.name} is being constructed. Pattern and fit are still being resolved.
               </p>
             </div>
           </FadeUp>
@@ -192,7 +192,6 @@ function VariantPage() {
                     <div className="pt-4 sm:pt-5 flex items-baseline justify-between gap-4">
                       <div className="min-w-0">
                         <h3 className="font-display text-base sm:text-lg truncate">{p.name}</h3>
-                        <p className="text-xs text-muted-foreground mt-1 truncate">{p.fabric.split(",")[0]}</p>
                       </div>
                       <p className="text-sm tabular-nums whitespace-nowrap">{formatPrice(p.price, p.currency)}</p>
                     </div>
@@ -204,15 +203,6 @@ function VariantPage() {
         )}
       </section>
 
-      {/* Materials */}
-      {v.materials && (
-        <section className="k-wrap pb-20">
-          <div className="pt-10">
-            <p className="k-mono k-dim mb-2">Materials</p>
-            <p className="text-sm leading-relaxed max-w-2xl">{v.materials}</p>
-          </div>
-        </section>
-      )}
     </SiteShell>
   );
 }

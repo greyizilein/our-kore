@@ -97,7 +97,7 @@ function Page() {
       </section>
       <section className="k-sec" data-tone="panel" style={{ background: "var(--panel)" }}>
         <div className="k-wrap">
-          <blockquote className="k-h1 max-w-[1100px]">Worth is derived from fit, material intelligence, construction, functional utility, and the KORE experience of ownership.</blockquote>
+          <blockquote className="k-h1 max-w-[1100px]">Worth is derived from fit, construction, functional utility, and the KORE experience of ownership.</blockquote>
           <p className="k-body mt-8">Grey, Izilein <span className="k-muted block">Founder, KORE</span></p>
         </div>
       </section>

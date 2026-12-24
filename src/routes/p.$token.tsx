@@ -111,10 +111,10 @@ function Record({ d, signed, authToken }: { d: Found; signed: "checking" | "yes"
             <div className="pass-head"><span>Piece record</span><span className="mono">{STATUS_LABEL[d.status]}</span></div>
             {full ? (
               <dl className="pass-facts">
-                {([["Size", full.size], ["Material", full.material], ["Composition", full.composition], ["Made", full.made && fmtDay(full.made)], ["Build", String(full.buildCount)], ["In circulation", full.edition ? String(full.edition.total - full.edition.retired) : null], ["You paid", d.view === "owner" && full.paid ? naira(full.paid) : null], ["Scans", String(full.scans)]] as [string, string | null][])
+                {([["Size", full.size], ["Made", full.made && fmtDay(full.made)], ["Build", String(full.buildCount)], ["In circulation", full.edition ? String(full.edition.total - full.edition.retired) : null], ["You paid", d.view === "owner" && full.paid ? naira(full.paid) : null], ["Scans", String(full.scans)]] as [string, string | null][])
                   .filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
               </dl>
-            ) : <p className="pass-name">What it is made of, its size and its price are for its owner only.</p>}
+            ) : <p className="pass-name">Its size and its price are for its owner only.</p>}
             <div className="pass-codes">
               {full && <div className="pass-qr"><PlainQR value={passportUrl(full.token)} label="QR code that opens this record" /></div>}
               <div className="pass-bar"><PieceBarcode serial={d.serial} /></div>

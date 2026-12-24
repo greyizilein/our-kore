@@ -25,17 +25,11 @@ const STATS = [
   { v: "0×", label: "Restocks — Ever" },
 ];
 
-const FOUNDATIONS = [
-  { n: "I", t: "Structured Fit", d: "Dense weave construction providing architectural hold and refined drape. The fabric has memory and retains the cut." },
-  { n: "II", t: "Breathability", d: "Thermal regulation through fiber density and natural airflow channels. Wearable across climates without structural compromise." },
-  { n: "III", t: "Durability", d: "Long-life construction methods preserve silhouette integrity. Built for years of wear." },
-];
-
 const PRINCIPLES = [
   { n: "I", t: "Modular Layering", d: "Every piece interacts with the next through proportion and geometry. Nothing is designed in isolation; the system's design is the KORE product." },
   { n: "II", t: "Precision Cut", d: "Tailored forms designed to showcase style without excess. The silhouette is resolved at the pattern stage; built from scratch for each person's frame." },
   { n: "III", t: "Timeless Design", d: "Structural silhouettes that outlast trends. Our KORE designs make each piece as relevant now as it will be fashionable five years later." },
-  { n: "IV", t: "System Logic", d: "Fabric weight, hem length, and proportion are coordinated across the full collection. Owning more than two KORE products is a wardrobe system statement." },
+  { n: "IV", t: "System Logic", d: "Hem length and proportion are coordinated across the full collection. Owning more than two KORE products is a wardrobe system statement." },
 ];
 
 function SystemPage() {
@@ -54,19 +48,6 @@ function SystemPage() {
           <dl className="k-cards" data-n="2">
             {STATS.map((s) => <div key={s.label}><dt className="k-h1">{s.v}</dt><dd className="k-small k-muted">{s.label}</dd></div>)}
           </dl>
-          <div className="k-half-wide mt-24">
-            <div>
-              <p className="k-mono k-dim mb-4">Material Intelligence</p>
-              <h2 className="k-h1">What it's made of</h2>
-              <p className="k-lead mt-6 max-w-[440px]">Every textile is selected for structural performance, tactile quality, and longevity. Fabrics are engineered to work with the cut. Dense weave. Precise cuts.</p>
-            </div>
-            <div className="k-cards" data-n="1" style={{ gridTemplateColumns: "1fr" }}>
-              <div><p className="k-mono k-dim">Three Foundations</p><h2 className="k-h3">The Fabric System</h2><p className="k-body k-muted">Each material choice is deliberate. Nothing is default. The textiles are as considered as the cut.</p></div>
-              {FOUNDATIONS.map((m) => (
-                <div key={m.n}><span className="k-mono k-dim">[{m.n}]</span><h3 className="k-lead !mt-0">{m.t}</h3><p className="k-body k-muted">{m.d}</p></div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
