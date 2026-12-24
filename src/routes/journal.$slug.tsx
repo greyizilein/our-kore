@@ -25,7 +25,7 @@ export const Route = createFileRoute("/journal/$slug")({
     <SiteShell>
       <section className="min-h-[60vh] grid place-items-center text-center px-6">
         <div>
-          <p className="text-sm text-destructive mb-2">{error.message}</p>
+          <p className="text-sm text-destructive mb-2">{(error as Error).message}</p>
           <Link to="/journal" className="text-sm text-accent">Back to the Journal</Link>
         </div>
       </section>

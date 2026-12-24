@@ -31,7 +31,7 @@ export const Route = createFileRoute("/collection/$slug/")({
     <SiteShell>
       <div className="min-h-[60vh] grid place-items-center px-6 text-center">
         <div>
-          <p className="text-sm text-destructive mb-3">{error?.message ?? "Something went wrong."}</p>
+          <p className="text-sm text-destructive mb-3">{(error as Error)?.message ?? "Something went wrong."}</p>
           <Link to="/collection" className="text-accent text-sm">Back to gallery</Link>
         </div>
       </div>

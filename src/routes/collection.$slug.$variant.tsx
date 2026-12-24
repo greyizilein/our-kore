@@ -32,7 +32,7 @@ export const Route = createFileRoute("/collection/$slug/$variant")({
   errorComponent: ({ error }) => (
     <SiteShell>
       <div className="min-h-[60vh] grid place-items-center px-6 text-center">
-        <p className="text-sm text-destructive">{error?.message ?? "Something went wrong."}</p>
+        <p className="text-sm text-destructive">{(error as Error)?.message ?? "Something went wrong."}</p>
       </div>
     </SiteShell>
   ),

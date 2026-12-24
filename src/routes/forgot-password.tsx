@@ -62,7 +62,7 @@ function Page() {
         )}
 
         <div className="mt-8 text-sm">
-          <Link to="/login" className="text-muted-foreground hover:text-foreground">Back to sign in</Link>
+          <Link to="/login" search={{ redirect: "/dashboard", mode: "signin" }} className="text-muted-foreground hover:text-foreground">Back to sign in</Link>
         </div>
       </div>
     </SiteShell>
