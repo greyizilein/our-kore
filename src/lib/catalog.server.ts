@@ -49,7 +49,6 @@ const normalise = (row: CatalogueRecord): Product | null => {
     category: row.category || "set",
     price: Math.round(Number(row.price_ngn || 0) * 100),
     currency: row.currency || "NGN",
-    fabric: row.material || "Material specification pending",
     origin: row.origin || "Designed by KORE",
     story: row.description || "",
     sizes: Array.isArray(row.sizes) && row.sizes.length ? row.sizes : ["Made to measure"],

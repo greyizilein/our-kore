@@ -12,12 +12,12 @@ const HouseCard = lazy(() => import("@/components/registry/house-card"));
 type Story = { quote: string; who: string; role: string; film: string; at?: string; to: "/manifesto" | "/system"; cta: string };
 
 const STORIES: Story[] = [
-  { quote: "Worth is derived from fit, material intelligence, construction, functional utility, and the KORE experience of ownership. Only 1 out of every 44 million people on Earth will ever own KORE, and we're fine with that. We don't intend to be popular; we want to sell perfectly good clothes that'll last a really long time.", who: "Grey, Izilein", role: "Founder, KORE", film: "hero", at: "50% 22%", to: "/manifesto", cta: "Read Manifesto" },
+  { quote: "Worth is derived from fit, construction, functional utility, and the KORE experience of ownership. Only 1 out of every 44 million people on Earth will ever own KORE, and we're fine with that. We don't intend to be popular; we want to sell perfectly good clothes that'll last a really long time.", who: "Grey, Izilein", role: "Founder, KORE", film: "hero", at: "50% 22%", to: "/manifesto", cta: "Read Manifesto" },
   { quote: "We started KORE because we couldn't find the right thing to wear.", who: "The KORE Manifesto", role: "Five principles", film: "face-grey", at: "50% 40%", to: "/manifesto", cta: "Read Manifesto" },
   { quote: "Every cut is precise and made to order. It fits. It's balanced. It feels so... so... very cool.", who: "Your body is the standard", role: "Principle II", film: "reel1", at: "50% 40%", to: "/system", cta: "The System" },
   { quote: "We release outfits in collections with minimal choice variants. All are engineered to last, stubbornly.", who: "Less, is more", role: "Principle I", film: "walk", at: "50% 22%", to: "/system", cta: "The System" },
-  { quote: "Long-staple fibres, mineral dyes, parts that patinas. The customer is the brand. The name is our business.", who: "Real Material Intelligence", role: "Principle III", film: "face-studio", at: "60% 30%", to: "/system", cta: "The System" },
-  { quote: "We favour new artists, a few named ateliers, and provide you full traceability from fibre to finish.", who: "Transparent Processes", role: "Principle IV", film: "face-yellow", at: "50% 60%", to: "/system", cta: "The System" },
+  { quote: "The customer is the brand. The name is our business.", who: "Real Intelligence", role: "Principle III", film: "face-studio", at: "60% 30%", to: "/system", cta: "The System" },
+  { quote: "We favour new artists, a few named ateliers, and provide you full traceability.", who: "Transparent Processes", role: "Principle IV", film: "face-yellow", at: "50% 60%", to: "/system", cta: "The System" },
   { quote: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home.", who: "Repair, don't replace", role: "Principle V", film: "face-man", at: "50% 70%", to: "/manifesto", cta: "Read Manifesto" },
   { quote: "KORE is ushering in a new era of ownership. Once you own your KORE, no one else will ever own an identical KORE product.", who: "Ownership", role: "The KORE passport", film: "reel2", at: "50% 40%", to: "/system", cta: "The System" },
 ];

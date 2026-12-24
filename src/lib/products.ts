@@ -10,7 +10,6 @@ export type Product = {
   category: "shirt" | "trouser" | "outer" | "knit" | "object" | "set";
   price: number; // minor units: NGN 35,000,000 = ₦350,000
   currency: "EUR" | "USD" | "NGN";
-  fabric: string;
   origin: string;
   story: string;
   sizes: string[];

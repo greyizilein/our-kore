@@ -13,7 +13,6 @@ export type CollectionVariant = {
   status: CollectionStatus;
   cover?: string;
   story: string;
-  materials: string;
   dates: string;
   pieceSlugs: string[];    // product slugs that belong to this variant
 };
@@ -28,7 +27,6 @@ export type CollectionSet = {
   paletteHex: string[];
   defaultEditorial: {
     intro: string;
-    materials: string;
     construction: string;
     dates: string;
   };
@@ -52,8 +50,6 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
     defaultEditorial: {
       intro:
         "FORMME is the opening chapter of the house. Its pieces appear here when they are released.",
-      materials:
-        "Announced with the release.",
       construction:
         "Designed by KORE and made to order.",
       dates: "Not yet released",
@@ -67,7 +63,6 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
         cover: "/posters/face-grey.jpg",
         story:
           "The first KORE collection, not yet released.",
-        materials: "Announced with the release.",
         dates: "Not yet released",
         pieceSlugs: FORME_CLOTHING_SLUGS,
       },
@@ -77,8 +72,7 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
         name: "Forme II",
         status: "atelier",
         story:
-          "The second chapter. Currently being drawn — heavier weights, deeper colour, evening cuts.",
-        materials: "TBA — in pattern.",
+          "The second chapter. Currently being drawn — deeper colour, evening cuts.",
         dates: "Late 2026",
         pieceSlugs: [],
       },
@@ -93,9 +87,7 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
     paletteHex: ["#10131C", "#1F4E45", "#7A4A2A", "#B7401E"],
     defaultEditorial: {
       intro:
-        "Origin returns the wardrobe to its source. A reduction to first principles: the cotton t-shirt, the boxed shirt, the structured trouser. Built with the same ceremony usually reserved for tailoring.",
-      materials:
-        "Performance naturals — silk-blend joggers, brushed Suvin cotton, raw selvedge denim, Egyptian poplin. Material exploration over style imitation.",
+        "Origin returns the wardrobe to its source. A reduction to first principles: the t-shirt, the boxed shirt, the structured trouser. Built with the same ceremony usually reserved for tailoring.",
       construction:
         "Made-to-order, no excess inventory. Each garment ships in a ceremonial box with QR-authenticated provenance.",
       dates: "Opens September 2026",
@@ -112,7 +104,6 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
     defaultEditorial: {
       intro:
         "Ligne studies the line. A collection drawn in pleat, drape, and length — trousers and overshirts that walk before they sit.",
-      materials: "Italian wool–linen blends, Japanese chambray, dry-feel viscose.",
       construction: "Tailored in Biella. Long lines. Quiet hardware.",
       dates: "Currently in pattern",
     },
@@ -128,7 +119,6 @@ export const DEFAULT_COLLECTIONS: CollectionSet[] = [
     defaultEditorial: {
       intro:
         "Ombre is the fourth-season wardrobe — overshirts, knits, and coats engineered for the moment between weathers.",
-      materials: "Heavy cotton-canvas, double-faced cashmere, technical wool.",
       construction: "Constructed in Kyoto. Worn open. Worn closed. The same garment, two arguments.",
       dates: "Concept stage",
     },
@@ -199,8 +189,7 @@ export function mergeCollections(overrides: Partial<CollectionSet>[] | null | un
         paletteHex: o.paletteHex ?? ["#1a1a1a", "#2d2d2d", "#4a4a4a", "#888888"],
         defaultEditorial: {
           intro: o.defaultEditorial?.intro ?? "",
-          materials: o.defaultEditorial?.materials ?? "",
-          construction: o.defaultEditorial?.construction ?? "",
+                    construction: o.defaultEditorial?.construction ?? "",
           dates: o.defaultEditorial?.dates ?? "",
         },
         variants: Array.isArray(o.variants) ? o.variants : [],

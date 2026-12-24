@@ -33,7 +33,7 @@ function Page() {
 
   return (
     <SiteShell padTop={false}>
-      <PageHero eyebrow={jEyebrow} title={jTitle} media="/media/cloth.mp4" position="50% 50%" />
+      <PageHero eyebrow={jEyebrow} title={jTitle} media="/media/face-grey.mp4" position="50% 50%" />
       <section className="k-sec" data-tone="paper">
         <div className="k-wrap">
           {posts === null && <p className="k-body k-muted" role="status">Loading the journal</p>}

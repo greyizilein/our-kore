@@ -18,8 +18,8 @@ export const Route = createFileRoute("/manifesto")({
 const TENETS = [
   { n: "I", t: "Less, is more", b: "We release outfits in collections with minimal choice variants. All are engineered to last, stubbornly." },
   { n: "II", t: "Your body is the standard", b: "Every cut is precise and made to order. It fits. It's balanced. It feels so... so... very cool." },
-  { n: "III", t: "Real Material Intelligence", b: "Long-staple fibres, mineral dyes, parts that patinas. The customer is the brand. The name is our business." },
-  { n: "IV", t: "Transparent Processes", b: "We favour new artists, a few named ateliers, and provide you full traceability from fibre to finish." },
+  { n: "III", t: "Real Intelligence", b: "The customer is the brand. The name is our business." },
+  { n: "IV", t: "Transparent Processes", b: "We favour new artists, a few named ateliers, and provide you full traceability." },
   { n: "V", t: "Repair, don't replace", b: "Lifetime mending. We don't restock, we re-create. A KORE damaged product returns home." },
 ];
 

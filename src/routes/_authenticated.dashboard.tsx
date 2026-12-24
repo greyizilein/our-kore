@@ -492,29 +492,13 @@ function PieceRecord({ piece }: { piece: any }) {
       ],
     },
     {
-      group: "Material & Fabrication",
+      group: "Make",
       rows: [
         { label: "Colourway", key: "colorway" },
         { label: "Size", key: "size" },
-        { label: "Material", key: "material" },
-        { label: "Fabric weight", key: "fabric_weight" },
-        { label: "Fabric composition", key: "fabric_composition" },
         { label: "Origin", key: "origin" },
         { label: "Workshop", key: "workshop" },
         { label: "Artisan", key: "artisan" },
-      ],
-    },
-    {
-      group: "Construction",
-      rows: [
-        { label: "Thread colour", key: "thread_color" },
-        { label: "Thread count", key: "thread_count" },
-        { label: "Stitching type", key: "stitching_type" },
-        { label: "Stitching density", key: "stitching_density" },
-        { label: "Buttons", key: "buttons_material" },
-        { label: "Button origin", key: "buttons_origin" },
-        { label: "Lining", key: "lining" },
-        { label: "Hardware", key: "hardware" },
       ],
     },
     {

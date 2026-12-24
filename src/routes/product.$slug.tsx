@@ -186,8 +186,6 @@ function Page({ product, col, variant }: { product: Product; col: Loaded["col"];
 
           <StaggerChild>
             <dl className="mt-8 grid grid-cols-2 gap-y-4 text-xs max-w-md">
-              <dt className="k-mono k-dim">Fabric</dt>
-              <dd>{product.fabric}</dd>
               <dt className="k-mono k-dim">Origin</dt>
               <dd>{product.origin}</dd>
             </dl>
