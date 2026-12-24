@@ -378,8 +378,16 @@
 .k-faq-list form input::placeholder { color: color-mix(in srgb, currentColor 55%, transparent); }
 .k-faq-list form button { width: 40px; height: 40px; display: grid; place-items: center; margin-right: -12px; }
 
-.k-housecard { position: relative; margin-top: 40px; max-width: 520px; min-height: 1px; }
-.k-housecard > img { display: block; width: 100%; height: auto; }
+/* Two cards in the air, the front nearest, each with a lit edge and a shadow. */
+.k-housecard { display: grid; gap: 0; align-content: center; min-height: 640px; margin-top: 32px; perspective: 1600px; isolation: isolate; }
+.k-card3d { position: relative; width: 88%; max-width: 620px; animation: k-hover 7s ease-in-out infinite alternate; }
+.k-card3d > img { display: block; width: 100%; height: auto; filter: drop-shadow(1px 1px 0 rgb(255 255 255 / .35)) drop-shadow(2px 3px 0 rgb(0 0 0 / .35)) drop-shadow(0 34px 30px rgb(0 0 0 / .28)); }
+.k-card3d-back { justify-self: end; margin-right: 3%; transform: rotateX(16deg) rotateY(-20deg) rotateZ(14deg); }
+.k-card3d-front { justify-self: start; margin-left: 2%; margin-top: -8%; z-index: 1; transform: rotateX(12deg) rotateY(18deg) rotateZ(-12deg); animation-delay: -3.5s; }
+@keyframes k-hover { from { translate: 0 -8px; } to { translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { .k-card3d { animation: none; } }
+.motion-reduced .k-card3d { animation: none; }
+@media (max-width: 900px) { .k-housecard { min-height: 0; padding-block: 24px; } }
 
 /* Closing call */
 .k-closing { position: relative; padding: 176px 0; text-align: center; border-top: 1px solid var(--line); overflow: clip; isolation: isolate; background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .22 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"), radial-gradient(60% 90% at 82% 10%, var(--panel), transparent), radial-gradient(60% 90% at 12% 95%, var(--line), transparent), var(--paper-bg); color: var(--ink-fg); }
