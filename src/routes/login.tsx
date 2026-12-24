@@ -11,7 +11,7 @@ export const Route = createFileRoute("/login")({
   component: Page,
   validateSearch: (s: Record<string, unknown>) => ({
     redirect: typeof s.redirect === "string" ? s.redirect : "/dashboard",
-    mode: s.mode === "signup" ? "signup" : "signin",
+    mode: (s.mode === "signup" ? "signup" : "signin") as "signin" | "signup",
   }),
   head: () => ({
     meta: [
