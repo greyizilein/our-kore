@@ -182,7 +182,7 @@ export function SiteHeader({ initialTone = "paper" }: { initialTone?: "paper" | 
             ))}
             <section>
               <p className="k-mono k-dim">[More]</p>
-              {LINKS.map((l) => <Link key={l.to} to={l.to} onClick={() => setDrawer(false)}>{l.label}</Link>)}
+              {LINKS.filter((l) => l.to !== "/inventory").map((l) => <Link key={l.to} to={l.to} onClick={() => setDrawer(false)}>{l.label}</Link>)}
               <a href={whatsappUrl()} target="_blank" rel="noreferrer">WhatsApp</a>
             </section>
             <ThemePanelBody />
