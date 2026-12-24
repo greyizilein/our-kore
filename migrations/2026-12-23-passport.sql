@@ -48,6 +48,10 @@ create table if not exists public.kore_members (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+-- For databases that already ran an earlier copy of this file.
+alter table public.kore_members add column if not exists date_of_birth date check (date_of_birth >= '1900-01-01');
+alter table public.kore_members add column if not exists sex text check (sex in ('Female','Male'));
+alter table public.kore_members add column if not exists city text check (char_length(city) <= 40);
 create unique index if not exists kore_members_username_key on public.kore_members (lower(username));
 create index if not exists kore_members_phone_idx on public.kore_members (phone);
 
