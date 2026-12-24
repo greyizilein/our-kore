@@ -60,3 +60,16 @@ Company site. The layout, type scale, spacing, components and motion follow the 
 - Sell proof: technology, AI and ownership. Show how, why and when. No tailors or partners.
 - Default theme is maroon.
 - Charts draw rules or arithmetic only, and label examples as examples. Never show invented figures as live data.
+
+## 2026-12-23: registry, passports, concierge (47 items, approved by Xeros)
+
+- The ID card is about the person only (Xeros): bank-card proportions, two colours, front and back, QR inside a fingerprint mark. No clothing on it, because cards are not reissued per purchase. Drawn once on canvas (components/registry/idcard.ts) for screen, saved picture and print.
+- Xeros likes this two-colour passport design. Do not swap it for another card style.
+- Owners pick their passport colour from the site's eight palettes; empty follows the site.
+- Google AI is wired and off. Requests and invitations ships off. Intelligence map still says Concierge is being built, because no AI is on.
+- Rules learned: money and identity facts come from the server, never the browser; test the database guards with statements that match rows, and remember TRUNCATE skips row triggers.
+- Owner steps and limits: docs/REGISTRY.md.
+- Next: run both migrations on the live database (needs Xeros's yes), connect email and WhatsApp sending, per-IP limit on starting checkout (someone could hold numbers without paying for 30 minutes), government ID checks are not included.
+- Shipping prices in src/lib/shipping.ts (₦15, ₦45) look like old euro amounts. Xeros to confirm.
+
+- ID card (Xeros, 2026-12-23): use their fingerprint icon with the QR inside; the card photo is the face only, never full body.

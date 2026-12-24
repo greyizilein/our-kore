@@ -7,25 +7,31 @@ import { useTheme, type Typeface } from "@/lib/theme/theme-context";
 import { ThemePanelBody } from "@/components/chrome/theme-switch";
 import { supabase } from "@/integrations/kore-supabase/client";
 import { verifyMemberCode, adminWhoAmI, uploadAvatar } from "@/lib/admin.functions";
+import { getMyCard } from "@/lib/members.functions";
 import { getActiveAnnouncements, markAllAnnouncementsRead } from "@/lib/cms.functions";
 import { cn } from "@/lib/utils";
 import { useSaved, saved, enrichSaved } from "@/lib/saved-store";
 import { formatPrice } from "@/lib/products";
+import { ConciergePanel } from "@/components/registry/concierge";
+import { MyCardPanel } from "@/components/registry/my-card";
+import { MyFitPanel } from "@/components/registry/my-fit";
+import { MyOrdersPanel } from "@/components/registry/my-orders";
 import { MyPiecesPanel } from "@/components/registry/my-pieces";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    panel: (search.panel as Panel) || undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { panel?: Panel } =>
+    NAV.some((n) => n.id === search.panel) ? { panel: search.panel as Panel } : {},
   component: Dashboard,
   head: () => ({ meta: [{ title: "My Space | KORE" }] }),
 });
 
-type Panel = "pieces" | "overview" | "fit" | "orders" | "saved" | "theme" | "account" | "piece";
+type Panel = "pieces" | "card" | "concierge" | "overview" | "fit" | "orders" | "saved" | "theme" | "account" | "piece";
 
 const NAV: { id: Panel; label: string; icon: string; section: string }[] = [
+  { id: "card",     label: "My ID Card",     icon: "▣",  section: "Registry" },
   { id: "pieces",   label: "My Pieces",   icon: "▤",  section: "Registry" },
   { id: "piece",    label: "Add with a code", icon: "＋", section: "Registry" },
+  { id: "concierge", label: "Concierge",  icon: "✦",  section: "Registry" },
   { id: "overview", label: "Overview",    icon: "◈",  section: "My Space" },
   { id: "fit",      label: "Fit Studio",  icon: "◎",  section: "My Space" },
   { id: "orders",   label: "My Orders",   icon: "◻",  section: "My Space" },
@@ -56,10 +62,11 @@ function Dashboard() {
   const navigate = useNavigate();
   const theme = useTheme();
   const { panel: initialPanel } = Route.useSearch();
-  const [panel, setPanel] = useState<Panel>(initialPanel ?? "pieces");
+  const panel: Panel = initialPanel ?? "card";
+  const setPanel = (id: Panel) => { navigate({ to: "/dashboard", search: { panel: id } }); };
   const [profile, setProfile] = useState<Profile | null>(null);
   const [orderCount, setOrderCount] = useState(0);
-  const [orders, setOrders] = useState<any[]>([]);
+  const [tier, setTier] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [notices, setNotices] = useState<{ items: any[]; unread: number }>({ items: [], unread: 0 });
@@ -75,8 +82,9 @@ function Dashboard() {
     if (!user) return;
     supabase.from("profiles").select("*").eq("id", user.id).maybeSingle()
       .then(({ data }) => { if (data) setProfile(data as Profile); });
-    supabase.from("orders").select("*").eq("user_id", user.id).order("created_at", { ascending: false })
-      .then(({ data }) => { setOrders(data ?? []); setOrderCount((data ?? []).length); });
+    supabase.from("orders").select("id", { count: "exact", head: true }).eq("user_id", user.id)
+      .then(({ count }) => setOrderCount(count ?? 0));
+    getMyCard({ data: { token: session?.access_token ?? "" } }).then((c) => setTier(c.tier)).catch(() => {});
   }, [user]);
 
   useEffect(() => {
@@ -105,22 +113,13 @@ function Dashboard() {
 
   const onSignOut = async () => { await signOut(); navigate({ to: "/" }); };
 
-  // Advance to the next panel after a successful save (or wrap to overview).
-  const advancePanel = () => {
-    const idx = NAV.findIndex((n) => n.id === panel);
-    const next = NAV[idx + 1] ?? NAV[0];
-    setPanel(next.id);
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const update = async (patch: Partial<Profile>) => {
     if (!user) return;
-    const row = { id: user.id, email: user.email ?? null, ...patch };
+    const row = { id: user.id, ...patch };
     const { error } = await supabase.from("profiles").upsert(row, { onConflict: "id" });
     if (error) { flash(error.message); return; }
     setProfile((p) => ({ ...(p ?? { id: user.id, full_name: null, phone: null }), ...patch }));
-    flash("Saved — next ↓");
-    setTimeout(advancePanel, 700);
+    flash("Saved");
   };
 
   const handleAvatarUpload = async (file: File) => {
@@ -245,6 +244,8 @@ function Dashboard() {
             {panel === "pieces" && (
               <MyPiecesPanel token={session?.access_token ?? ""} />
             )}
+            {panel === "card" && <MyCardPanel token={session?.access_token ?? ""} />}
+            {panel === "concierge" && <ConciergePanel token={session?.access_token} />}
             {panel === "piece" && (
               <MemberPiecePanel token={session?.access_token ?? ""} />
             )}
@@ -256,7 +257,7 @@ function Dashboard() {
                     <Card label="Orders" value={String(orderCount)} sub="Total placed" />
                   </button>
                   <button onClick={() => setPanel("account")} className="text-left hover:bg-muted/40 transition-colors">
-                    <Card label="Tier" value="Free" sub="Current plan" />
+                    <Card label="Tier" value={tier ?? "Free"} sub="Current plan" />
                   </button>
                   <button onClick={() => setPanel("fit")} className="text-left hover:bg-muted/40 transition-colors">
                     <Card label="Fit Profile" value={profile?.fit_size ?? "—"} sub="Standard size" />
@@ -290,49 +291,11 @@ function Dashboard() {
             )}
 
             {panel === "fit" && (
-              <FitPanel profile={profile} onSave={update} />
+              <MyFitPanel token={session?.access_token ?? ""} />
             )}
 
             {panel === "orders" && (
-              <Section eyebrow="Order History" title={<>My Orders</>}>
-                {orders.length === 0 ? (
-                  <Empty icon="◻" title="No orders yet" cta={{ to: "/collection", label: "Explore collection" }} />
-                ) : (
-                  <div className="space-y-px bg-border">
-                    {orders.map((o: any) => {
-                      const items: any[] = Array.isArray(o.items) ? o.items : [];
-                      const date = o.created_at ? new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—";
-                      return (
-                        <div key={o.id} className="bg-background px-6 py-5">
-                          <div className="flex items-start justify-between gap-4">
-                            <div>
-                              <p className="k-mono k-dim mb-1">{date}</p>
-                              <p className="font-display text-base">{items.length} piece{items.length !== 1 ? "s" : ""}</p>
-                              {items.slice(0, 2).map((it: any, i: number) => (
-                                <p key={i} className="text-xs text-muted-foreground mt-0.5">{it.slug ?? "—"} · {it.size} · {it.color}</p>
-                              ))}
-                              {items.length > 2 && <p className="text-xs text-muted-foreground">+{items.length - 2} more</p>}
-                            </div>
-                            <div className="text-right shrink-0">
-                              <span className={`k-mono inline-block px-2 py-0.5 border ${
-                                o.status === "paid" ? "border-accent/40 text-accent" : "border-border text-muted-foreground"
-                              }`}>
-                                {o.status ?? "—"}
-                              </span>
-                              <p className="text-sm tabular-nums mt-2">
-                                {o.currency ?? "EUR"} {((o.total_amount ?? 0) / 100).toFixed(0)}
-                              </p>
-                            </div>
-                          </div>
-                          {o.payment_ref && (
-                            <p className="text-[10px] font-mono text-muted-foreground mt-2">Ref: {o.payment_ref}</p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </Section>
+              <MyOrdersPanel token={session?.access_token ?? ""} />
             )}
 
             {panel === "saved" && (
@@ -380,7 +343,7 @@ function Dashboard() {
       </div>
 
       {toast && (
-        <div className="k-btn k-btn-ink">
+        <div role="status" className="k-btn k-btn-ink fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
           {toast}
         </div>
       )}
@@ -448,9 +411,7 @@ function NoticeDrawer({ items, onClose }: { items: any[]; onClose: () => void })
 // Member Piece Panel
 // ---------------------------------------------------------------------------
 
-type PieceResult =
-  | { type: "piece"; piece: any; pieces: any[] }
-  | { type: "admin"; piece: null; pieces: any[] };
+type PieceResult = { piece: any };
 
 function MemberPiecePanel({ token }: { token: string }) {
   const verify = useServerFn(verifyMemberCode);
@@ -458,7 +419,6 @@ function MemberPiecePanel({ token }: { token: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PieceResult | null>(null);
-  const [selectedPiece, setSelectedPiece] = useState<any | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -468,7 +428,6 @@ function MemberPiecePanel({ token }: { token: string }) {
     try {
       const r = await verify({ data: { token, code } });
       setResult(r as PieceResult);
-      if (r.type === "piece") setSelectedPiece(r.piece);
     } catch (err: any) {
       setError(err.message ?? "Verification failed.");
     } finally {
@@ -476,11 +435,11 @@ function MemberPiecePanel({ token }: { token: string }) {
     }
   };
 
-  const reset = () => { setResult(null); setSelectedPiece(null); setCode(""); setError(null); };
+  const reset = () => { setResult(null); setCode(""); setError(null); };
 
   if (!result) {
     return (
-      <Section eyebrow="My Piece" title={<>Member Record</>} sub="Enter the unique code from your garment label or receipt to access your piece record.">
+      <Section eyebrow="My Piece" title={<>Member Record</>} sub="Enter the private code from your owner card. It works once and links the piece to you.">
         <form onSubmit={submit} className="max-w-md space-y-4">
           <div className="space-y-2">
             <label className="k-mono k-dim">
@@ -489,12 +448,12 @@ function MemberPiecePanel({ token }: { token: string }) {
             <input
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="e.g. KORE-A1B2C3"
+              placeholder="e.g. 7F3K-9QWX-2M4T-8H5R"
               className="k-btn k-btn-soft w-full"
               autoCapitalize="characters"
             />
             <p className="text-[10px] tracking-[0.15em] text-muted-foreground">
-              Found beneath the barcode on your garment label or on your delivery documentation.
+              Found on the owner card inside your box.
             </p>
           </div>
           {error && (
@@ -508,54 +467,6 @@ function MemberPiecePanel({ token }: { token: string }) {
             {loading ? "Verifying…" : "Unlock piece record"}
           </button>
         </form>
-
-        <div className="mt-12 bg-foreground/[0.07] bg-muted/10 p-6 max-w-md">
-          <p className="k-mono k-dim mb-3">How to find your code</p>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li className="flex gap-2"><span className="text-accent">—</span> Scan the barcode on your garment's care label</li>
-            <li className="flex gap-2"><span className="text-accent">—</span> Or type the code printed beneath the barcode</li>
-            <li className="flex gap-2"><span className="text-accent">—</span> Alternatively, find it on your delivery card or receipt</li>
-          </ul>
-        </div>
-      </Section>
-    );
-  }
-
-  if (result.type === "admin") {
-    return (
-      <Section eyebrow="Admin View" title={<>All Pieces</>} sub={`${result.pieces.length} member records`}>
-        <button onClick={reset} className="k-mono mb-6 text-muted-foreground hover:text-foreground">Back</button>
-        {result.pieces.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No member pieces registered yet.</p>
-        ) : selectedPiece ? (
-          <>
-            <button onClick={() => setSelectedPiece(null)} className="k-mono mb-6 text-muted-foreground hover:text-foreground">All pieces</button>
-            <PieceRecord piece={selectedPiece} />
-          </>
-        ) : (
-          <div className="space-y-px bg-border">
-            {result.pieces.map((p: any) => (
-              <button
-                key={p.id}
-                onClick={() => setSelectedPiece(p)}
-                className="w-full bg-background px-6 py-4 text-left hover:bg-muted/30 transition-colors flex items-center justify-between"
-              >
-                <div>
-                  <p className="text-sm font-display">{p.piece_name || "—"}</p>
-                  <p className="k-mono k-dim mt-0.5">
-                    {p.collection} · {p.edition_number ?? "—"}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="font-mono text-xs text-accent">{p.code}</p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">
-                    {p.user_id ? "Claimed" : "Unclaimed"}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
       </Section>
     );
   }
@@ -626,7 +537,7 @@ function PieceRecord({ piece }: { piece: any }) {
           <p className="text-sm text-muted-foreground">{piece.edition_number ?? ""}</p>
         </div>
         <div className="flex-shrink-0 text-right">
-          <p className="font-mono text-xs text-muted-foreground tracking-[0.12em]">{piece.code}</p>
+          <p className="font-mono text-xs text-muted-foreground tracking-[0.12em]">{piece.serial}</p>
           {piece.unlocked_at && (
             <p className="text-[10px] text-muted-foreground mt-1">
               Registered{" "}
@@ -700,78 +611,6 @@ function Empty({ icon, title, cta }: { icon: string; title: string; cta: { to: s
         {cta.label}
       </Link>
     </div>
-  );
-}
-
-function FitPanel({ profile, onSave }: { profile: Profile | null; onSave: (p: Partial<Profile>) => void }) {
-  const [f, setF] = useState({
-    fit_size: profile?.fit_size ?? "M",
-    fit_chest: profile?.fit_chest ?? null,
-    fit_waist: profile?.fit_waist ?? null,
-    fit_hips: profile?.fit_hips ?? null,
-    fit_inseam: profile?.fit_inseam ?? null,
-    fit_shoulder: profile?.fit_shoulder ?? null,
-    fit_height: profile?.fit_height ?? null,
-    fit_notes: profile?.fit_notes ?? "",
-  });
-  useEffect(() => {
-    if (profile) setF({
-      fit_size: profile.fit_size ?? "M",
-      fit_chest: profile.fit_chest ?? null,
-      fit_waist: profile.fit_waist ?? null,
-      fit_hips: profile.fit_hips ?? null,
-      fit_inseam: profile.fit_inseam ?? null,
-      fit_shoulder: profile.fit_shoulder ?? null,
-      fit_height: profile.fit_height ?? null,
-      fit_notes: profile.fit_notes ?? "",
-    });
-  }, [profile]);
-
-  const num = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setF((s) => ({ ...s, [k]: e.target.value === "" ? null : Number(e.target.value) }));
-
-  const rows: { key: keyof typeof f; label: string }[] = [
-    { key: "fit_chest", label: "Chest (cm)" },
-    { key: "fit_waist", label: "Waist (cm)" },
-    { key: "fit_hips", label: "Hips (cm)" },
-    { key: "fit_inseam", label: "Inseam (cm)" },
-    { key: "fit_shoulder", label: "Shoulder (cm)" },
-    { key: "fit_height", label: "Height (cm)" },
-  ];
-
-  return (
-    <Section eyebrow="Fit Studio" title={<>Your Measurements</>} sub="Stored for every order. Update anytime — we use the latest version.">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-foreground/[0.07] p-6 bg-muted/20">
-          <p className="k-mono k-dim mb-5">Body Measurements</p>
-          <div className="flex justify-between items-center py-2 ">
-            <span className="k-mono k-dim">Standard size</span>
-            <select value={f.fit_size ?? "M"} onChange={(e) => setF((s) => ({ ...s, fit_size: e.target.value }))}
-              className="bg-background bg-foreground/[0.07] px-2 py-1 text-sm">
-              {["XS", "S", "M", "L", "XL", "XXL"].map((s) => <option key={s}>{s}</option>)}
-            </select>
-          </div>
-          {rows.map((r) => (
-            <div key={r.key} className="flex justify-between items-center py-2  last:border-b-0">
-              <span className="k-mono k-dim">{r.label}</span>
-              <input type="number" value={(f[r.key] as number | null) ?? ""} onChange={num(r.key)}
-                className="w-24 bg-background bg-foreground/[0.07] px-2 py-1 text-sm text-right" placeholder="—" />
-            </div>
-          ))}
-        </div>
-        <div className="bg-foreground/[0.07] p-6 bg-muted/20">
-          <p className="k-mono k-dim mb-5">Fit Preferences</p>
-          <textarea value={f.fit_notes ?? ""} onChange={(e) => setF((s) => ({ ...s, fit_notes: e.target.value }))}
-            placeholder="e.g. relaxed shoulder, longer hem, slim through torso..."
-            className="w-full min-h-[180px] bg-background bg-foreground/[0.07] p-3 text-sm resize-none focus:border-accent outline-none" />
-        </div>
-      </div>
-      <div className="mt-6">
-        <button onClick={() => onSave(f)} className="k-btn k-btn-ink">
-          Save measurements
-        </button>
-      </div>
-    </Section>
   );
 }
 
@@ -869,7 +708,7 @@ function AccountPanel({ profile, email, avatarUrl, onSave, onSignOut, onAvatarUp
             <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-[9px] tracking-widest uppercase">
               {uploading ? "…" : "Upload"}
             </div>
-            <input type="file" accept="image/*" className="sr-only" onChange={handleFileChange} disabled={uploading} />
+            <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={handleFileChange} disabled={uploading} />
           </label>
           <div>
             <p className="k-mono k-dim">Profile photo</p>

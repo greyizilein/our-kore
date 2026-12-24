@@ -2,34 +2,31 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteShell } from "@/components/chrome/site-shell";
-import { useAuth } from "@/lib/auth/auth-context";
 import { verifySubscriptionPayment } from "@/lib/paystack.functions";
 
 export const Route = createFileRoute("/subscribe/return")({
   component: Page,
   validateSearch: (s: Record<string, unknown>) => ({
     reference: typeof s.reference === "string" ? s.reference : (typeof s.trxref === "string" ? s.trxref : ""),
-    tier: typeof s.tier === "string" ? s.tier : "circle",
   }),
   head: () => ({ meta: [{ title: "Confirming membership | KORE" }] }),
 });
 
 function Page() {
-  const { reference, tier } = Route.useSearch();
-  const { session } = useAuth();
+  const { reference } = Route.useSearch();
   const verify = useServerFn(verifySubscriptionPayment);
   const [state, setState] = useState<"verifying" | "ok" | "fail">("verifying");
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
     if (!reference) { setState("fail"); setMsg("Missing payment reference."); return; }
-    verify({ data: { token: session?.access_token, reference, tier } })
+    verify({ data: { reference } })
       .then((r) => {
         if (r.success) setState("ok");
         else { setState("fail"); setMsg(`Status: ${r.status}`); }
       })
       .catch((e: any) => { setState("fail"); setMsg(e?.message ?? "Verification failed."); });
-  }, [reference, verify, session?.access_token, tier]);
+  }, [reference, verify]);
 
   return (
     <SiteShell>
@@ -49,7 +46,7 @@ function Page() {
                 Your membership is confirmed. Head to your space to see your benefits.
               </p>
               <div className="flex gap-3 justify-center">
-                <Link to="/dashboard" className="k-btn k-btn-ink">
+                <Link to="/dashboard" search={{}} className="k-btn k-btn-ink">
                   My space
                 </Link>
                 <Link to="/collection" className="k-btn k-btn-soft">

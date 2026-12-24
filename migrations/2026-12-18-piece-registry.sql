@@ -248,7 +248,7 @@ create or replace function public.kore_open_edition(
   p_colorway text, p_total integer, p_material text default null, p_notes text default null,
   p_colour_code text default null
 ) returns uuid
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   ed_id uuid;
   cc text;

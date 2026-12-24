@@ -1,28 +1,52 @@
-# KORE piece registry
+# KORE registry, passports and concierge
 
-Every KORE piece is a numbered record for life. This is how it works and how to switch it on.
+Every customer has one permanent KORE ID and one passport. Every garment is a numbered record for life.
 
 ## Switch it on (owner steps)
 
-1. Run `migrations/2026-12-18-piece-registry.sql` in the Supabase SQL editor (after the core schema). It is safe to re-run.
-2. In Vercel, make sure `KORE_SUPABASE_SERVICE_ROLE_KEY` is set (server only), and add `VITE_PUBLIC_SITE_URL` with the live domain so printed QR codes never point at a preview URL.
-3. Sign in as admin, open **Registry desk** (`/registry-desk`, linked from the admin console) and open an edition per colourway, e.g. FORMME I · KORE Blue · 150. This mints pieces 001–150, each with a QR token, a barcode serial and a private owner code. The total is locked forever.
-4. Print labels from the desk (select pieces → Print labels): QR + Code 128 barcode + serial, and the private code for the owner card.
+1. In the Supabase SQL editor run `migrations/2026-12-18-piece-registry.sql`, then `migrations/2026-12-23-passport.sql`, after the core schema. The second is safe to re-run. **Do not re-run the first one after the second**: it would bring back older rules.
+2. In Vercel add, server side:
+   - `KORE_SUPABASE_SERVICE_ROLE_KEY`
+   - `KORE_PASSPORT_SECRET`: any random text of 32 characters or more. It signs records, live codes and cards. Keep a copy somewhere safe and never change it: changing it stops every printed card and signature.
+   - `VITE_PUBLIC_SITE_URL`: the live address, so printed QR codes never point at a preview.
+   - `PAYSTACK_SECRET_KEY` (already used by checkout).
+3. Deploy, sign in as admin, open `/registry-desk`, and open one edition per colour. The total is locked forever.
+4. On the desk's **Today** tab, check the Set-up list. Anything "Off" says what it needs.
+
+### Optional, until then the site still works
+
+| To turn on | Set |
+| --- | --- |
+| Email updates | `RESEND_API_KEY`, `KORE_MAIL_FROM` (a verified sender) |
+| WhatsApp updates and phone codes | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_TEMPLATE` (approved template), `WHATSAPP_TEMPLATE_LANGUAGE` |
+| Alerts to you by email | `KORE_ALERT_EMAIL` |
+| Google AI in the concierge | `KORE_AI_ENABLED=true`, `GOOGLE_AI_API_KEY`, optionally `KORE_AI_MODEL` |
+| Membership plans | `PAYSTACK_PLAN_ACCESS`, `_RESERVE`, `_ATELIER`, `_CIRCLE` |
+
+Without a sending account every message waits on the desk's **Messages** tab, where you can send it by hand. Without WhatsApp, a customer confirms their phone by sending you a code, and you confirm it on the **Today** tab.
+
+`KORE_ADMIN_MEMBER_CODE` is no longer used. Remove it.
+
+## What a customer has
+
+- **My ID card**: bank-card sized, front and back. About the person only: photo, name, username, KORE ID, age, sex, city, size, membership, date joined, and the sign-in QR woven into the fingerprint icon Xeros chose (`fingerprint.ts`; dots at module centres carry the code, the three corner squares stay solid; a design, not a fingerprint reading). The photo is cropped to the face on the member's device (`face.ts`, model in `public/models/face`); if no face is found the card shows their initial and asks for a clearer photo. Age, sex and city are typed in by the customer and not verified. Their colour, from the site's eight. Pieces are never listed on it.
+- **Each piece's record** (`/p/<token>`, opened by its QR): strangers see genuine, number and status, plus picture and username if the owner allows it. The owner also sees size, material, price and history.
+- **Signing in by card**: scanning the QR opens their space. A new phone asks for their PIN once. A card sign-in can never move, delete or export anything without a fresh password or email link.
+- **Live code**: changes every 30 seconds and proves the owner is holding it. Anyone checks it at `/verify`.
 
 ## What happens on its own
 
-- **Payment** (Paystack verify or webhook): the order gets the buyer's email and `kore_assign_pieces_for_order` reserves the lowest free number in the matching edition (product slug + colourway). Idempotent. If no edition exists or it is sold out, the order is marked `registry_status = no_edition / partial` for the team.
-- **Sync**: when the owner opens My space → My pieces, every piece bought with (or transferred to) their email is attached to their account. Guest checkouts included.
-- **Scan**: the QR opens `/p/<token>`, the public passport. Strangers see number, edition, circulation, life events and owners by initials. The owner also sees size, care and the private code. Each scan is logged.
+- Checkout takes prices from the catalogue, never the browser, and holds a number while the customer pays.
+- A payment that does not match is kept for you to look at and gets no number.
+- Guest purchases join an account once its email is confirmed.
+- Unpacked pieces cannot be marked as sent until their tag is scanned against the order.
+- A transfer needs the new owner to accept and KORE to approve. The old owner's access and codes stop at that moment.
+- History and the desk log are locked chains. The database refuses edits, deletes and emptying.
 
-## Permanence, enforced by the database
+## Limits, honestly
 
-- An edition's total can never be raised; an edition with pieces cannot be deleted.
-- No piece can be inserted past its edition's total.
-- A piece keeps its number for life; a sold piece cannot be deleted (retire it: `out_of_circulation`).
-- Rebuilds raise `build_count`; they never create a piece.
-- Transfers: owner requests from My pieces → admin approves on the desk → ownership history closes, the piece moves to the new email/account with a new private code.
+No system cannot be cracked. A printed label can be copied, which is why only a live code proves ownership. KORE does not check government ID, and does not hold money for a sale between owners.
 
 ## Statuses
 
-available → assigned → in_atelier → made → verified → dispatched → owned, plus rebuilding, transfer_pending, out_of_circulation.
+available, assigned, in_atelier, made, verified, dispatched, owned, plus rebuilding, transfer_pending, out_of_circulation.

@@ -13,7 +13,7 @@ export function passportUrl(token: string) {
   return `${siteOrigin()}/p/${token}`;
 }
 
-/** QR code (SVG) that opens the piece's passport. */
+/** QR code (SVG) that opens the piece's record. */
 export function PieceQR({ token, href, label, dark = "#000000", light = "#ffffff" }: { token: string; href?: string; label?: string; dark?: string; light?: string }) {
   const [svg, setSvg] = useState<string>("");
   useEffect(() => {
@@ -28,7 +28,7 @@ export function PieceQR({ token, href, label, dark = "#000000", light = "#ffffff
   return (
     <div
       role="img"
-      aria-label={label ?? "QR code that opens this piece's passport"}
+      aria-label={label ?? "QR code that opens this piece's record"}
       dangerouslySetInnerHTML={{ __html: svg }}
       style={{ width: "100%", height: "100%" }}
     />

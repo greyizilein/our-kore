@@ -17,6 +17,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as InRouteImport } from './routes/in'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as LoginRouteImport } from './routes/login'
@@ -26,6 +27,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
 import { Route as SystemRouteImport } from './routes/system'
+import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated.account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
@@ -38,9 +40,11 @@ import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as PTokenRouteImport } from './routes/p.$token'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as SubscribeReturnRouteImport } from './routes/subscribe.return'
+import { Route as ApiPublicPassportKeyRouteImport } from './routes/api/public/passport-key'
 import { Route as ApiPublicPaystackWebhookRouteImport } from './routes/api/public/paystack-webhook'
 import { Route as CollectionSlugIndexRouteImport } from './routes/collection.$slug.index'
 import { Route as CollectionSlugVariantRouteImport } from './routes/collection.$slug.$variant'
+import { Route as AuthenticatedPaperKindIdRouteImport } from './routes/_authenticated.paper.$kind.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -79,6 +83,11 @@ const ContactRoute = ContactRouteImport.update({
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InRoute = InRouteImport.update({
+  id: '/in',
+  path: '/in',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InventoryRoute = InventoryRouteImport.update({
@@ -124,6 +133,11 @@ const SubscriptionRoute = SubscriptionRouteImport.update({
 const SystemRoute = SystemRouteImport.update({
   id: '/system',
   path: '/system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyRoute = VerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -187,6 +201,11 @@ const SubscribeReturnRoute = SubscribeReturnRouteImport.update({
   path: '/return',
   getParentRoute: () => SubscribeRoute,
 } as any)
+const ApiPublicPassportKeyRoute = ApiPublicPassportKeyRouteImport.update({
+  id: '/api/public/passport-key',
+  path: '/api/public/passport-key',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaystackWebhookRoute =
   ApiPublicPaystackWebhookRouteImport.update({
     id: '/api/public/paystack-webhook',
@@ -203,6 +222,12 @@ const CollectionSlugVariantRoute = CollectionSlugVariantRouteImport.update({
   path: '/$variant',
   getParentRoute: () => CollectionSlugRoute,
 } as any)
+const AuthenticatedPaperKindIdRoute =
+  AuthenticatedPaperKindIdRouteImport.update({
+    id: '/paper/$kind/$id',
+    path: '/paper/$kind/$id',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -212,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/collection': typeof CollectionRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/in': typeof InRoute
   '/inventory': typeof InventoryRoute
   '/journal': typeof JournalRouteWithChildren
   '/login': typeof LoginRoute
@@ -221,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
   '/system': typeof SystemRoute
+  '/verify': typeof VerifyRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -233,9 +260,11 @@ export interface FileRoutesByFullPath {
   '/subscribe/return': typeof SubscribeReturnRoute
   '/collection/': typeof CollectionIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/passport-key': typeof ApiPublicPassportKeyRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/collection/$slug/$variant': typeof CollectionSlugVariantRoute
   '/collection/$slug/': typeof CollectionSlugIndexRoute
+  '/paper/$kind/$id': typeof AuthenticatedPaperKindIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -244,6 +273,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/in': typeof InRoute
   '/inventory': typeof InventoryRoute
   '/login': typeof LoginRoute
   '/manifesto': typeof ManifestoRoute
@@ -252,6 +282,7 @@ export interface FileRoutesByTo {
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
   '/system': typeof SystemRoute
+  '/verify': typeof VerifyRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -263,9 +294,11 @@ export interface FileRoutesByTo {
   '/subscribe/return': typeof SubscribeReturnRoute
   '/collection': typeof CollectionIndexRoute
   '/journal': typeof JournalIndexRoute
+  '/api/public/passport-key': typeof ApiPublicPassportKeyRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/collection/$slug/$variant': typeof CollectionSlugVariantRoute
   '/collection/$slug': typeof CollectionSlugIndexRoute
+  '/paper/$kind/$id': typeof AuthenticatedPaperKindIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -277,6 +310,7 @@ export interface FileRoutesById {
   '/collection': typeof CollectionRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/in': typeof InRoute
   '/inventory': typeof InventoryRoute
   '/journal': typeof JournalRouteWithChildren
   '/login': typeof LoginRoute
@@ -286,6 +320,7 @@ export interface FileRoutesById {
   '/subscribe': typeof SubscribeRouteWithChildren
   '/subscription': typeof SubscriptionRoute
   '/system': typeof SystemRoute
+  '/verify': typeof VerifyRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -298,9 +333,11 @@ export interface FileRoutesById {
   '/subscribe/return': typeof SubscribeReturnRoute
   '/collection/': typeof CollectionIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/passport-key': typeof ApiPublicPassportKeyRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/collection/$slug/$variant': typeof CollectionSlugVariantRoute
   '/collection/$slug/': typeof CollectionSlugIndexRoute
+  '/_authenticated/paper/$kind/$id': typeof AuthenticatedPaperKindIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -312,6 +349,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/contact'
     | '/forgot-password'
+    | '/in'
     | '/inventory'
     | '/journal'
     | '/login'
@@ -321,6 +359,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/subscription'
     | '/system'
+    | '/verify'
     | '/account'
     | '/admin'
     | '/dashboard'
@@ -333,9 +372,11 @@ export interface FileRouteTypes {
     | '/subscribe/return'
     | '/collection/'
     | '/journal/'
+    | '/api/public/passport-key'
     | '/api/public/paystack-webhook'
     | '/collection/$slug/$variant'
     | '/collection/$slug/'
+    | '/paper/$kind/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -344,6 +385,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/forgot-password'
+    | '/in'
     | '/inventory'
     | '/login'
     | '/manifesto'
@@ -352,6 +394,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/subscription'
     | '/system'
+    | '/verify'
     | '/account'
     | '/admin'
     | '/dashboard'
@@ -363,9 +406,11 @@ export interface FileRouteTypes {
     | '/subscribe/return'
     | '/collection'
     | '/journal'
+    | '/api/public/passport-key'
     | '/api/public/paystack-webhook'
     | '/collection/$slug/$variant'
     | '/collection/$slug'
+    | '/paper/$kind/$id'
   id:
     | '__root__'
     | '/'
@@ -376,6 +421,7 @@ export interface FileRouteTypes {
     | '/collection'
     | '/contact'
     | '/forgot-password'
+    | '/in'
     | '/inventory'
     | '/journal'
     | '/login'
@@ -385,6 +431,7 @@ export interface FileRouteTypes {
     | '/subscribe'
     | '/subscription'
     | '/system'
+    | '/verify'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
@@ -397,9 +444,11 @@ export interface FileRouteTypes {
     | '/subscribe/return'
     | '/collection/'
     | '/journal/'
+    | '/api/public/passport-key'
     | '/api/public/paystack-webhook'
     | '/collection/$slug/$variant'
     | '/collection/$slug/'
+    | '/_authenticated/paper/$kind/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -411,6 +460,7 @@ export interface RootRouteChildren {
   CollectionRoute: typeof CollectionRouteWithChildren
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  InRoute: typeof InRoute
   InventoryRoute: typeof InventoryRoute
   JournalRoute: typeof JournalRouteWithChildren
   LoginRoute: typeof LoginRoute
@@ -420,8 +470,10 @@ export interface RootRouteChildren {
   SubscribeRoute: typeof SubscribeRouteWithChildren
   SubscriptionRoute: typeof SubscriptionRoute
   SystemRoute: typeof SystemRoute
+  VerifyRoute: typeof VerifyRoute
   PTokenRoute: typeof PTokenRoute
   ProductSlugRoute: typeof ProductSlugRoute
+  ApiPublicPassportKeyRoute: typeof ApiPublicPassportKeyRoute
   ApiPublicPaystackWebhookRoute: typeof ApiPublicPaystackWebhookRoute
 }
 
@@ -481,6 +533,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/in': {
+      id: '/in'
+      path: '/in'
+      fullPath: '/in'
+      preLoaderRoute: typeof InRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inventory': {
@@ -544,6 +603,13 @@ declare module '@tanstack/react-router' {
       path: '/system'
       fullPath: '/system'
       preLoaderRoute: typeof SystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify': {
+      id: '/verify'
+      path: '/verify'
+      fullPath: '/verify'
+      preLoaderRoute: typeof VerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -630,6 +696,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubscribeReturnRouteImport
       parentRoute: typeof SubscribeRoute
     }
+    '/api/public/passport-key': {
+      id: '/api/public/passport-key'
+      path: '/api/public/passport-key'
+      fullPath: '/api/public/passport-key'
+      preLoaderRoute: typeof ApiPublicPassportKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/paystack-webhook': {
       id: '/api/public/paystack-webhook'
       path: '/api/public/paystack-webhook'
@@ -651,6 +724,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionSlugVariantRouteImport
       parentRoute: typeof CollectionSlugRoute
     }
+    '/_authenticated/paper/$kind/$id': {
+      id: '/_authenticated/paper/$kind/$id'
+      path: '/paper/$kind/$id'
+      fullPath: '/paper/$kind/$id'
+      preLoaderRoute: typeof AuthenticatedPaperKindIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -659,6 +739,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedRegistryDeskRoute: typeof AuthenticatedRegistryDeskRoute
+  AuthenticatedPaperKindIdRoute: typeof AuthenticatedPaperKindIdRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -666,6 +747,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedRegistryDeskRoute: AuthenticatedRegistryDeskRoute,
+  AuthenticatedPaperKindIdRoute: AuthenticatedPaperKindIdRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -746,6 +828,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionRoute: CollectionRouteWithChildren,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  InRoute: InRoute,
   InventoryRoute: InventoryRoute,
   JournalRoute: JournalRouteWithChildren,
   LoginRoute: LoginRoute,
@@ -755,8 +838,10 @@ const rootRouteChildren: RootRouteChildren = {
   SubscribeRoute: SubscribeRouteWithChildren,
   SubscriptionRoute: SubscriptionRoute,
   SystemRoute: SystemRoute,
+  VerifyRoute: VerifyRoute,
   PTokenRoute: PTokenRoute,
   ProductSlugRoute: ProductSlugRoute,
+  ApiPublicPassportKeyRoute: ApiPublicPassportKeyRoute,
   ApiPublicPaystackWebhookRoute: ApiPublicPaystackWebhookRoute,
 }
 export const routeTree = rootRouteImport

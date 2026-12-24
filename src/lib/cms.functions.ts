@@ -40,7 +40,8 @@ async function requireAdmin(token: string) {
 export const getSiteContent = createServerFn({ method: "POST" })
   .inputValidator((d: { keys?: string[] }) => d)
   .handler(async ({ data }) => {
-    let q = supabaseAdmin.from("site_content").select("key,value");
+    // The private knowledge base and unreleased products never leave through here.
+    let q = supabaseAdmin.from("site_content").select("key,value").not("key", "in", '("knowledge:private","catalog.products")');
     if (data.keys && data.keys.length) q = q.in("key", data.keys);
     const { data: rows } = await q;
     const out: Record<string, any> = {};
