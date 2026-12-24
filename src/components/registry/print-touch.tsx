@@ -37,7 +37,7 @@ export function PrintTouch({ details }: { details: Details }) {
       <button type="button" className={`print-hit no-print${ready ? " ready" : ""}`} aria-label="Fingerprint: tap for your details, hold for WhatsApp"
         onPointerDown={press} onPointerLeave={stop} onPointerCancel={() => { stop(); held.current = false; }} onClick={act} onContextMenu={(e) => e.preventDefault()}
         style={{ left: `${PRINT_BOX.left * 100}%`, top: `${PRINT_BOX.top * 100}%`, width: `${PRINT_BOX.width * 100}%`, height: `${PRINT_BOX.height * 100}%` }} />
-      <p className="hold-hint soft no-print" role="status">{ready ? "Let go to open WhatsApp" : "Tap the fingerprint for your details. Hold it for WhatsApp."}</p>
+      <p className="hold-hint soft no-print" role="status">{ready ? "Let go for WhatsApp" : ""}</p>
       <dialog ref={dialog} className="reg sheet" aria-label="Your details" onClick={(e) => e.target === dialog.current && dialog.current?.close()}>
         <div className="cardholder">
           <Face size={72} src={details.photo} name={details.name} />

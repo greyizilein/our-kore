@@ -20,7 +20,6 @@ export function LockScreen({ lock, onOpen, onPassword, onForget }: { lock: Lock;
   return (
     <div className="reg"><section><div className="wrap narrow lockscreen">
       <h1>{busy ? "Opening your space" : "Touch to unlock"}</h1>
-      <p className="lede">Put your finger on the print, then use this device's fingerprint sensor or screen lock.</p>
       <div className="lockcard">
         <img src={lock.card} alt={`KORE ID card of ${lock.name}`} />
         <button type="button" className="print-hit" onClick={touch} disabled={busy} aria-label="Fingerprint: unlock your space"

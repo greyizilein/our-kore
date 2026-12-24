@@ -220,6 +220,8 @@ dialog.reg.sheet::backdrop { background: rgb(0 0 0 / .55); }
   body:has(.print-page) :is(.print-page, .print-page *) { visibility: visible; }
   .print-page { position: absolute !important; left: 0; top: 0; width: 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .no-print { display: none !important; }
+  /* The hidden page behind the card must not print as a second, empty sheet. */
+  html:has(.print-page), body:has(.print-page) { height: 100vh; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .reg .stamps li { transform: none; } }
 .reg .colours { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }

@@ -1,18 +1,16 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useState } from "react";
-import { ColourPicker, cover } from "@/components/registry/colour";
+import { ColourPicker } from "@/components/registry/colour";
 import { IdCard } from "@/components/registry/id-card";
 import { saveBlob } from "@/components/registry/keepsake";
-import { siteOrigin } from "@/components/registry/codes";
-import { absolute, Act, Field, fmtDay, fmtTime, problem, useFresh } from "@/components/registry/parts";
+import { detailsOf, faceOf, type MyCard as Card } from "@/components/registry/card-face";
+import { Act, Field, fmtDay, fmtTime, problem, useFresh } from "@/components/registry/parts";
 import { supabase } from "@/integrations/kore-supabase/client";
 import { forgetLock, removeUnlock } from "@/lib/unlock";
 import {
   closeAccount, confirmPhone, exportMe, getMyCard, replaceCard, setDetails, setPin, setUsername, setVisibility, signOutEverywhere, signOutPhone, startPhone,
 } from "@/lib/members.functions";
-
-type Card = Awaited<ReturnType<typeof getMyCard>>;
 
 /** The KORE card: who you are to the house, and the key to your space. */
 export function MyCardPanel({ token }: { token: string }) {
@@ -51,25 +49,13 @@ export function MyCardPanel({ token }: { token: string }) {
   }
   if (err) return <div className="reg"><p role="alert" className="card">{err}</p></div>;
   if (!c) return <div className="reg"><p aria-busy="true">Opening your card…</p></div>;
-  const shown = c.username ? `@${c.username}` : c.name ?? "Your name";
 
   return (
     <div className="reg">
       {dialog}
-      <header className="panel-head"><div><h2>My ID card</h2><p className="lede">It is about you, not what you buy, so it stays the same as your pieces change. Scan the faint code to see your pieces. Tap the fingerprint for your details, or hold it for WhatsApp.</p></div></header>
+      <header className="panel-head"><div><h2>My ID card</h2></div></header>
 
-      <IdCard details={{
-        name: c.name ?? (c.username ? `@${c.username}` : "Your name"), koreId: c.koreId,
-        rows: ([
-          ["Username", c.username ? `@${c.username}` : null], ["Age", c.age === null ? null : String(c.age)], ["Sex", c.sex], ["City", c.city],
-          ["Email", c.email], ["Phone", c.phone ? `${c.phone}${c.phoneConfirmed ? "" : " (not confirmed)"}` : null],
-          ["Membership", c.tier ? c.tier[0].toUpperCase() + c.tier.slice(1) : "Member"], ["Member since", fmtDay(c.since)],
-        ] as [string, string | null][]).filter((r): r is [string, string] => !!r[1]),
-      }} face={{
-        name: c.name ?? (c.username ? `@${c.username}` : "Your name"), username: c.name ? c.username : null, avatar: c.avatar, koreId: c.koreId, age: c.age, sex: c.sex, city: c.city, size: c.size,
-        membership: c.tier ? c.tier[0].toUpperCase() + c.tier.slice(1) : null, since: new Date(c.since).toLocaleDateString("en-GB", { month: "short", year: "numeric" }), cardVersion: c.cardVersion,
-        qr: c.cardPath && c.hasPin ? absolute(c.cardPath) : null, proof: c.proofPath ? absolute(c.proofPath) : null, vars: cover(c.colour), host: new URL(siteOrigin()).host,
-      }} />
+      <IdCard details={detailsOf(c)} face={faceOf(c)} />
 
       <ColourPicker token={token} value={c.colour} onChange={(colour) => setC({ ...c, colour })} />
 

@@ -59,7 +59,6 @@ export function IdCard({ face, details }: { face: CardFace; details: Omit<Detail
     <>
       {can && !locked && userId && (
         <div className="card no-print">
-          <p>Open your space with your fingerprint next time, instead of a password, on this device.</p>
           <div className="row-btns"><button className="btn" onClick={() => enrol().then(remember).catch((e) => setSetup(problem(e)))}>Turn on fingerprint unlock</button></div>
           {setup && <p role="alert">{setup}</p>}
         </div>
@@ -78,7 +77,7 @@ export function IdCard({ face, details }: { face: CardFace; details: Omit<Detail
         {face.proof && <button className="btn ghost" onClick={() => navigator.clipboard.writeText(face.proof!).then(() => setCopied(true), (e) => setErr(problem(e)))}>{copied ? "Link copied" : "Copy chip link"}</button>}
         <button className="btn" onClick={() => save("front").catch((e) => setErr(problem(e)))}>Save front</button>
         <button className="btn ghost" onClick={() => save("back").catch((e) => setErr(problem(e)))}>Save back</button>
-        <button className="btn ghost" onClick={() => window.print()}>Print</button>
+        <button className="btn ghost" onClick={() => window.print()}>Print card</button>
       </div>
     </>
   );
