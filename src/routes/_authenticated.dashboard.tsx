@@ -7,6 +7,7 @@ import { useTheme, type Typeface } from "@/lib/theme/theme-context";
 import { ThemePanelBody } from "@/components/chrome/theme-switch";
 import { supabase } from "@/integrations/kore-supabase/client";
 import { verifyMemberCode, adminWhoAmI, uploadAvatar } from "@/lib/admin.functions";
+import { fitPhoto } from "@/components/registry/face";
 import { getMyCard } from "@/lib/members.functions";
 import { getActiveAnnouncements, markAllAnnouncementsRead } from "@/lib/cms.functions";
 import { cn } from "@/lib/utils";
@@ -129,16 +130,9 @@ function Dashboard() {
   const handleAvatarUpload = async (file: File) => {
     const token = session?.access_token;
     if (!token) return;
-    const buf = await file.arrayBuffer();
-    const bytes = new Uint8Array(buf);
-    let binary = "";
-    const CHUNK = 8192;
-    for (let i = 0; i < bytes.length; i += CHUNK) {
-      binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
-    }
-    const b64 = btoa(binary);
     try {
-      const res = await doUploadAvatar({ data: { token, filename: file.name, data_base64: b64, content_type: file.type } });
+      const fit = await fitPhoto(file);
+      const res = await doUploadAvatar({ data: { token, filename: "photo.jpg", data_base64: fit.base64, content_type: "image/jpeg" } });
       setProfile((p) => ({ ...(p ?? { id: user!.id, full_name: null, phone: null }), avatar_url: res.url }));
       await supabase.auth.refreshSession();
       flash("Avatar updated");

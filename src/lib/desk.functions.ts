@@ -3,7 +3,7 @@ import { aiReady } from "@/lib/concierge-ai.server";
 import { requireAdminUser } from "@/lib/desk.server";
 import { readKoreId } from "@/lib/kore-id";
 import { audit, db, memberOf, must, personOf, tierOf } from "@/lib/members.server";
-import { emailReady, sendWaiting, tell, whatsappReady } from "@/lib/messages.server";
+import { emailReady, houseMailReady, sendWaiting, tell, whatsappReady } from "@/lib/messages.server";
 import { passportReady } from "@/lib/passport.server";
 import { logEvent, registerOrderPieces, sealNew } from "@/lib/registry.server";
 
@@ -14,18 +14,22 @@ export const deskHome = createServerFn({ method: "POST" })
   .inputValidator((d: Token) => d)
   .handler(async ({ data }) => {
     await requireAdminUser(data.token);
-    const [flags, waiting, rule, review, asks] = await Promise.all([
+    const [flags, waiting, rule, review, asks, phones] = await Promise.all([
       db().from("kore_flags").select("*, member_pieces(serial), orders(receipt_no)").eq("status", "open").order("severity").order("last_at", { ascending: false }).limit(200),
       db().from("kore_messages").select("id", { count: "exact", head: true }).in("status", ["waiting", "failed"]),
       db().from("site_settings").select("value").eq("key", "releases").maybeSingle(),
       db().from("orders").select("id, receipt_no, total_amount, currency, customer_email, payment_ref, status, registry_status, registry_note, items, created_at").or("status.eq.review,registry_status.in.(no_edition,partial,error)").order("created_at", { ascending: false }).limit(100),
       db().from("piece_requests").select("*").in("status", ["requested", "invited"]).order("created_at").limit(200),
+      db().from("kore_members").select("user_id, kore_id, phone").not("phone", "is", null).is("phone_confirmed_at", null).gt("phone_code_expires_at", new Date().toISOString()).limit(200),
     ]);
+    const unconfirmed = [];
+    if (!whatsappReady()) for (const m of phones.data ?? []) unconfirmed.push({ userId: m.user_id as string, koreId: m.kore_id as string, phone: m.phone as string, who: (await personOf(m.user_id)).name });
     if (flags.error) throw new Error(flags.error.message);
     const requests = [];
     for (const r of asks.data ?? []) requests.push({ ...r, who: (await personOf(r.user_id)).name, koreId: (await memberOf(r.user_id)).kore_id, tier: await tierOf(r.user_id) });
     return {
       flags: (flags.data ?? []) as any[],
+      phones: unconfirmed,
       waiting: waiting.count ?? 0,
       invite: rule.data?.value?.mode === "invite",
       orders: (review.data ?? []) as any[],
@@ -34,7 +38,8 @@ export const deskHome = createServerFn({ method: "POST" })
         { name: "Passport secret", ok: passportReady(), help: "KORE_PASSPORT_SECRET: at least 32 random characters. Never change it once labels are printed." },
         { name: "Site address", ok: !!process.env.VITE_PUBLIC_SITE_URL, help: "VITE_PUBLIC_SITE_URL: the address every printed QR code opens." },
         { name: "Payments", ok: !!process.env.PAYSTACK_SECRET_KEY, help: "PAYSTACK_SECRET_KEY." },
-        { name: "Email sending", ok: emailReady(), help: "RESEND_API_KEY and KORE_MAIL_FROM. Until then messages wait below for you to send." },
+        { name: "Email to you", ok: houseMailReady(), help: "RESEND_API_KEY, from a Resend account opened with your own email. It mails you a link for each phone to confirm." },
+        { name: "Email to customers", ok: emailReady(), help: "RESEND_API_KEY and KORE_MAIL_FROM. Until then messages wait below for you to send." },
         { name: "WhatsApp sending", ok: whatsappReady(), help: "WHATSAPP_TOKEN, WHATSAPP_PHONE_ID and WHATSAPP_TEMPLATE. Until then you confirm phones by hand." },
         { name: "Google AI", ok: aiReady(), help: "Off until KORE_AI_ENABLED is true and GOOGLE_AI_API_KEY is set. The concierge works without it." },
       ],
@@ -114,6 +119,21 @@ export const deskHoldMember = createServerFn({ method: "POST" })
     if (data.hold) must(await db().rpc("kore_end_card_sessions", { p_user: data.id }));
     await audit(`admin:${admin.email}`, data.hold ? "account.held" : "account.released", data.id, { reason: data.reason });
     return { ok: true };
+  });
+
+/** A new card for a customer who lost theirs. The old one stops working; the KORE ID stays. */
+export const deskNewCard = createServerFn({ method: "POST" })
+  .inputValidator((d: Token & { id: string }) => d)
+  .handler(async ({ data }) => {
+    const admin = await requireAdminUser(data.token);
+    const m = await memberOf(data.id);
+    const version = m.card_version + 1;
+    must(await db().from("kore_members").update({ card_version: version }).eq("user_id", data.id));
+    must(await db().rpc("kore_end_card_sessions", { p_user: data.id }));
+    await audit(`admin:${admin.email}`, "card.replaced", m.kore_id, { version });
+    const email = (await personOf(data.id)).email;
+    await tell({ userId: data.id, email }, "Your KORE card was replaced", "KORE has issued you a new card. Your old one no longer opens your space.", `card:${data.id}:${version}`);
+    return { version };
   });
 
 export const deskHoldPiece = createServerFn({ method: "POST" })

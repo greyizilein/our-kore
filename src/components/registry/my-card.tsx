@@ -8,6 +8,7 @@ import { detailsOf, faceOf, type MyCard as Card } from "@/components/registry/ca
 import { Act, Field, fmtDay, fmtTime, problem, useFresh } from "@/components/registry/parts";
 import { supabase } from "@/integrations/kore-supabase/client";
 import { uploadAvatar } from "@/lib/admin.functions";
+import { fitPhoto } from "@/components/registry/face";
 import { forgetLock, removeUnlock } from "@/lib/unlock";
 import {
   closeAccount, confirmPhone, exportMe, getMyCard, replaceCard, setDetails, setPin, setUsername, setVisibility, signOutEverywhere, signOutPhone, startPhone,
@@ -43,11 +44,9 @@ export function MyCardPanel({ token }: { token: string }) {
   const addPhoto = async (file: File) => {
     setPhotoNote("Uploading…");
     try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      let binary = "";
-      for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-      await photo({ data: { token, filename: file.name, data_base64: btoa(binary), content_type: file.type } });
-      setPhotoNote("Your photo is on your card.");
+      const fit = await fitPhoto(file);
+      await photo({ data: { token, filename: "photo.jpg", data_base64: fit.base64, content_type: "image/jpeg" } });
+      setPhotoNote(fit.found ? "Your photo is on your card." : "Saved, but no face was found. A clear picture of your face works best.");
       refresh();
     } catch (e) { setPhotoNote(problem(e)); }
   };

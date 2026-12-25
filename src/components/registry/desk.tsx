@@ -5,7 +5,7 @@ import { FIT_FIELDS } from "@/lib/fit";
 import { adminConfirmPhone } from "@/lib/members.functions";
 import { adminCheckTag, adminStartInheritance, STATUS_LABEL, type PieceStatus } from "@/lib/registry.functions";
 import {
-  deskCloseFlag, deskCustomer, deskDecideRequest, deskHoldMember, deskHoldPiece, deskHome, deskLog, deskMarkSent, deskMessages, deskPiece, deskReleaseMode, deskSealAll, deskSearch,
+  deskCloseFlag, deskCustomer, deskDecideRequest, deskHoldMember, deskNewCard, deskHoldPiece, deskHome, deskLog, deskMarkSent, deskMessages, deskPiece, deskReleaseMode, deskSealAll, deskSearch,
   deskSendWaiting, deskSettleOrder, deskShipping,
 } from "@/lib/desk.functions";
 
@@ -26,7 +26,6 @@ export function DeskHome({ token }: { token: string }) {
   const load = useServerFn(deskHome), close = useServerFn(deskCloseFlag), settle = useServerFn(deskSettleOrder), mode = useServerFn(deskReleaseMode), decide = useServerFn(deskDecideRequest);
   const confirm = useServerFn(adminConfirmPhone), sealAll = useServerFn(deskSealAll);
   const { data: d, err, refresh } = useDesk(() => load({ data: { token } }), [token]);
-  const [phone, setPhone] = useState(""), [code, setCode] = useState("");
   if (err) return <p role="alert" className="card">{err}</p>;
   if (!d) return <p aria-busy="true">Opening the desk…</p>;
   const missing = d.setup.filter((s) => !s.ok);
@@ -54,12 +53,14 @@ export function DeskHome({ token }: { token: string }) {
         ))}
       </div>
       <div className="stack">
-        <h2>Confirm a phone</h2>
-        <div className="card"><Act label="Confirm" onSubmit={async () => { const r = await confirm({ data: { token, phone, code } }); setPhone(""); setCode(""); return `Confirmed for KORE ID ${r.koreId}.`; }}>
-          <p className="soft">Use the number WhatsApp shows the message came from, not one typed in the message.</p>
-          <Field label="Number it came from">{(id) => <input id={id} type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} />}</Field>
-          <Field label="Code in the message">{(id) => <input id={id} className="mono" inputMode="numeric" maxLength={6} required value={code} onChange={(e) => setCode(e.target.value)} />}</Field>
-        </Act></div>
+        <h2>Phones to confirm</h2>
+        {d.phones.length === 0 && <p className="card">None waiting.</p>}
+        {d.phones.map((p) => (
+          <div key={p.userId} className="card"><h3>{p.who ?? "Customer"} <span className="mono">{p.koreId}</span></h3>
+            <p className="soft">Confirm once WhatsApp shows their code from <b>{p.phone}</b>.</p>
+            <Act label="Confirm" onSubmit={async () => { await confirm({ data: { token, userId: p.userId } }); refresh(); }} />
+          </div>
+        ))}
         <h2>Requests</h2>
         <div className="card">
           <p><b>{d.invite ? "Pieces go by invitation." : "Pieces are sold openly."}</b> <span className="soft">{d.invite ? "Customers ask, and only people you invite can pay." : "Anyone can buy a piece on release. Switch on invitations to decide who gets one."}</span></p>
@@ -114,7 +115,7 @@ function OrderLine({ o }: { o: any }) {
 }
 
 function Customer({ token, id, back }: { token: string; id: string; back: () => void }) {
-  const load = useServerFn(deskCustomer), hold = useServerFn(deskHoldMember);
+  const load = useServerFn(deskCustomer), hold = useServerFn(deskHoldMember), newCard = useServerFn(deskNewCard);
   const { data: c, err, refresh } = useDesk(() => load({ data: { token, id } }), [token, id]);
   const [why, setWhy] = useState("");
   return (
@@ -134,6 +135,8 @@ function Customer({ token, id, back }: { token: string; id: string; back: () => 
             {c.orders.map((o) => <OrderLine key={o.id} o={o} />)}
           </div>
           <div className="stack">
+            <h3>Lost card</h3>
+            <div className="card"><Act ghost label="Issue a new card" onSubmit={async () => { if (!window.confirm("Their old card will stop working. Issue a new one?")) return; const r = await newCard({ data: { token, id } }); refresh(); return `Card ${r.version} is ready in their My space. Their KORE ID stays the same.`; }} /></div>
             <h3>Measurements</h3>
             {c.fit[0] ? <div className="card"><p><b>Version {c.fit[0].version}</b>, {fmtDay(c.fit[0].created_at)}, size {c.fit[0].fit.size}</p>
               <p className="num">{FIT_FIELDS.map((f) => c.fit[0].fit[f.key] && `${f.label} ${c.fit[0].fit[f.key]}`).filter(Boolean).join(", ")}</p><p>{c.fit[0].fit.notes}</p>{c.fit[0].warnings.map((w: string) => <p key={w} className="err">{w}</p>)}</div> : <p className="card">None saved.</p>}

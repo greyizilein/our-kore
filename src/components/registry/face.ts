@@ -53,3 +53,18 @@ export async function faceOnly(url: string): Promise<string | null> {
   canvas.getContext("2d")!.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, 240, 240);
   return canvas.toDataURL("image/jpeg", 0.9);
 }
+
+/** An uploaded photo, cut to the shape of the card's photo with the face in the middle. */
+export async function fitPhoto(file: Blob): Promise<{ base64: string; found: boolean }> {
+  const img = await createImageBitmap(file);
+  const face = await faceCrop(img, 4 / 5).catch(() => null);
+  // No face found: the middle of the picture, a little towards the top.
+  const w = Math.min(img.width, img.height * 0.8), h = w / 0.8;
+  const c = face ?? { x: (img.width - w) / 2, y: (img.height - h) * 0.3, w, h };
+  const canvas = document.createElement("canvas");
+  canvas.width = 800; canvas.height = 1000;
+  const g = canvas.getContext("2d")!;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, 800, 1000);
+  g.drawImage(img, c.x, c.y, c.w, c.h, 0, 0, 800, 1000);
+  return { base64: canvas.toDataURL("image/jpeg", 0.9).split(",")[1], found: !!face };
+}

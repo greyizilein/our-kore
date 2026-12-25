@@ -42,6 +42,7 @@ export async function enrol() {
   const { error } = await supabase.auth.registerPasskey();
   // Already on this device: that is what was wanted.
   if (!error || /already|credential_exists|previously registered/i.test(`${(error as { code?: string }).code} ${error.message}`)) return;
+  if (/RP ID|relying party/i.test(error.message)) throw new Error("Fingerprint unlock is not set up for this address yet.");
   throw new Error(cancelled(error) ? "Nothing was changed. Try again when you are ready." : error.message);
 }
 

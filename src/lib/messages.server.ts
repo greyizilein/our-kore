@@ -11,7 +11,7 @@ export const whatsappReady = () => !!process.env.WHATSAPP_TOKEN && !!process.env
 
 type Message = { id: string; channel: "email" | "whatsapp"; recipient: string; subject: string; body: string; attempts: number };
 
-async function deliver(m: Pick<Message, "channel" | "recipient" | "subject" | "body"> & { id?: string }) {
+async function deliver(m: Pick<Message, "channel" | "recipient" | "subject" | "body"> & { id?: string; from?: string }) {
   if (m.channel === "email") {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -20,7 +20,7 @@ async function deliver(m: Pick<Message, "channel" | "recipient" | "subject" | "b
         "Content-Type": "application/json",
         ...(m.id ? { "Idempotency-Key": m.id } : {}),
       },
-      body: JSON.stringify({ from: process.env.KORE_MAIL_FROM, to: m.recipient, subject: m.subject, text: m.body }),
+      body: JSON.stringify({ from: m.from ?? process.env.KORE_MAIL_FROM, to: m.recipient, subject: m.subject, text: m.body }),
       signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) throw new Error(`Email was refused (${r.status}).`);
@@ -77,10 +77,15 @@ export async function sendCode(phone: string, body: string) {
   await deliver({ channel: "whatsapp", recipient: phone, subject: "", body });
 }
 
+// Mail to the house itself needs only a Resend key: until a domain is verified,
+// Resend's own sender delivers to the address the Resend account was opened with.
+export const houseMailReady = () => !!process.env.RESEND_API_KEY;
+
 export async function tellHouse(subject: string, body: string) {
-  const to = process.env.KORE_ALERT_EMAIL;
-  if (!to || !emailReady()) return;
-  await deliver({ channel: "email", recipient: to, subject: `KORE desk: ${subject}`, body }).catch((e) => console.error("[alert]", e.message));
+  if (!houseMailReady()) return;
+  const to = process.env.KORE_ALERT_EMAIL || "grey.izilein@gmail.com";
+  const from = process.env.KORE_MAIL_FROM || "KORE <onboarding@resend.dev>";
+  await deliver({ channel: "email", from, recipient: to, subject: `KORE desk: ${subject}`, body }).catch((e) => console.error("[alert]", e.message));
 }
 
 /** Sends everything still waiting, oldest first. */
