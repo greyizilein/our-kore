@@ -58,8 +58,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "KORE — Intelligent Casualwear" },
       { name: "twitter:description", content: "KORE designs intelligent casualwear: a small, considered wardrobe that thinks with you." },
-      { property: "og:image", content: "https://kore-umber-eta.vercel.app/og.jpg" },
-      { name: "twitter:image", content: "https://kore-umber-eta.vercel.app/og.jpg" },
+      { property: "og:image", content: "https://our-kore.vercel.app/og.jpg" },
+      { name: "twitter:image", content: "https://our-kore.vercel.app/og.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

@@ -713,8 +713,38 @@ function AccountPanel({ profile, email, avatarUrl, onSave, onSignOut, onAvatarUp
             Sign out
           </button>
         </div>
+        <PasswordChange />
       </div>
     </Section>
+  );
+}
+
+function PasswordChange() {
+  const [password, setPassword] = useState("");
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setNote(null);
+    const { error } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    setNote(error ? { ok: false, text: error.message } : { ok: true, text: "Password changed." });
+    if (!error) setPassword("");
+  };
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-3 pt-6">
+      <label htmlFor="new-password" className="k-mono k-dim">New password</label>
+      <input id="new-password" type="password" autoComplete="new-password" required minLength={6} value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        className="w-full bg-foreground/[0.07] px-4 py-3 text-sm focus:border-accent outline-none" />
+      <button type="submit" disabled={busy} className="k-btn k-btn-ink disabled:opacity-50">
+        {busy ? "..." : "Change password"}
+      </button>
+      {note && <p role="status" className={cn("text-sm", !note.ok && "text-destructive")}>{note.text}</p>}
+    </form>
   );
 }
 
