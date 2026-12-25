@@ -11,7 +11,7 @@ const HOLD_MINUTES = 30;
 function siteOrigin(): string {
   const env = process.env.PUBLIC_SITE_URL || process.env.SITE_URL || process.env.VITE_PUBLIC_SITE_URL;
   if (env) return env.replace(/\/$/, "");
-  return "https://kore-umber-eta.vercel.app";
+  return "https://our-kore.vercel.app";
 }
 
 const reference = (prefix: string) => `${prefix}_${Date.now()}_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
