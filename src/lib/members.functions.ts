@@ -7,7 +7,7 @@ import { readKoreId, usernameProblem } from "@/lib/kore-id";
 import {
   allow, audit, checkDuplicates, db, flag, memberOf, must, personOf, requireFresh, requireMember, tierOf, visitor,
 } from "@/lib/members.server";
-import { sendCode, tell, whatsappReady } from "@/lib/messages.server";
+import { sendCode, tell, tellHouse, whatsappReady } from "@/lib/messages.server";
 import { cardKey, cardProof, codeHashes, hashPin, mac, passportReady, pieceCode, pinMatches, random, randomToken, same } from "@/lib/passport.server";
 import { isAdmin, sealHistory } from "@/lib/registry.server";
 import { fitWarnings, type Fit } from "@/lib/fit";
@@ -55,7 +55,7 @@ export const getMyCard = createServerFn({ method: "POST" })
       since: member.created_at,
       cardVersion: member.card_version,
       cardPath: passportReady() ? `/in#${member.kore_id}.${cardKey(user.id, member.card_version)}` : null,
-      proofPath: passportReady() ? `/c#${member.kore_id}.${cardProof(user.id, member.card_version)}` : null,
+      proofPath: passportReady() ? `/c#${user.id}.${cardProof(user.id, member.card_version)}` : null,
       devices: (devices ?? []) as { id: string; label: string; created_at: string; last_seen_at: string }[],
     };
   });
@@ -164,6 +164,13 @@ export const startPhone = createServerFn({ method: "POST" })
       return { mode: "sent" as const, phone };
     }
     const text = `KORE ID ${member.kore_id}\nPhone code ${code}`;
+    const who = (await personOf(user.id)).name ?? user.email ?? "A customer";
+    await tellHouse(`confirm ${who}'s phone`, [
+      `${who} (KORE ID ${member.kore_id}) wants ${phone} confirmed.`,
+      `Look in WhatsApp for a message from ${phone} with the code ${code}.`,
+      `If it is there, open this and press Confirm:\n${houseSite()}/confirm-phone#${phoneLink(user.id, hashOf("otp-desk", `${user.id}:${phone}:${code}`))}`,
+      "No message from that number? Do nothing.",
+    ].join("\n\n"));
     return { mode: "desk" as const, phone, code, link: `https://wa.me/${HOUSE_WHATSAPP}?text=${encodeURIComponent(text)}` };
   });
 
@@ -186,18 +193,50 @@ async function phoneConfirmed(userId: string, phone: string, actor: string) {
   await checkDuplicates({ id: userId, email: u?.user?.email }, phone);
 }
 
-/** The desk types the number a WhatsApp message came from, and the code in it. */
+// The address in mail to the house. Never taken from the request, which anyone can forge.
+function houseSite() {
+  const env = process.env.VITE_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  return env && !env.includes("kore-umber-eta") ? env : "https://our-kore.vercel.app";
+}
+
+/** Only the house is sent this. It dies with the code it was made for. */
+const phoneLink = (userId: string, codeHash: string) => `${userId}.${hashOf("phone-link", `${userId}:${codeHash}`)}`;
+
+async function fromPhoneLink(token: string) {
+  const { ip } = visitor();
+  if (!(await allow(`phone-link:ip:${ip}`, 30, 900))) throw new Error("Too many tries from here. Wait 15 minutes.");
+  const [userId, proof] = String(token ?? "").split(".");
+  if (!/^[0-9a-f-]{36}$/i.test(userId ?? "") || !proof) return null;
+  const { data: m } = await db().from("kore_members").select("*").eq("user_id", userId).maybeSingle();
+  if (!m?.phone || !m.phone_code_hash || m.phone_confirmed_at || Date.parse(m.phone_code_expires_at) < Date.now()) return null;
+  return same(`${userId}.${proof}`, phoneLink(userId, m.phone_code_hash)) ? m : null;
+}
+
+export const readPhoneLink = createServerFn({ method: "POST" })
+  .inputValidator((d: { link: string }) => d)
+  .handler(async ({ data }) => {
+    const m = await fromPhoneLink(data.link);
+    return m ? { name: (await personOf(m.user_id)).name, koreId: m.kore_id as string, phone: m.phone as string } : null;
+  });
+
+export const confirmPhoneLink = createServerFn({ method: "POST" })
+  .inputValidator((d: { link: string }) => d)
+  .handler(async ({ data }) => {
+    const m = await fromPhoneLink(data.link);
+    if (!m) throw new Error("This link has already been used, or its code has run out.");
+    await phoneConfirmed(m.user_id, m.phone, "house:email-link");
+    return { ok: true };
+  });
+
+/** The same, from the list on the desk. */
 export const adminConfirmPhone = createServerFn({ method: "POST" })
-  .inputValidator((d: Token & { phone: string; code: string }) => d)
+  .inputValidator((d: Token & { userId: string }) => d)
   .handler(async ({ data }) => {
     const { requireAdminUser } = await import("@/lib/desk.server");
     const admin = await requireAdminUser(data.token);
-    const phone = readPhone(data.phone);
-    const { data: rows } = await db().from("kore_members").select("*").eq("phone", phone).is("phone_confirmed_at", null);
-    const m = (rows ?? []).find((r: any) => r.phone_code_hash && Date.parse(r.phone_code_expires_at) > Date.now()
-      && same(r.phone_code_hash, hashOf("otp-desk", `${r.user_id}:${phone}:${data.code.replace(/\D/g, "")}`)));
-    if (!m) throw new Error("No account is waiting for that number and code. The code may have run out.");
-    await phoneConfirmed(m.user_id, phone, `admin:${admin.email}`);
+    const { data: m } = await db().from("kore_members").select("*").eq("user_id", data.userId).maybeSingle();
+    if (!m?.phone || m.phone_confirmed_at) throw new Error("That phone is not waiting to be confirmed.");
+    await phoneConfirmed(m.user_id, m.phone, `admin:${admin.email}`);
     return { koreId: m.kore_id as string };
   });
 
@@ -463,17 +502,19 @@ export const readCard = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { ip } = visitor();
     if (!(await allow(`proof:ip:${ip}`, 60, 900))) throw new Error("Too many tries from here. Wait 15 minutes.");
-    const id = readKoreId(data.koreId ?? "");
-    const { data: m } = id && passportReady() ? await db().from("kore_members").select("*").eq("kore_id", id).maybeSingle() : { data: null };
+    // The link names the account, not the KORE ID. Older links still carry the ID.
+    const [column, id] = /^[0-9a-f-]{36}$/i.test(data.koreId ?? "") ? ["user_id", data.koreId] : ["kore_id", readKoreId(data.koreId ?? "")];
+    const { data: m } = id && passportReady() ? await db().from("kore_members").select("*").eq(column, id).maybeSingle() : { data: null };
     if (!m || !same(String(data.proof ?? ""), cardProof(m.user_id, m.card_version))) return { found: false as const };
     const viewer = data.token ? (await db().auth.getUser(data.token)).data.user : null;
     const mine = viewer?.id === m.user_id;
+    const house = !!viewer && !mine && (await isAdmin(viewer.id, viewer.email));
     const [person, tier] = await Promise.all([personOf(m.user_id), tierOf(m.user_id)]);
     return {
       found: true as const,
       mine,
       active: m.state === "active",
-      koreId: m.kore_id as string,
+      koreId: mine || house ? (m.kore_id as string) : null,
       name: person.name ?? (m.username ? `@${m.username}` : "KORE member"),
       avatar: person.avatar,
       membership: tier ? tier[0].toUpperCase() + tier.slice(1) : "Member",

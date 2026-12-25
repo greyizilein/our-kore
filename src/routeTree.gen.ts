@@ -16,6 +16,7 @@ import { Route as CRouteImport } from './routes/c'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CollectionRouteImport } from './routes/collection'
+import { Route as ConfirmPhoneRouteImport } from './routes/confirm-phone'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InRouteImport } from './routes/in'
@@ -79,6 +80,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const CollectionRoute = CollectionRouteImport.update({
   id: '/collection',
   path: '/collection',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmPhoneRoute = ConfirmPhoneRouteImport.update({
+  id: '/confirm-phone',
+  path: '/confirm-phone',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -242,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRouteWithChildren
   '/collection': typeof CollectionRouteWithChildren
+  '/confirm-phone': typeof ConfirmPhoneRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/in': typeof InRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/c': typeof CRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRouteWithChildren
+  '/confirm-phone': typeof ConfirmPhoneRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/in': typeof InRoute
@@ -317,6 +325,7 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRouteWithChildren
   '/collection': typeof CollectionRouteWithChildren
+  '/confirm-phone': typeof ConfirmPhoneRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/in': typeof InRoute
@@ -357,6 +366,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/collection'
+    | '/confirm-phone'
     | '/contact'
     | '/forgot-password'
     | '/in'
@@ -394,6 +404,7 @@ export interface FileRouteTypes {
     | '/c'
     | '/cart'
     | '/checkout'
+    | '/confirm-phone'
     | '/contact'
     | '/forgot-password'
     | '/in'
@@ -431,6 +442,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/collection'
+    | '/confirm-phone'
     | '/contact'
     | '/forgot-password'
     | '/in'
@@ -471,6 +483,7 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRouteWithChildren
   CollectionRoute: typeof CollectionRouteWithChildren
+  ConfirmPhoneRoute: typeof ConfirmPhoneRoute
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   InRoute: typeof InRoute
@@ -539,6 +552,13 @@ declare module '@tanstack/react-router' {
       path: '/collection'
       fullPath: '/collection'
       preLoaderRoute: typeof CollectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirm-phone': {
+      id: '/confirm-phone'
+      path: '/confirm-phone'
+      fullPath: '/confirm-phone'
+      preLoaderRoute: typeof ConfirmPhoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -847,6 +867,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRouteWithChildren,
   CollectionRoute: CollectionRouteWithChildren,
+  ConfirmPhoneRoute: ConfirmPhoneRoute,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   InRoute: InRoute,

@@ -49,10 +49,10 @@ function Card({ d }: { d: Extract<Data, { found: true }> }) {
       <p className="eyebrow">{d.active ? "Genuine KORE card" : "Card on hold"}</p>
       <div className="cardholder">
         <Face size={96} src={face} name={d.name} />
-        <div><h1>{d.name}</h1><p className="mono">{d.koreId}</p><p className="soft">{d.membership}, since {fmtDay(d.since)}</p></div>
+        <div><h1>{d.name}</h1>{d.koreId && <p className="mono">{d.koreId}</p>}<p className="soft">{d.membership}, since {fmtDay(d.since)}</p></div>
       </div>
       <div className="row-btns">
-        <a className="btn" href={whatsappUrl(d.mine ? `Hi KORE, my KORE ID is ${d.koreId}.` : `Hi KORE, I am looking at the card ${d.koreId}.`)} target="_blank" rel="noreferrer">Message KORE on WhatsApp</a>
+        <a className="btn" href={whatsappUrl(d.mine ? `Hi KORE, my KORE ID is ${d.koreId}.` : `Hi KORE, I am looking at ${d.name}'s card.`)} target="_blank" rel="noreferrer">Message KORE on WhatsApp</a>
         {d.mine
           ? <Link to="/dashboard" search={{ panel: "card" }} className="btn ghost">Open my card</Link>
           : <Link to="/login" search={{ redirect: "/dashboard", mode: "signin" }} className="btn ghost">This is mine, sign in</Link>}
