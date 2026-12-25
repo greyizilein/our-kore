@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
+import { LIVE_SITE, siteAddress } from "@/lib/site";
 
 /** The canonical address a KORE code opens. Set VITE_PUBLIC_SITE_URL in production so printed labels never point at a preview domain. */
 export function siteOrigin() {
   const env = (import.meta as any).env?.VITE_PUBLIC_SITE_URL as string | undefined;
-  if (env) return env.replace(/\/$/, "");
-  if (typeof window !== "undefined") return window.location.origin;
-  return "https://kore.example";
+  return siteAddress(env, env || typeof window === "undefined" ? LIVE_SITE : window.location.origin);
 }
 
 export function passportUrl(token: string) {

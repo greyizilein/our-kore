@@ -11,6 +11,7 @@ import { sendCode, tell, tellHouse, whatsappReady } from "@/lib/messages.server"
 import { cardKey, cardProof, codeHashes, hashPin, mac, passportReady, pieceCode, pinMatches, random, randomToken, same } from "@/lib/passport.server";
 import { isAdmin, sealHistory } from "@/lib/registry.server";
 import { fitWarnings, type Fit } from "@/lib/fit";
+import { siteAddress } from "@/lib/site";
 
 const DAY = 86_400_000;
 const DEVICE_COOKIE = "kore_device";
@@ -168,7 +169,7 @@ export const startPhone = createServerFn({ method: "POST" })
     await tellHouse(`confirm ${who}'s phone`, [
       `${who} (KORE ID ${member.kore_id}) wants ${phone} confirmed.`,
       `Look in WhatsApp for a message from ${phone} with the code ${code}.`,
-      `If it is there, open this and press Confirm:\n${houseSite()}/confirm-phone#${phoneLink(user.id, hashOf("otp-desk", `${user.id}:${phone}:${code}`))}`,
+      `If it is there, open this and press Confirm:\n${siteAddress(process.env.VITE_PUBLIC_SITE_URL)}/confirm-phone#${phoneLink(user.id, hashOf("otp-desk", `${user.id}:${phone}:${code}`))}`,
       "No message from that number? Do nothing.",
     ].join("\n\n"));
     return { mode: "desk" as const, phone, code, link: `https://wa.me/${HOUSE_WHATSAPP}?text=${encodeURIComponent(text)}` };
@@ -191,12 +192,6 @@ async function phoneConfirmed(userId: string, phone: string, actor: string) {
   await audit(actor, "phone.confirmed", userId);
   const { data: u } = await db().auth.admin.getUserById(userId);
   await checkDuplicates({ id: userId, email: u?.user?.email }, phone);
-}
-
-// The address in mail to the house. Never taken from the request, which anyone can forge.
-function houseSite() {
-  const env = process.env.VITE_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  return env && !env.includes("kore-umber-eta") ? env : "https://our-kore.vercel.app";
 }
 
 /** Only the house is sent this. It dies with the code it was made for. */
