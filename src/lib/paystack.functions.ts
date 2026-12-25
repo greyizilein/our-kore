@@ -4,14 +4,13 @@ import { loadCatalogue } from "@/lib/catalog.server";
 import { paystack, PLANS, sealDeal, settle, type Line } from "@/lib/payments.server";
 import { userFromToken } from "@/lib/registry.server";
 import { SHIPPING_OPTIONS } from "@/lib/shipping";
+import { siteAddress } from "@/lib/site";
 
 /** Minutes a number is kept for someone who has gone to pay. */
 const HOLD_MINUTES = 30;
 
 function siteOrigin(): string {
-  const env = process.env.PUBLIC_SITE_URL || process.env.SITE_URL || process.env.VITE_PUBLIC_SITE_URL;
-  if (env) return env.replace(/\/$/, "");
-  return "https://our-kore.vercel.app";
+  return siteAddress(process.env.PUBLIC_SITE_URL || process.env.SITE_URL || process.env.VITE_PUBLIC_SITE_URL);
 }
 
 const reference = (prefix: string) => `${prefix}_${Date.now()}_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;

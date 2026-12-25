@@ -5,6 +5,7 @@ import { readKoreId } from "@/lib/kore-id";
 import { audit, db, memberOf, must, personOf, tierOf } from "@/lib/members.server";
 import { emailReady, houseMailReady, sendWaiting, tell, whatsappReady } from "@/lib/messages.server";
 import { passportReady } from "@/lib/passport.server";
+import { LIVE_SITE, siteAddress } from "@/lib/site";
 import { logEvent, registerOrderPieces, sealNew } from "@/lib/registry.server";
 
 type Token = { token: string };
@@ -36,7 +37,7 @@ export const deskHome = createServerFn({ method: "POST" })
       requests: requests as any[],
       setup: [
         { name: "Passport secret", ok: passportReady(), help: "KORE_PASSPORT_SECRET: at least 32 random characters. Never change it once labels are printed." },
-        { name: "Site address", ok: !!process.env.VITE_PUBLIC_SITE_URL, help: "VITE_PUBLIC_SITE_URL: the address every printed QR code opens." },
+        { name: "Site address", ok: siteAddress(process.env.VITE_PUBLIC_SITE_URL, "") !== "", help: `VITE_PUBLIC_SITE_URL: set it to ${LIVE_SITE}. It is missing or still names an old address.` },
         { name: "Payments", ok: !!process.env.PAYSTACK_SECRET_KEY, help: "PAYSTACK_SECRET_KEY." },
         { name: "Email to you", ok: houseMailReady(), help: "RESEND_API_KEY, from a Resend account opened with your own email. It mails you a link for each phone to confirm." },
         { name: "Email to customers", ok: emailReady(), help: "RESEND_API_KEY and KORE_MAIL_FROM. Until then messages wait below for you to send." },
